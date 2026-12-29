@@ -1,0 +1,16 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Reused Stitch/CoverList 5e8866adf5a2fc4a32be90fd572175b87fa27c12b02960dc43e011d72d3fbf6f
+Reused Numeric/Core 8fa951bf4f4b1b6098378c1f3818f4d8b69445cd74146a4cf25ac4d66a464e9d
+Reused Numeric/Formula f217e24a6694b21bda4a5521e424cfb4805244c41302c183af4beca4cd3446fd
+Reused Numeric/Check 5e050d351bfb7072e7852bfe3f5e0e1d52564dacfbe88e7603dfbcafa6a8d486
+Reused Numeric/Decode 4f20ea7df7e816243967ab852f206e255a838b0a888e0fa2fa0a4c343165f1e5
+Reused Numeric/Sound 0f83f8b7e84571377138b51844aa3d491c055a030ed77c1072fa6fc4920db5b4
+Reused Kernel/Grid 3a6f35147bb31f2cc82c72ab202a5ee44c925d025705823249372551d92738a0
+Witness bytes 1173929416 SHA256 f4c39b7b84d55d17565c107a6055478db593245f7856dcf2b837904ec648ac11
+Reused Forest/L27 2c69e133b76bb2ab6ce9c50c5951de008579e8419fe77552cb26f0771bfa0d35
+Checked Forest/B78186 6f365d2142d8aa6407cb6c7fd10a3578a0ede417f7171e50cbc2d4f86d9a406c 15.09s
+Shard subtotal 3 / 78188 leaves (15.1s)
+PARTIAL: 3 leaves in selected shards. No whole-forest conclusion.
+
+'Stitch.Kernel.Replay.shard78186' depends on axioms: [propext, Quot.sound]
+replaying Forest.B78186

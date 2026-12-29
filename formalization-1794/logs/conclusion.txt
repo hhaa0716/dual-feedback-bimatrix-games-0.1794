@@ -1,0 +1,56 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+def Stitch.Fixed.DenseBound : Prop :=
+∃ P,
+  ∀ (l : ℕ),
+    ∃ b,
+      b.length ≤ Polynomial.eval l P ∧
+        ∀ (m n : ℕ) [NeZero m] [NeZero n] (g : Bit.GamePair (Fin m) (Fin n)),
+          Fixed.denseBits g ≤ l →
+            Fixed.Bundle.charge b (Bit.encode g) ≤ Polynomial.eval l P ∧
+              (Fixed.Normalized g → Fixed.Solves g (Fixed.Bundle.execute b (Bit.encode g)))
+def Stitch.Fixed.Normalized : {I J : Type} → Bit.GamePair I J → Prop :=
+fun {I J} g => (∀ (i : I) (j : J), 0 ≤ g.1 i j ∧ g.1 i j ≤ 1) ∧ ∀ (i : I) (j : J), 0 ≤ g.2 i j ∧ g.2 i j ≤ 1
+def Stitch.Fixed.Solves : {I J : Type} → [Fintype I] → [Fintype J] → Bit.GamePair I J → List Bool → Prop :=
+fun {I J} [Fintype I] [Fintype J] g s =>
+  have A := fun i j => ↑(g.1 i j);
+  have B := fun i j => ↑(g.2 i j);
+  ∃ p y,
+    (∀ (i : I), ↑(Bit.getLeft s i) = p.w i) ∧
+      (∀ (j : J), ↑(Bit.getRight s j) = y.w j) ∧
+        (∀ (u : Game.Dist I), Game.pay A u y - Game.pay A p y ≤ 897 / 5000) ∧
+          ∀ (v : Game.Dist J), Game.pay B p v - Game.pay B p y ≤ 897 / 5000
+def Stitch.Fixed.LengthBound : Prop :=
+∃ P,
+  ∀ (l : ℕ),
+    ∃ b,
+      b.length ≤ Polynomial.eval l P ∧
+        ∀ (m n : ℕ) [NeZero m] [NeZero n] (g : Bit.GamePair (Fin m) (Fin n)),
+          (Bit.encode g).length ≤ l →
+            Fixed.Bundle.charge b (Bit.encode g) ≤ Polynomial.eval l P ∧
+              (Fixed.Normalized g → Fixed.Solves g (Fixed.Bundle.execute b (Bit.encode g)))
+Stitch.Kernel.Replay.rational_1794 {I J : Type} [Fintype I] [Fintype J] [Nonempty I] [Nonempty J] (A B : I → J → ℚ)
+  (hA : ∀ (i : I) (j : J), 0 ≤ A i j ∧ A i j ≤ 1) (hB : ∀ (i : I) (j : J), 0 ≤ B i j ∧ B i j ≤ 1) :
+  ∃ x y,
+    (∀ (u : Game.Dist I),
+        Game.pay (Rational.realMatrix A) u y.real - Game.pay (Rational.realMatrix A) x.real y.real ≤ 897 / 5000) ∧
+      ∀ (v : Game.Dist J),
+        Game.pay (Rational.realMatrix B) x.real v - Game.pay (Rational.realMatrix B) x.real y.real ≤ 897 / 5000
+Stitch.Kernel.Replay.length_1794 : Fixed.LengthBound
+'Stitch.Kernel.Replay.allLeaves' depends on axioms: [propext, Quot.sound]
+'Stitch.Kernel.Replay.static_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.game_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.execution_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.rational_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.bit_cost_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.circuits_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.advice_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.length_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.dense_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: all ten declarations use only standard kernel axioms.
+
+leanchecker -v Forest.All Forest.Final Forest.Conclusion
+replaying Forest.Conclusion
+replaying Forest.Final
+replaying Forest.All
+Exit code 0

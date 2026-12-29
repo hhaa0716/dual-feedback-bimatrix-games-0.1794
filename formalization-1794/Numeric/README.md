@@ -13,7 +13,7 @@
 - [Tight.lean](Tight.lean) 内嵌 [tight.txt](../certificate/tight.txt) 的整数见证。`Stitch.IntCert.Tight.accepted` 由 `decide +kernel` 证明这个盒的 12 个控制分别给出列出的精确分子，含 396 次支撑验算。`Tight.maximum` 确定盒内最大分子和索引，`Tight.member` 证明该盒属于实际覆盖树。
 - [Sound.lean](Sound.lean) 给出验收逻辑的条件定理。`checkFrame_spec` 从成功结果提取长度、六个端点及同一组质量和乘子的验收结论。`checkLeaf_valid`、`checkLeaf_control` 提供质量、盒条件，以及每个有效分支和每一对合法索引的 `calcControl` 成功证据。
 - `verifyList` 同步消费叶盒和数据包，要求两列同时结束。`verifyList_append` 可合并分片结论。`verifiedCover_of_chunks` 证明所有分片整体验收蕴含 `VerifiedCover`，即覆盖树的每个叶盒都有通过 `checkFrame` 的见证。
-- [Main.lean](Main.lean) 用 Lean 原生程序逐盒调用同一个纯函数 `checkFrame`，按顺序收集结果并检查流结束。全量运行依赖 Lean 编译器、运行时和输入输出。当前尚未给出 `verifyChunks parts = true` 覆盖全部叶盒的内核证明，运行日志没有引入为公理。可选的[全域证明](../Optional/README.md) 用 39 批 `native_decide` 证明 `VerifiedCover`，完整定理保留这些原生计算依赖。
+- [Main.lean](Main.lean) 用 Lean 可执行程序调用纯函数 `checkFrame`，便于交叉检查。正式数值证明从[内核验算](../Kernel/README.md)取得每个叶盒的 `Accepted`，再由[连接定理](../Kernel/Game.lean)推出静态不等式。这条路径直接验证见证，程序输出和字节流解析结果均不作为公理。
 
 ## 复现
 

@@ -1,0 +1,93 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Witness bytes 1173929416 SHA256 f4c39b7b84d55d17565c107a6055478db593245f7856dcf2b837904ec648ac11
+Layout checked for all 952 cells and 78188 boxes. Numerical evaluations are separate.
+Shard subtotal 78188 / 78188 leaves (1426.8s)
+Checked Forest/All 5d0b46e0dab600a016bc6636ba3aa2fa3541bb72036cfe55493379d97e0bc937 3.88s 'Stitch.Kernel.Replay.allLeaves' depends on axioms: [propext, Quot.sound]
+PASS: all 78188 numerical witnesses assembled by kernel reduction.
+Checked Forest/Final 812b47a13f1147fcda31ad9e85b87e0729926d713abdf2d0449a8a27963dbd50 10.70s Stitch.Kernel.Replay.execution_1794 {I J : Type} [Fintype I] [Fintype J] [Nonempty I] [Nonempty J] {A B : I → J → ℝ}
+PASS: numerical forest linked to game theorems.
+
+The following lines are from the kernel build logs of the row and aggregate modules.
+Link e6d303691764009c44b0a8b37526917a5ff0462cebced62e390eba8e24136990
+'Stitch.Kernel.Replay.complete' depends on axioms: [propext, Quot.sound]
+R00 564b56be47c95f9427e4b05778f4e42c98fa1c7778b352c09740c365560be7bb
+'Stitch.Kernel.Replay.verified00' depends on axioms: [propext, Quot.sound]
+R01 c3e8936590259d82542a4092b911eaa13a24adf8f266def6911a23605615a128
+'Stitch.Kernel.Replay.verified01' depends on axioms: [propext, Quot.sound]
+R02 5d296ce757ce3e8446661cf5495b574dbc541b4016d4380dfef0dfde567dd2f7
+'Stitch.Kernel.Replay.verified02' depends on axioms: [propext, Quot.sound]
+R03 0763ee20155441ee708edc553f8258f3912a1d4adf7b52d23f7bab574cfa20e7
+'Stitch.Kernel.Replay.verified03' depends on axioms: [propext, Quot.sound]
+R04 0fd2d85c920c19bb52433887fc00fa295b4d2dec308812d22d2fc0aa4ab61d38
+'Stitch.Kernel.Replay.verified04' depends on axioms: [propext, Quot.sound]
+R05 3d8861c49dc1f596cb4361eea45a38f480302ca5c0cdcc911a96505ccd303da7
+'Stitch.Kernel.Replay.verified05' depends on axioms: [propext, Quot.sound]
+R06 54b340926f04d140eec8d708b688822c8ea929e8336c98cc3e4bff8b5146b97b
+'Stitch.Kernel.Replay.verified06' depends on axioms: [propext, Quot.sound]
+R07 05d5cb2cb631836b46d05e76482dc468ff140efdd9d4ec2d15ac579c1ed68cd9
+'Stitch.Kernel.Replay.verified07' depends on axioms: [propext, Quot.sound]
+R08 6b18282d7006568f4d2e0a0102e9ab943239ce1a5f34611f8db88043bf12cb08
+'Stitch.Kernel.Replay.verified08' depends on axioms: [propext, Quot.sound]
+R09 96441d9aa3e901f64802ccaf3796a6e4fd4cb89a6c6a81e6a6c57868efd80217
+'Stitch.Kernel.Replay.verified09' depends on axioms: [propext, Quot.sound]
+R10 8ad91425d8c0ab95f64f479143a6b2bc7a7aa6eef2893cd9145dc04204c43973
+'Stitch.Kernel.Replay.verified10' depends on axioms: [propext, Quot.sound]
+R11 78b94c858a86cddc337016be260af799e0f0fbb7d72d6c845e25bdd04032c125
+'Stitch.Kernel.Replay.verified11' depends on axioms: [propext, Quot.sound]
+R12 eb22a655a325f41a8c5d2d531dca4d4b5c8a0c2cce10b1a660823269b379d2f2
+'Stitch.Kernel.Replay.verified12' depends on axioms: [propext, Quot.sound]
+R13 578b86f853d32e2f0d04facf653c581fb9c70a56c4b08c89f76939d0fb584ed6
+'Stitch.Kernel.Replay.verified13' depends on axioms: [propext, Quot.sound]
+R14 efe1cd9972b785e829b89ae64a4a2460bbd01dc46b2cbf877262fc259ac5479b
+'Stitch.Kernel.Replay.verified14' depends on axioms: [propext, Quot.sound]
+R15 d927b8f8b312e468614b007ff785b686ff4bd399c50346890f94dab2074c4578
+'Stitch.Kernel.Replay.verified15' depends on axioms: [propext, Quot.sound]
+R16 71c8a1b8ed5783c019774d32396b4e53d486580da3527ca923795f0363e37f02
+'Stitch.Kernel.Replay.verified16' depends on axioms: [propext, Quot.sound]
+R17 645e736d3b455a31146abb8910a70528dbde7b7a7f064016f4ae0ba5005da0b8
+'Stitch.Kernel.Replay.verified17' depends on axioms: [propext, Quot.sound]
+R18 0a72a722398d05ff714965a32d0fe20419746387d165cca22c3f52ba52ba8174
+'Stitch.Kernel.Replay.verified18' depends on axioms: [propext, Quot.sound]
+R19 b2bd0bf2deba74572884b07224763c1a46c794fcbca89acfd59428afe4e2c696
+'Stitch.Kernel.Replay.verified19' depends on axioms: [propext, Quot.sound]
+R20 d49188b7eac893918e4363dece5b7d984a261b83b07b7144117bf475065fb6c5
+'Stitch.Kernel.Replay.verified20' depends on axioms: [propext, Quot.sound]
+R21 fc56c1b3d945d916d7a139aae87db3cd225adfb194392aac6a5c084982528bc7
+'Stitch.Kernel.Replay.verified21' depends on axioms: [propext, Quot.sound]
+R22 4c2d9accfcfccddaf011b730c78f95df082892cb8a7b71b2adf3b0444420a0d7
+'Stitch.Kernel.Replay.verified22' depends on axioms: [propext, Quot.sound]
+R23 1d5c1008737ded7d96c3e5197f0ad2b07a4c64e62572ddf6efbcd5e5ef2fd3d2
+'Stitch.Kernel.Replay.verified23' depends on axioms: [propext, Quot.sound]
+R24 1978b1feb66ff9e9c57645dd9e524c372e27fdb3ce6514ff1f9461634a880a4c
+'Stitch.Kernel.Replay.verified24' depends on axioms: [propext, Quot.sound]
+R25 b3282eb80fec654db7d632dcb208547ea961b640b6715b98c5d437e5d8dabe04
+'Stitch.Kernel.Replay.verified25' depends on axioms: [propext, Quot.sound]
+R26 f77cdfd1322916b2805336be5d3a51ed69a0c90fade43fdf50231c6acd602fc4
+'Stitch.Kernel.Replay.verified26' depends on axioms: [propext, Quot.sound]
+R27 77b737a783eca41f6498d63d49b92886a2bca518019945105f7d4adf3ad442d5
+'Stitch.Kernel.Replay.verified27' depends on axioms: [propext, Quot.sound]
+All 5d0b46e0dab600a016bc6636ba3aa2fa3541bb72036cfe55493379d97e0bc937
+'Stitch.Kernel.Replay.allLeaves' depends on axioms: [propext, Quot.sound]
+Final 812b47a13f1147fcda31ad9e85b87e0729926d713abdf2d0449a8a27963dbd50
+Stitch.Kernel.Replay.execution_1794 {I J : Type} [Fintype I] [Fintype J] [Nonempty I] [Nonempty J] {A B : I → J → ℝ}
+  (hA : Game.Box A) (hB : Game.Box B) (a : QMat A) (b : QMat B) {s : Game.Dist I} (qs : QDist s) (hs : Game.Safe A s)
+  (hi : ∀ (i : I), Game.Fails A B (Game.point i))
+  (hj : ∀ (j : J), Game.Fails (Game.flipM B) (Game.flipM A) (Game.point j)) :
+  (∃ σ, QProgram σ) ∧
+    ∀ (σ : Policy A B),
+      QProgram σ →
+        ∃ H,
+          Program.Executes σ s H ∧
+            (∀ (t : Fin limit), QRound (H.step t)) ∧
+              (∀ (t : Fin limit) (l : BaseVertex), QProb (prediction H.data t l)) ∧
+                (∃ t, (∀ j < t, Program.AllDual σ (prediction H.data j)) ∧ Program.Hit σ (prediction H.data t)) ∧
+                  ∃ x y, QDist x ∧ QDist y ∧ Game.Nash A B x y
+Stitch.Kernel.Replay.rational_1794 {I J : Type} [Fintype I] [Fintype J] [Nonempty I] [Nonempty J] (A B : I → J → ℚ)
+  (hA : ∀ (i : I) (j : J), 0 ≤ A i j ∧ A i j ≤ 1) (hB : ∀ (i : I) (j : J), 0 ≤ B i j ∧ B i j ≤ 1) :
+  ∃ x y,
+    (∀ (u : Game.Dist I), Game.pay (realMatrix A) u y.real - Game.pay (realMatrix A) x.real y.real ≤ 897 / 5000) ∧
+      ∀ (v : Game.Dist J), Game.pay (realMatrix B) x.real v - Game.pay (realMatrix B) x.real y.real ≤ 897 / 5000
+'Stitch.Kernel.Replay.static_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.game_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.execution_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.rational_1794' depends on axioms: [propext, Classical.choice, Quot.sound]

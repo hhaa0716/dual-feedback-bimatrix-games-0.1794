@@ -1,0 +1,73 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checked Stitch/CoverList 5e8866adf5a2fc4a32be90fd572175b87fa27c12b02960dc43e011d72d3fbf6f 10.97s replaying Stitch.CoverList
+Checked Numeric/Core 8fa951bf4f4b1b6098378c1f3818f4d8b69445cd74146a4cf25ac4d66a464e9d 4.47s replaying Numeric.Core
+Checked Numeric/Formula f217e24a6694b21bda4a5521e424cfb4805244c41302c183af4beca4cd3446fd 4.64s replaying Numeric.Formula
+Checked Numeric/Check 5e050d351bfb7072e7852bfe3f5e0e1d52564dacfbe88e7603dfbcafa6a8d486 5.84s replaying Numeric.Check
+Checked Numeric/Decode 4f20ea7df7e816243967ab852f206e255a838b0a888e0fa2fa0a4c343165f1e5 5.19s replaying Numeric.Decode
+Checked Numeric/Sound 0f83f8b7e84571377138b51844aa3d491c055a030ed77c1072fa6fc4920db5b4 4.78s 'Stitch.IntCert.verifiedCover_of_chunks' depends on axioms: [propext, Quot.sound]
+'Stitch.IntCert.VerifiedCover.leaf' depends on axioms: [propext, Quot.sound]
+'Stitch.IntCert.checkLeaf_control' depends on axioms: [propext, Quot.sound]
+'Stitch.IntCert.checkFrame_spec' depends on axioms: [propext, Quot.sound]
+replaying Numeric.Sound
+Checked Kernel/Grid 3a6f35147bb31f2cc82c72ab202a5ee44c925d025705823249372551d92738a0 4.92s 'Stitch.Kernel.dimensions' does not depend on any axioms
+'Stitch.Kernel.full' depends on axioms: [propext, Quot.sound]
+replaying Kernel.Grid
+Checked Forest/L00 98e7a21813f0404a1593c6cc6fb6c3cbacb8bf0fb101f3a06171dcbe8a5689ae 7.03s 'Stitch.Kernel.Replay.line00' depends on axioms: [propext, Quot.sound]
+replaying Forest.L00
+Checked Forest/L01 a186cc2d60f38caf089bfcc1cb7126722a844dbe4bdb9fab1ebb2fec0299b348 7.20s 'Stitch.Kernel.Replay.line01' depends on axioms: [propext, Quot.sound]
+replaying Forest.L01
+Checked Forest/L02 aa73344df0e1f54f374b21ba8fec96c3608f0c5905130c129419390db9217782 6.14s 'Stitch.Kernel.Replay.line02' depends on axioms: [propext, Quot.sound]
+replaying Forest.L02
+Checked Forest/L03 0cdc3fd81511ae4a92bcd43d23a286c2f326ca86e20f99360e24303966d01b72 6.16s 'Stitch.Kernel.Replay.line03' depends on axioms: [propext, Quot.sound]
+replaying Forest.L03
+Checked Forest/L04 aefbbb1d983b1eea0042f03134ecd963ba944f39e3a736b334315dc15e984cdc 5.62s 'Stitch.Kernel.Replay.line04' depends on axioms: [propext, Quot.sound]
+replaying Forest.L04
+Checked Forest/L05 5c1be4eef933a5a340665ee037b48dfbfd5a055285095739889e0385f902f5f5 5.75s 'Stitch.Kernel.Replay.line05' depends on axioms: [propext, Quot.sound]
+replaying Forest.L05
+Checked Forest/L06 76443a6b98213aa7c9b86ddb064c2c75ec958e6352ba9f74393eaaa41250b4ad 5.55s 'Stitch.Kernel.Replay.line06' depends on axioms: [propext, Quot.sound]
+replaying Forest.L06
+Checked Forest/L07 2117c282d7c121c45ef4a285b9efbb04f34d2b09cffa2fbce3af96a636bb6eb4 6.11s 'Stitch.Kernel.Replay.line07' depends on axioms: [propext, Quot.sound]
+replaying Forest.L07
+Checked Forest/L08 3bdac0aab534d8811375bd77d6a2eeb1a2d411d5d7f5729b49294d691c4753ff 7.56s 'Stitch.Kernel.Replay.line08' depends on axioms: [propext, Quot.sound]
+replaying Forest.L08
+Checked Forest/L09 e66c0f00c4c35b5f6c000694f3474ebd4e5f8b7fdc28fc1e78eff154c49f0871 9.95s 'Stitch.Kernel.Replay.line09' depends on axioms: [propext, Quot.sound]
+replaying Forest.L09
+Checked Forest/L10 68ea43032b4f1c1d4514d514716c1cbb83696f1b8f2ecba51ec5be56346d9244 13.48s 'Stitch.Kernel.Replay.line10' depends on axioms: [propext, Quot.sound]
+replaying Forest.L10
+Checked Forest/L11 26f910a8d76e512d896d11d7c76b30a31d05b69c651767deaf6a1df7bb2d3c31 12.47s 'Stitch.Kernel.Replay.line11' depends on axioms: [propext, Quot.sound]
+replaying Forest.L11
+Checked Forest/L12 c42ed81dc262e701deb8141b66f08366670fb5b99580d10622820e6fd3427c8b 12.91s 'Stitch.Kernel.Replay.line12' depends on axioms: [propext, Quot.sound]
+replaying Forest.L12
+Checked Forest/L13 5e4b4cc46789ec5e2e3606aa28854c528379cae5cee9f791c77e615b2ab6d6a6 12.81s 'Stitch.Kernel.Replay.line13' depends on axioms: [propext, Quot.sound]
+replaying Forest.L13
+Checked Forest/L14 a5564ca5438e6dd49ecaa7cf12ac63c06b2da6cefac6fcfe6262d4ebea17e526 21.52s 'Stitch.Kernel.Replay.line14' depends on axioms: [propext, Quot.sound]
+replaying Forest.L14
+Checked Forest/L15 c9c350807d86835217c64e3e40dffea3e3b9d15c6cad99f8cd78197de7007431 23.09s 'Stitch.Kernel.Replay.line15' depends on axioms: [propext, Quot.sound]
+replaying Forest.L15
+Checked Forest/L16 776472ae9210578cdcef6daaa9fe4407e58b0bcc5b7111b8658d79bb873b010e 16.24s 'Stitch.Kernel.Replay.line16' depends on axioms: [propext, Quot.sound]
+replaying Forest.L16
+Checked Forest/L17 57e4f255c94fed099bc3d921be4b6689c3bd26e35d122cf8d52a34724bd5cf2b 13.81s 'Stitch.Kernel.Replay.line17' depends on axioms: [propext, Quot.sound]
+replaying Forest.L17
+Checked Forest/L18 92d4b68157b89eda97c115f91e386d150c013962af85ba8282c2b599ee7c3506 13.86s 'Stitch.Kernel.Replay.line18' depends on axioms: [propext, Quot.sound]
+replaying Forest.L18
+Checked Forest/L19 a7031fc11f63b5007d43d2750259f980229904be97c78dc6aaacca712ee9d7da 14.03s 'Stitch.Kernel.Replay.line19' depends on axioms: [propext, Quot.sound]
+replaying Forest.L19
+Checked Forest/L20 8e846aa8bb2a8785edf9a14a226901e00557b4f03ace03c06cdcdebde7ccf778 14.48s 'Stitch.Kernel.Replay.line20' depends on axioms: [propext, Quot.sound]
+replaying Forest.L20
+Checked Forest/L21 657ef784bcec8567e8a3261fa3b31b657c5461ee41df5c096602b10d77209610 14.73s 'Stitch.Kernel.Replay.line21' depends on axioms: [propext, Quot.sound]
+replaying Forest.L21
+Checked Forest/L22 7a03d5befef6090f3123a499f9d2b26929d2ae23bf2a8c933edde09205d87a84 8.76s 'Stitch.Kernel.Replay.line22' depends on axioms: [propext, Quot.sound]
+replaying Forest.L22
+Checked Forest/L23 8d107eee8a5a92ca751a16b16f675a1a1d8799fdbbb0a0249bcac55d5aa832bd 7.50s 'Stitch.Kernel.Replay.line23' depends on axioms: [propext, Quot.sound]
+replaying Forest.L23
+Checked Forest/L24 cd3d43546cd1f51d1409575ed3592971ab603658452590a368dbb2555c4399fd 6.75s 'Stitch.Kernel.Replay.line24' depends on axioms: [propext, Quot.sound]
+replaying Forest.L24
+Checked Forest/L25 62b930b61d1f7987f859758ed3a319af533e92a680a80870b92acc4a8f8eb9f7 6.77s 'Stitch.Kernel.Replay.line25' depends on axioms: [propext, Quot.sound]
+replaying Forest.L25
+Checked Forest/L26 65992aab3ffa726c9b08307142d1b335569fdb06a91a2102231c69cdafddcbbe 6.17s 'Stitch.Kernel.Replay.line26' depends on axioms: [propext, Quot.sound]
+replaying Forest.L26
+Checked Forest/L27 2c69e133b76bb2ab6ce9c50c5951de008579e8419fe77552cb26f0771bfa0d35 6.05s 'Stitch.Kernel.Replay.line27' depends on axioms: [propext, Quot.sound]
+replaying Forest.L27
+Checked Forest/Link e6d303691764009c44b0a8b37526917a5ff0462cebced62e390eba8e24136990 3.81s 'Stitch.Kernel.Replay.complete' depends on axioms: [propext, Quot.sound]
+replaying Forest.Link
+Layout checked for all 952 cells and 78188 boxes. Numerical evaluations are separate.

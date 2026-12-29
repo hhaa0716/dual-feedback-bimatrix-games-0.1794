@@ -1,20 +1,21 @@
 # 0.1794 双矩阵博弈保证的 Lean 验证
 
-**结论**　对任意非空有限双矩阵博弈，若输入为 $[0,1]$ 内的有理数，存在一对有理混合策略，使任一方单独改用任意实混合策略后，期望收益至多增加 $897/5000=0.1794$。相对 $0.18$ 的差为 $0.0006$。这里讨论普通加性近似纳什均衡，未证明良支撑近似均衡。
+对任意非空有限双矩阵博弈，若两张收益矩阵的条目都是 $[0,1]$ 内的有理数，输出的两组有理混合策略使任一方改用任意实混合策略后的收益增量至多为 $897/5000=0.1794$。这比 $0.18$ 低 $0.0006$。结论是普通加性近似纳什均衡，未涉及良支撑近似均衡。
 
-**如何核对算法保证**　仅证明策略存在不能说明给定算法会找到它。[`execution_1794` 和 `rational_1794`](Optional/AllGames.lean) 分别给出反馈过程的有限时域保证和有理输入输出定理。若初始检验未退出，选择安全方后，存在保持有理性的合法选择规则。对每一种这样的确定性规则，Lean 构造基于同一份旧历史的轨迹，证明两层顶点查询会在规定时域内首次成功，并证明成功的查询可修复为满足界的策略。若初始检验已成功，[`Rational.output`](Stitch/QRun.lean) 也处理直接返回与交换玩家的分支。
+**数值证书已由内核验完。** [最终定理](Kernel/Conclusion.lean.in) 通过 [`Forest.Final`](Kernel/Final.lean.in) 引入 78,188 个叶盒的闭合证明。2,243 个分片覆盖全部 952 组。旧版的 39 批 `native_decide` 已从当前源码移除。对 [十条终局声明](logs/conclusion.txt) 的检查只允许 `propext`、`Classical.choice` 和 `Quot.sound`。最终定理无需假设 `StaticHyp`、数值判定结果或外部精确 LP 求解器的时间界。
 
-**信任边界**　静态证书、全参数域覆盖、动态归约、执行轨迹和有理结果已在 Lean 中连接。完整实例使用官方 `native_decide` 进行 39 批整数计算。逐批依赖出现在 [`#print axioms` 清单](Optional/replay.log) 中。普通内核构建隔离这 39 批，仅保留一个可核验的证书前提。最紧盒另有纯内核验算。当前未在 Lean 中实现可执行的多项式时间有理 LP 求解器，也未形式化整个算法的图灵机位复杂度。多项式位时间论证见[动态证明第 8 节](certificate/dynamic.md)。理论时域极大，未实际运行整个博弈算法。本文不作优先权判断。
+**位复杂度已验证到非一致程序族。** 对每个长度上限 $L$，存在一份所有维数共用的程序位串。Lean 证明了程序长度及[计费模型](Fixed/README.md)中的执行费用均受同一个多项式控制，并证明实际输出位串可解码为满足上述保证的策略。产生这份程序位串的一致多项式时间生成算法，以及通用图灵机的运行时间，仍未形式化。理论网格和时域极大，未实际执行整个理论算法。
 
-**English summary.** The Lean proof links a finite integer certificate to the continuous slope domain, the dynamic reduction, the online execution and rational output. For normalized rational games the two regrets against arbitrary real mixed deviations are at most 897/5000. The full instance uses 39 official `native_decide` computations. The kernel-only build leaves their common certificate premise explicit. The polynomial bit-time analysis is a mathematical argument outside Lean.
+**English summary.** The Lean kernel checks all 78,188 leaves of the numerical certificate. No native decision axioms remain in the final theorems. Both players' additive regrets are at most 897/5000 against arbitrary real mixed deviations. For every input length cap, a single polynomial-size advice string works across all dimensions. Its evaluation has polynomial cost under the specified bit tariffs, including the integer matrix-game solver. The proof does not establish a uniform polynomial-time advice generator or a Turing machine runtime bound.
 
 | 核查目的 | 入口 |
 |---|---|
-| 阅读数学证明 | [动态归约](certificate/dynamic.md) · [静态证书](certificate/static.md) · [独立交叉推导](certificate/cross.md) |
-| 核对全域通用性 | [覆盖树](Stitch/CoverList.lean) · [闭盒覆盖](Stitch/Cover.lean) · [分段节点](Stitch/CoverKnots.lean) · [整数到静态定理](Stitch/Verified.lean) |
-| 核对量词和轨迹 | [两层顶点测试](Stitch/GridExecution.lean) · [有理执行](Stitch/QRun.lean) · [任意实混合偏离](Stitch/RationalGame.lean) |
-| 重放 | [主工程](Stitch.lean) · [内核日志](logs/lean.txt) · [整数程序](Numeric/README.md) · [全量原生证明](Optional/README.md) |
-
+| 数学推导 | [动态归约](certificate/dynamic.md) · [静态证书](certificate/static.md) · [独立交叉推导](certificate/cross.md) |
+| 验证全域与算术 | [覆盖树](Stitch/CoverList.lean) · [闭盒覆盖](Stitch/Cover.lean) · [分段节点](Stitch/CoverKnots.lean) · [打包算术](Packed/README.md) · [验收条件](Kernel/Accepted.lean) |
+| 核对执行与量词 | [精确查询轨迹](Stitch/GridExecution.lean) · [有理执行](Stitch/QRun.lean) · [定精度反馈](Fixed/Trace.lean) · [策略选择](Fixed/Algorithm.lean) |
+| 核对位复杂度 | [证明说明](Fixed/README.md) · [解释器与费用](Fixed/Execute.lean) · [长度上限定理](Fixed/Bundle.lean) · [非填充位长](Fixed/Encoding.lean) |
+| 核对实测结果 | [工程重放](logs/modules.txt) · [分片摘要](logs/shards.txt) · [全域拼接](logs/kernel.txt) · [最终公理表](logs/conclusion.txt) |
+| 复现 | [工程脚本](audit.py) · [数值分片步骤](Kernel/README.md) · [独立整数程序](Numeric/README.md) |
 
 ## 一　最容易出错的五处
 
@@ -134,7 +135,7 @@ $12\cdot4.6\cdot10^{12}\cdot10^{12}\cdot10^8\cdot3060<2^{124}$
 2. [整数检查器](Numeric/Check.lean) 逐项核对端点、质量、截断分支、乘子、八个残差与严格整数阈值。[`Sound`](Numeric/Sound.lean) 从成功的验算中提取每个合法索引的条件。[`Blossom`](Stitch/Blossom.lean) 和 [`IntScore.score_bound`](Stitch/IntScore.lean) 把实际整数公式、舍入误差、锚点、六行放松和支撑界转成实数不等式。C++ 单纯形只负责提出见证，浮点最优性不参与证明。
 3. [`Certificates.leaf_bound`](Stitch/Certificates.lean) 对固定可行收益向量使用参数凸组合，得到整盒结论。每个斜率分支包含 $4\times3$ 个控制，每个控制可独立处理 $11\times3$ 个八维向量。`points` 在选定三元组后先选两组质量，随后对所有可行收益向量成立。
 4. [`Fine.static_of_points`](Stitch/Fine.lean) 使用分段原函数端点差，将 11 段上的时间控制连接到 $K=765\cdot12\cdot10^{12}$ 个细窗口。每个二次基的非负权重在整段求和为 $1/3$。这一步直接证明算法所需的 [`Endgame.StaticHyp windows`](Stitch/Endgame.lean)，避开了早期版本中更强的积分前提 `Density.IntegralHyp`。
-5. [`Verified.static_1794`](Stitch/Verified.lean) 唯一的证书前提 `VerifiedCover` 是每个实际叶盒存在一份通过纯函数验算的见证。[`Native.join`](Optional/Chunk.lean) 用列表等式连接相邻半开区间。前 38 批各 2,048 盒，末批 364 盒，整表长度由内核证明。[`Native.accepted`](Optional/Accepted.lean) 消去证书前提。
+5. [`Grid`](Kernel/Grid.lean) 将覆盖树的顺序叶表分解为 28 行、每行 34 组。每个叶盒使用一组公共质量，全部有效分支和控制分别提交对偶见证。[`Packed.Fast.sound`](Packed/FastCheck.lean) 将内核算出的 `Fast.Checked` 推回原始整数公式的 `Accepted`。[`static_of_accepted`](Kernel/Game.lean) 经过 `Certificates.listed` 接入连续参数定理。`Forest.All` 的全称量词覆盖任意 `B` 和任意 `Cover.Leaf B` 证明。
 
 ### 动态归约与实际查询
 
@@ -148,25 +149,27 @@ $12\cdot4.6\cdot10^{12}\cdot10^{12}\cdot10^8\cdot3060<2^{124}$
 
 [`QHistory`](Stitch/QHistory.lean) 仅假定锚点、标签和此前所有记录有理。[`QRun`](Stitch/QRun.lean) 按时间归纳，构造有理执行并证明时域内有可修复的查询。[`RationalGame`](Stitch/RationalGame.lean) 显式给出以 `ℚ` 为权重类型的两份策略，对手允许任意实混合偏离。
 
-有理性证明使用经典选择，未从 Lean 提取具体可运行的 LP 算法。手写复杂度证明使用有理线性规划的多项式位时间定理和顶点解位长界。所有窗口、细分层数和时域是与输入无关的有限常数。该论证不保证任意有理选择规则都有多项式代价。
+精确的有理执行给出第一条正确性证明。为了把求解器本身也纳入费用界，[定精度版本](Fixed/README.md) 使用整数遗憾匹配与三变量精确可行性检验。它在失败时允许对偶阈值损失 $10^{-24}$，成功时仍须满足原阈值。对共享历史的扰动引理将误差吸收到已核验的静态条件里。算法在两个方向上都展开到同一固定时域，最后选取通过两项实际遗憾检验的候选。此证明覆盖全部候选、全部求解费用、程序串及输入输出。原手写推导的第 8 节讨论的是精确 LP 路线。
 
-## 四　复现
+## 四　从源码重建终局定理
 
-使用 Lean 4.33.1、Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`、Python 3.9 或以上。完整原生验证另需支持 `__int128` 的 GCC。从含 `lakefile.toml` 的目录运行。
+使用 Lean 4.33.1、Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`、Python 3.9 或以上和支持 `__int128` 的 GCC。以下命令从含 `lakefile.toml` 的目录运行。建议在项目外使用两个新的空目录，并预留数十 GB 空间。内存较少时可把并发度 `-j` 降到 1。
 
 ~~~sh
 lake update
 lake exe cache get
-lake build Stitch
-python -B replay.py -j 4
-python -B Optional/replay.py --out ../native-1794 --build .lake/build/lib/lean
+python -B audit.py --out ../core-1794 -j 2
+python -B Kernel/replay.py --out ../forest-1794 --mode fast --game --size 40 --group-from 5001 --table-from 10001 --join-rows --build ../core-1794 -j 4
+python -B audit.py --out ../core-1794 --forest ../forest-1794 --link-only
 ~~~
 
-`replay.py` 在空临时目录中编译普通工程的全部模块，再用 `leanchecker` 重放声明。已缓存依赖时可直接运行 `python -B replay.py --bin PATH_TO_LEAN_BIN --packages PATH_TO_LAKE_PACKAGES -j 4`。普通工程不导入 `Optional`，没有 `sorry`、用户增加的公理或原生计算依赖。主定理的基础公理为 `propext`、`Classical.choice`、`Quot.sound`。
+1. `audit.py` 编译所有维护中的普通模块并调用 `leanchecker` 重放声明。`--base` 只供复用可信的 `Stitch`、`Numeric`、`Feedback` 和 `OracleCost` 构建。独立复核时按上面的命令从空目录开始。
+2. `Kernel/replay.py` 从覆盖树导出盒表，调用 C++ 程序产生候选见证。Lean 为每个分片生成可核对的证明，再合并成 `Forest.All` 和 `Forest.Final`。每个分片在编译时都由内核验算。`--replay` 可为每个生成模块另外调用一次 `leanchecker`。本次额外重放了[抽查分片](Kernel/README.md)。程序的布尔输出、散列和浮点计算都不能替代证明。
+3. `--link-only` 从这两个可信构建目录导入声明，编译 `Forest.Conclusion`，检查十条终局声明的公理白名单。`length_1794` 是按输入长度合并的位串定理。`execution_1794` 是对精确反馈策略的首次成功定理。`rational_1794` 量化任意实混合偏离。生成文件只保留在本地构建目录中。
 
-最后一条命令重建整数见证和原生分片。使用尚不存在的输出目录，预留约 4 GB 空间，缺少 OpenMP 时加 `--serial`。脚本会在重放后检查四个定理的公理表是否精确等于三项标准公理加 39 项原生依赖。`leanchecker` 重放声明时保留原生依赖。见[完整说明](Optional/README.md)和[本次重放记录](Optional/replay.log)。
+已有依赖缓存时可为两个 Python 脚本指定 `--bin PATH_TO_LEAN_BIN --packages PATH_TO_LAKE_PACKAGES`。核验中断后可使用自己的构建目录续跑。第三方提供的缓存不属于独立验证。早期的 `replay.py` 仍可单独重放原来的 67 个基础模块。
 
-另可运行以下独立复算。`Numeric/leaf.py` 用 `decide +kernel` 验算指定叶盒。三行示例覆盖两类截断和最紧仿射盒。全树的纯内核逐盒归约尚未完成。
+以下命令提供独立复算。`Numeric/leaf.py` 用 `decide +kernel` 检查两类截断和最紧仿射盒。
 
 ~~~sh
 python -B Numeric/run.py -j 4

@@ -1,0 +1,41 @@
+import Forest.Final
+import Fixed.Encoding
+
+/-! This file imports both the kernel-checked instance and the metered solver.
+The only parameters of the final results are quantified inside the definitions. -/
+namespace Stitch.Kernel.Replay
+
+theorem bit_cost_1794 :
+    Bit.EndToEnd Fixed.rawSolver (Fixed.rawContract Fixed.mwContract) Fixed.policy :=
+  Fixed.bit_bound static_1794
+
+theorem circuits_1794 : Fixed.CircuitBound :=
+  Fixed.circuits static_1794
+
+theorem advice_1794 : Fixed.AdviceBound :=
+  Fixed.advice static_1794
+
+theorem length_1794 : Fixed.LengthBound :=
+  Fixed.advice_by_length static_1794
+
+theorem dense_1794 : Fixed.DenseBound :=
+  Fixed.dense_of_length length_1794
+
+#print Fixed.DenseBound
+#print Fixed.Normalized
+#print Fixed.Solves
+#print Fixed.LengthBound
+#check rational_1794
+#check length_1794
+
+#print axioms allLeaves
+#print axioms static_1794
+#print axioms game_1794
+#print axioms execution_1794
+#print axioms rational_1794
+#print axioms bit_cost_1794
+#print axioms circuits_1794
+#print axioms advice_1794
+#print axioms length_1794
+#print axioms dense_1794
+end Stitch.Kernel.Replay

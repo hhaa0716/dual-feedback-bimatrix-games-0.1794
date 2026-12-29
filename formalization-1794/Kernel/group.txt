@@ -1,0 +1,40 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Reused Stitch/CoverList 5e8866adf5a2fc4a32be90fd572175b87fa27c12b02960dc43e011d72d3fbf6f
+Reused Numeric/Core 8fa951bf4f4b1b6098378c1f3818f4d8b69445cd74146a4cf25ac4d66a464e9d
+Reused Numeric/Formula f217e24a6694b21bda4a5521e424cfb4805244c41302c183af4beca4cd3446fd
+Reused Numeric/Check 5e050d351bfb7072e7852bfe3f5e0e1d52564dacfbe88e7603dfbcafa6a8d486
+Reused Numeric/Decode 4f20ea7df7e816243967ab852f206e255a838b0a888e0fa2fa0a4c343165f1e5
+Reused Numeric/Sound 0f83f8b7e84571377138b51844aa3d491c055a030ed77c1072fa6fc4920db5b4
+Reused Kernel/Grid 3a6f35147bb31f2cc82c72ab202a5ee44c925d025705823249372551d92738a0
+Witness bytes 1173929416 SHA256 f4c39b7b84d55d17565c107a6055478db593245f7856dcf2b837904ec648ac11
+Reused Forest/L00 98e7a21813f0404a1593c6cc6fb6c3cbacb8bf0fb101f3a06171dcbe8a5689ae
+Reused Forest/L16 776472ae9210578cdcef6daaa9fe4407e58b0bcc5b7111b8658d79bb873b010e
+Reused Forest/L27 2c69e133b76bb2ab6ce9c50c5951de008579e8419fe77552cb26f0771bfa0d35
+Reused Forest/L24 cd3d43546cd1f51d1409575ed3592971ab603658452590a368dbb2555c4399fd
+Reused Packed/FastRaw d7221c7ed5dfec9c5e1304be662cb6b726a5ee72b7e56f6aa6797fa89e62d0ce
+Reused Packed/FastLiteral ff91a64bc1cd8778dcc9627ae6307155786bbc968820bf06f436e42a99e7e1b1
+Reused Packed/FastPoints 1f8ba1595c6f882c4fdff93f600e5e96b6881b7343d5b3ba02b722f50937d11d
+Reused Packed/FastWeights 30b489eb45290fa48deeabd972855b62ee4168b0f913e1563f232dda201b3dda
+Reused Packed/FastTest a178f92e14a97c4be8ffe5a50ea60677ca72f23fe77ebce90e4146aacd13e74f
+Checked Packed/FastGroup 54b62c130b25e4df751fa19ec90b054aa28d0894a72ff801987b90196ca47e0f 5.97s 'Stitch.Packed.Fast.valid_group' depends on axioms: [propext, Quot.sound]
+'Stitch.Packed.Fast.dMass_group' depends on axioms: [propext]
+'Stitch.Packed.Fast.checked' depends on axioms: [propext, Quot.sound]
+replaying Packed.FastGroup
+Shard subtotal 16 / 78188 leaves (0.0s)
+Shard subtotal 32 / 78188 leaves (0.1s)
+Shard subtotal 35 / 78188 leaves (0.1s)
+Shard subtotal 51 / 78188 leaves (0.1s)
+Checked Forest/B48248 cbe9c00c7bde2d5f2bb3544a3e7d124353c4eb45b9deff6322aab5c6fa1ed5b3 8.06s
+Shard subtotal 67 / 78188 leaves (8.2s)
+Checked Forest/B73691 a214b4d42282ab3775ce2877adf8142b391cbb37a73ec13530d25b494622e3ed 11.61s
+Shard subtotal 83 / 78188 leaves (11.8s)
+Checked Forest/B78186 c84ff27daa7af97d2579a1a2df213618e39b9fa94ee657ab31f13cc24ee9ee19 4.53s
+Shard subtotal 86 / 78188 leaves (12.7s)
+Reused Forest/C00_00 8b51b3713f5f0399177a1e006fca544db4e3e462a7561156dc26350e87dc7a27
+PARTIAL: 86 leaves in selected shards. No whole-forest conclusion.
+'Stitch.Kernel.Replay.shard48248' depends on axioms: [propext, Quot.sound]
+replaying Forest.B48248
+'Stitch.Kernel.Replay.shard73691' depends on axioms: [propext, Quot.sound]
+replaying Forest.B73691
+'Stitch.Kernel.Replay.shard78186' depends on axioms: [propext, Quot.sound]
+replaying Forest.B78186

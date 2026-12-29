@@ -1,6 +1,6 @@
 name = "stitch"
-version = "1.0.0"
-defaultTargets = ["Stitch"]
+version = "1.1.0"
+defaultTargets = ["Stitch", "Numeric", "Kernel", "Packed", "Bit", "Fixed", "Feedback", "OracleCost"]
 
 [[require]]
 name = "mathlib"
@@ -10,7 +10,30 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 [[lean_lib]]
 name = "Stitch"
 
-
 [[lean_lib]]
 name = "Numeric"
 globs = ["Numeric.+"]
+
+[[lean_lib]]
+name = "Kernel"
+globs = ["Kernel.+"]
+
+[[lean_lib]]
+name = "Packed"
+globs = ["Packed.+"]
+
+[[lean_lib]]
+name = "Bit"
+globs = ["Bit.+"]
+
+[[lean_lib]]
+name = "Fixed"
+globs = ["Fixed.+"]
+
+[[lean_lib]]
+name = "Feedback"
+globs = ["Feedback.+"]
+
+[[lean_lib]]
+name = "OracleCost"
+globs = ["OracleCost.+"]

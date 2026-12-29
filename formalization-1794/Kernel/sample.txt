@@ -1,0 +1,82 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Reused Stitch/CoverList 5e8866adf5a2fc4a32be90fd572175b87fa27c12b02960dc43e011d72d3fbf6f
+Reused Numeric/Core 8fa951bf4f4b1b6098378c1f3818f4d8b69445cd74146a4cf25ac4d66a464e9d
+Reused Numeric/Formula f217e24a6694b21bda4a5521e424cfb4805244c41302c183af4beca4cd3446fd
+Reused Numeric/Check 5e050d351bfb7072e7852bfe3f5e0e1d52564dacfbe88e7603dfbcafa6a8d486
+Reused Numeric/Decode 4f20ea7df7e816243967ab852f206e255a838b0a888e0fa2fa0a4c343165f1e5
+Reused Numeric/Sound 0f83f8b7e84571377138b51844aa3d491c055a030ed77c1072fa6fc4920db5b4
+Reused Kernel/Grid 3a6f35147bb31f2cc82c72ab202a5ee44c925d025705823249372551d92738a0
+Witness bytes 1173929416 SHA256 f4c39b7b84d55d17565c107a6055478db593245f7856dcf2b837904ec648ac11
+Reused Forest/L00 98e7a21813f0404a1593c6cc6fb6c3cbacb8bf0fb101f3a06171dcbe8a5689ae
+Reused Forest/L24 cd3d43546cd1f51d1409575ed3592971ab603658452590a368dbb2555c4399fd
+Reused Forest/L16 776472ae9210578cdcef6daaa9fe4407e58b0bcc5b7111b8658d79bb873b010e
+Reused Forest/L27 2c69e133b76bb2ab6ce9c50c5951de008579e8419fe77552cb26f0771bfa0d35
+Checked Packed/FastRaw d7221c7ed5dfec9c5e1304be662cb6b726a5ee72b7e56f6aa6797fa89e62d0ce 3.26s replaying Packed.FastRaw
+Checked Packed/FastLiteral ff91a64bc1cd8778dcc9627ae6307155786bbc968820bf06f436e42a99e7e1b1 3.55s replaying Packed.FastLiteral
+Checked Packed/FastPoints 1f8ba1595c6f882c4fdff93f600e5e96b6881b7343d5b3ba02b722f50937d11d 3.16s replaying Packed.FastPoints
+Checked Packed/FastWeights 30b489eb45290fa48deeabd972855b62ee4168b0f913e1563f232dda201b3dda 3.81s replaying Packed.FastWeights
+Checked Packed/FastTest a178f92e14a97c4be8ffe5a50ea60677ca72f23fe77ebce90e4146aacd13e74f 3.91s replaying Packed.FastTest
+Checked Forest/B00001 d59ba06f266c749083710737dcfd83881b20704338310f742c94460885656047 13.34s
+Shard subtotal 16 / 78188 leaves (13.4s)
+Checked Forest/B00017 e49a328d242c0524ac3cc6d6c0085998f44e0609604983db4f42447513272b60 13.48s
+Shard subtotal 32 / 78188 leaves (13.6s)
+Checked Forest/B00033 862295563c353780801d2e815b6a82e4afd4bea2259188fcfd39f5bd287df4d4 4.50s
+Shard subtotal 35 / 78188 leaves (17.9s)
+Checked Forest/B00771 e7c983b3897bd9c04a1a584d2ec1e557a69ce677b9d7d2343aaada908f3ccc42 15.81s
+Shard subtotal 51 / 78188 leaves (29.4s)
+Checked Forest/B48248 c3421b91c870a4c4b3e5c3e2bda922bbe966c1e06296c9122d065fd6a856be45 12.70s
+Shard subtotal 67 / 78188 leaves (30.7s)
+Checked Forest/B78186 315c2c6386b01a700a158eea73692df2362edc804393683f66f7d35573af8f11 8.61s
+Checked Forest/B73691 053bc3d914b05f7baaaf2c825e25383ab9690f575c91fd956bdc02213a4e3296 25.20s
+Shard subtotal 83 / 78188 leaves (54.7s)
+Shard subtotal 86 / 78188 leaves (54.7s)
+Checked Forest/C00_00 8b51b3713f5f0399177a1e006fca544db4e3e462a7561156dc26350e87dc7a27 5.49s 'Stitch.Kernel.Replay.verified00_00' depends on axioms: [propext]
+replaying Forest.C00_00
+PARTIAL: 86 leaves in selected shards. No whole-forest conclusion.
+
+Recorded theorem outputs for the seven shards and first complete cell
+'Stitch.Kernel.Replay.shard00001' depends on axioms: [propext]
+replaying Forest.B00001
+'Stitch.Kernel.Replay.shard00017' depends on axioms: [propext]
+replaying Forest.B00017
+'Stitch.Kernel.Replay.shard00033' depends on axioms: [propext]
+replaying Forest.B00033
+'Stitch.Kernel.Replay.shard00771' depends on axioms: [propext]
+replaying Forest.B00771
+'Stitch.Kernel.Replay.shard48248' depends on axioms: [propext]
+replaying Forest.B48248
+'Stitch.Kernel.Replay.shard73691' depends on axioms: [propext]
+replaying Forest.B73691
+'Stitch.Kernel.Replay.shard78186' depends on axioms: [propext]
+replaying Forest.B78186
+'Stitch.Kernel.Replay.verified00_00' depends on axioms: [propext]
+replaying Forest.C00_00
+
+Reusing these proofs on the same inputs
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Reused Stitch/CoverList 5e8866adf5a2fc4a32be90fd572175b87fa27c12b02960dc43e011d72d3fbf6f
+Reused Numeric/Core 8fa951bf4f4b1b6098378c1f3818f4d8b69445cd74146a4cf25ac4d66a464e9d
+Reused Numeric/Formula f217e24a6694b21bda4a5521e424cfb4805244c41302c183af4beca4cd3446fd
+Reused Numeric/Check 5e050d351bfb7072e7852bfe3f5e0e1d52564dacfbe88e7603dfbcafa6a8d486
+Reused Numeric/Decode 4f20ea7df7e816243967ab852f206e255a838b0a888e0fa2fa0a4c343165f1e5
+Reused Numeric/Sound 0f83f8b7e84571377138b51844aa3d491c055a030ed77c1072fa6fc4920db5b4
+Reused Kernel/Grid 3a6f35147bb31f2cc82c72ab202a5ee44c925d025705823249372551d92738a0
+Witness bytes 1173929416 SHA256 f4c39b7b84d55d17565c107a6055478db593245f7856dcf2b837904ec648ac11
+Reused Forest/L00 98e7a21813f0404a1593c6cc6fb6c3cbacb8bf0fb101f3a06171dcbe8a5689ae
+Reused Forest/L24 cd3d43546cd1f51d1409575ed3592971ab603658452590a368dbb2555c4399fd
+Reused Forest/L16 776472ae9210578cdcef6daaa9fe4407e58b0bcc5b7111b8658d79bb873b010e
+Reused Forest/L27 2c69e133b76bb2ab6ce9c50c5951de008579e8419fe77552cb26f0771bfa0d35
+Reused Packed/FastRaw d7221c7ed5dfec9c5e1304be662cb6b726a5ee72b7e56f6aa6797fa89e62d0ce
+Reused Packed/FastLiteral ff91a64bc1cd8778dcc9627ae6307155786bbc968820bf06f436e42a99e7e1b1
+Reused Packed/FastPoints 1f8ba1595c6f882c4fdff93f600e5e96b6881b7343d5b3ba02b722f50937d11d
+Reused Packed/FastWeights 30b489eb45290fa48deeabd972855b62ee4168b0f913e1563f232dda201b3dda
+Reused Packed/FastTest a178f92e14a97c4be8ffe5a50ea60677ca72f23fe77ebce90e4146aacd13e74f
+Shard subtotal 16 / 78188 leaves (0.1s)
+Shard subtotal 32 / 78188 leaves (0.1s)
+Shard subtotal 35 / 78188 leaves (0.1s)
+Shard subtotal 51 / 78188 leaves (0.2s)
+Shard subtotal 67 / 78188 leaves (0.2s)
+Shard subtotal 83 / 78188 leaves (0.2s)
+Shard subtotal 86 / 78188 leaves (0.2s)
+Reused Forest/C00_00 8b51b3713f5f0399177a1e006fca544db4e3e462a7561156dc26350e87dc7a27
+PARTIAL: 86 leaves in selected shards. No whole-forest conclusion.

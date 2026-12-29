@@ -1,0 +1,563 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Maintained sources and Lean output. Full declaration replay follows.
+Stitch, Numeric and the 27 upstream solver modules were supplied as local builds.
+d61903538b5e03087f040bc050cd25877dc866ff27c801e7f0a9635ad5aaabc4 Bit/Algorithm.lean
+'Stitch.Bit.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+d1a003dc0b4c4f49d165a788d1fb6ec1dd4a94758b947a53f2d151204dac53bf Bit/Base.lean
+d34fbbbe718d84daf531ba0e17644191368853860b52a93aef3350297f286f1f Bit/Budget.lean
+'Stitch.Bit.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+354282d0ffd1c4c89f748394f7178e3af7dbc1faf62f882ba920c2238d259087 Bit/Canonical.lean
+6ba6e7f59a49647ecb379fc177f075f7e571393e3b8b09f4047e3bee526a4163 Bit/Cell.lean
+'Stitch.Bit.program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.calc_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+44854e35ac77c85afe528396cee0ae6eb3595332d54663833f35157cb34487ea Bit/Choice.lean
+'Stitch.Bit.choose_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.calc_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+18be114703389bd54364448c424d2a0c8f23ec1b14594f113ef2b295019103ca Bit/Clear.lean
+'Stitch.Bit.clear_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+883d344b40d080a225ae97ef44bfbc4c345956263967f3b59613b4ceb6cb2d1c Bit/Contract.lean
+a6008f766e1dae9d4a438c313f2806ea8c06d1ee34c4249827f52680e8b1344d Bit/Cramer.lean
+'Stitch.Bit.cramer' depends on axioms: [propext, Classical.choice, Quot.sound]
+7a335d1b94d086c2188c15e85c10533d10ff30b7494e62ed6061d28b6878cfd1 Bit/Decode.lean
+'Stitch.Bit.decode_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.decode_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.decode_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.decode_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+92f45d141a48c3c0fa9be611598a69a781d622cf4eb29320feb493ef4cb27b0d Bit/Depth.lean
+'Stitch.Bit.calc_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+e94451dc2bb4741e2cd8763e0bc3bd8722fa17984f207596890df457b89fe370 Bit/DetBound.lean
+'Stitch.Bit.det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+88f6787a9db2a417cfe2ec12ec2e0223c6da8b0ad2d505b2784b265bbc64e583 Bit/EndToEnd.lean
+'Stitch.Bit.end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.EndToEnd.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+764c3326c46d42c268238113bf0ec278003b370aa735d5cb0a8afa7b9127f9cb Bit/Flow.lean
+'Stitch.Bit.probe_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+de1700f4298aa7263d29c191b6d1885bf1b5fdc18017cada0036d93ecc3e3dca Bit/History.lean
+'Stitch.Bit.history_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+6cb1902952328d9d21d8c0b34b13800f290a41bd300fa7c9198d07862993e5ff Bit/Input.lean
+'Stitch.Bit.encode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.encode_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.input_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.atom_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.atom_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+94a09979a9e17eed048a26cce5cd20b9038f82f4b863ee8d5757d370115318bd Bit/Interface.lean
+'Stitch.Bit.short_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.ioContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+a6702f89eceadeeeaa4efd6db2fde86360b4d0396fab3484dd463973ab9d8aff Bit/Main.lean
+'Stitch.Bit.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.polynomial_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+cb0f24def91195822cb2868fd497d3b32d1198f2d8bf3c2a4a5369328861c125 Bit/PairCost.lean
+'Stitch.Bit.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+81f596c031c45d64884fdcbc149edf01a73ace04bb43ac457fb96ea111f894eb Bit/Pick.lean
+'Stitch.Bit.calc_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.pick_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.pick_default' depends on axioms: [propext, Classical.choice, Quot.sound]
+017dbf8df829de6f2607d345243b883c7fb87e79788d45e66a0eeb7591acf66e Bit/Query.lean
+'Stitch.Bit.calc_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.calc_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.query_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+36e6ea9afd474346fb22fa0d7a86d9abff959094dfe6b82ade1a9615613a1477 Bit/Repair.lean
+'Stitch.Bit.repair_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.calc_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.calc_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+dbf4cc33430edd7f8f0a0cfe7bfd75d50256e7fb5edc1ad2d798b0a81d7fb735 Bit/Round.lean
+'Stitch.Bit.round_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+c416e4fcd3365225212d19099055245a83d821292dcb1206936286b94e762ad2 Bit/School.lean
+'Stitch.Bit.sumTicks_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.maxTicks_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+109cc083f65671c3808cadef88f8886fdb6770816c7063a4edce2d2e9d55eaf5 Bit/SmallLP.lean
+'Stitch.Bit.small_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+82b96499b72221d4f1d10ebdfe1f9388597309a340c8c8c8a99014a87b5fcfd7 Bit/SmallSystem.lean
+'Stitch.Bit.small_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+a0b7693cf54f28fc250d378ca26b067511c8dede0258888ef518071c16abbe4a Bit/Stream.lean
+'Stitch.Bit.ChargedPair.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+90f91e11bc581f73c8c1916ad43e87605ae54d86b1e077ad70639989eaccfd9c Bit/Trace.lean
+57ad6ac99c53cde595670b73c96b707ef9ab8f259f0435f79f16b971858a3728 Bit/Vertex.lean
+'Stitch.Bit.vertex_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+a02a0d7fd623c52f89034cb1d9300e519422db0ef726c42027aa7c040774ac79 Bit/VertexBasis.lean
+'Stitch.Bit.vertex_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+94582a26fab949a6ea41bc4e72872e1d2f8d3db23931378cb933ae81a44e79c4 Bit/Width.lean
+'Stitch.Bit.fits_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.Fits.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Bit.fits_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+0866fa47e3f85bbcc8b824f7d84474379f8b16ed2abe17eccad64718a80efd6d Bit/Writer.lean
+'Stitch.Bit.ChargedPair.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+8e296ba87ce438055479a196904330fc159bc36453c1a18206bbda08765b8cc0 Feedback/ApproximateCache.lean
+a0e6418affd4f273cc1645a8a15abdd04ef9a2e33493228396658a104cf6a4ec Feedback/ApproximateCachedSolve.lean
+81bf8a573e767652c015d1dcd0fccb71f559727b6067d479993a1ab0236ba02b Feedback/ApproximateDigitCost.lean
+8e0728ceacd8610ffc73ea0c2bb15198d89a019244dd7fa2a615e3a5647f3174 Feedback/ApproximateLP.lean
+af82a918921fad2f3be1f84c3735717326c27f886ce3b1f0c19c23197a82c315 Feedback/ApproximateMeter.lean
+ff2575b497490b9c656f4cb64779c0fc9b8998b9ddd18b4c07eb81f0288d063b Feedback/ApproximateMeterBasic.lean
+9e95ca0bd59aafe83b7f5bff488c5f06b4035262fa6083b5e9f8f49a7aa1f486 Feedback/ApproximateMeterSum.lean
+68688b20927707c9b4201d1255d06f05c9a64a3cba61e180ccaad513c27ea521 Feedback/ApproximateMinCost.lean
+d1334bb33abd93347f1fd4de3031cec1f45a7de7aa8be66e1da6794a2e83202c Feedback/ApproximatePrimitives.lean
+3d56bdc5026f7bf44b2040960c8241d3914de2bc21945012ce13afbbc058adb3 Feedback/ApproximateRoundMeter.lean
+b6d5961bcb0e6016d5f87a87a4b734d0aa55d1bd6ec838808a82a90d65cdc754 Fixed/Advice.lean
+'Stitch.Fixed.Circuit.restore_serialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.advice' depends on axioms: [propext, Classical.choice, Quot.sound]
+22fbe5ee4c637428d047786895712dfe5088a32b5f2a089cc53dad8deb5fb8e0 Fixed/Algorithm.lean
+'Stitch.Fixed.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ba61383ca41cf6048127f050b0a57efec590d5b1af1a23394685f642ba00902f Fixed/Bounds.lean
+1da483036e8d079d54740db5251e2c70ebad4b236214d02cb0c36cac0aead7b0 Fixed/Bundle.lean
+'Stitch.Fixed.advice_by_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+23616cca0ebb6f1159ebbf49f41cf3c28b1be5076d89a436a48aa02ab77f1882 Fixed/Caps.lean
+'Stitch.Weak.mixed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Weak.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ceb0fbc037ebb0e346e70bfbb877cd337f511926ae1150bdd0594eaccd6514d9 Fixed/Cell.lean
+'Stitch.Fixed.program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.calc_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+bb015f281370b8121f99b92c1e4f1dde7600513689dc3899ca16b30e0e0f3c16 Fixed/Code.lean
+3572764a7244bbeb4bc659498e17a40e8e8e3b59356a9342e98a4c3dd6f9691c Fixed/CodeFields.lean
+9e585e9fb51202890aa45f3cd9b31af776820fd382a86cc7809280218d051cfd Fixed/CodeSemantics.lean
+'Stitch.Fixed.Code.lp_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+6defe92f5cf4a3f19894370531f55d4cdd2474a9ebdb1171e2762e31a7e3a5c9 Fixed/CodeTicks.lean
+'Stitch.Fixed.Code.matrix_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+a019c671bb1de3edf12c092adec6125e3fe6a8e9f572c219311d487363f16e0f Fixed/CodeVector.lean
+8ea5f51d763d4bb7a0bf196c7ace0043402bf2c36e096a5308edf28596f610ab Fixed/CodeWire.lean
+'Stitch.Fixed.Code.decode_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+e7bf306651bcc0212d9d60c71a7c76a2b22e661e08a9d82fb50e445e3e4a7bc0 Fixed/Compiled.lean
+'Stitch.Fixed.compile_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+025f951663485d6eeb9e4996fe0704421c731bc007679a2baee41f60b1f21922 Fixed/Compiler.lean
+'Stitch.Fixed.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+689be78f84eae3bc700fee14ada72780fb2cc69baa974e2a9f2939b585ac0439 Fixed/Depth.lean
+'Stitch.Fixed.calc_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+263a4f9e5307266f90356502053687cd13f03d56401eef8b81af56fa3c611e62 Fixed/Encoding.lean
+'Stitch.Fixed.padding_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.dense_of_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+cf13672d435a7f9907fa66e3a5b4ccd14d0871f0926acc47bb7b267d95d4f936 Fixed/Execute.lean
+'Stitch.Fixed.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+96cb0b99d6cb080fc41ef3a81700a8e0ab9a63462db803ccb9c5b856467fd30a Fixed/FanTicks.lean
+'Stitch.Fixed.ratPairTicks_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.ratSumTicks_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.ratMaxTicks_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+3cddfb92735068be8a1a1097a71201569f85b293ccb80908619b68d325c5b111 Fixed/Flow.lean
+'Stitch.Fixed.probe_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+960b888e07872c420bc519354acf35c9965e8d79352e307b20f03afb847d31c8 Fixed/Input.lean
+f695f05dde6c3a7d6f4b7d1a153f88151a6d31de76c446fee4b5294f66275ec1 Fixed/Main.lean
+'Stitch.Fixed.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.polynomial_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+e86d93d4315a74f7e2de8cad25a9d6ac1a71e01f81f467c0b330ace4af018040 Fixed/MW.lean
+'Stitch.Fixed.mw_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.mw_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+5be1dad3951928c2c39d0db59e2cbdb5d159b491611a5b4a0656f18b252ad746 Fixed/MWCharge.lean
+'Stitch.Fixed.inputTicks_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.rawTicks_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+8ef00e64457bcba33240783de6629f19474b7dc07c629798e40253ccf559b9cc Fixed/MWCost.lean
+'Stitch.Fixed.mw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.mwContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ebea266c128ed5ecf71d728c0c79c5bd6c9352fb42391ef4f484794ea2aa0237 Fixed/MWInput.lean
+4a9ac926dbb56400ac0b457a74186d568b057ad22cd557fbacbe6265bd18c7ef Fixed/MWTransfer.lean
+'Stitch.Fixed.ofCertificate_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+1f50f3d2b815572307caf7518bdba748e10b575ca46db1dd4c13bb78d40e8c9e Fixed/OracleWidth.lean
+'Stitch.Weak.canonical_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Weak.oracle_raw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Weak.oracle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f9f8348cf71ca9aae0dcc532107b56dac4a76f1cf1c849bc98231e5dc30f9abd Fixed/Plan.lean
+f566f655e72cc58e2df63418687841300ecfc4a5cd3dc3d2a83664c5fae3baa4 Fixed/RationalGate.lean
+'Stitch.Fixed.Code.lp_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+805328d4d159a36baa1a0b2cf8e3d89fa105ee883acb29ac4c665825f230b2d1 Fixed/Raw.lean
+'Stitch.Fixed.raw_on_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.raw_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+cf4ce35f9bd02a43782f0b391bea5c68d597e87eeba3a377cb0bd3f46d845774 Fixed/RawUniform.lean
+'Stitch.Fixed.raw_on_rat_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.raw_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+4d9f0172ae4c733c38d6fef82067b3871db1ca082af3e1161c7ae9c5d29e1a7a Fixed/Reliable.lean
+1c17e749dbd2ed8b7b0329fbc57033edc163158697becb18df4de88924d31407 Fixed/Robust.lean
+'Stitch.Robust.dynamic_discrete_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+72c8aae743af37a533e2c28aa9fe730d57d54729801e0265b8f6fec65c2b372e Fixed/Round.lean
+'Stitch.Fixed.round_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+9a8e216dc767fafa84e51f96ddf125a80ecf1f8feb671e4920f1f4725f98e45f Fixed/Scan.lean
+'Stitch.Fixed.scan_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Fixed.scan_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+94c55e04286bef08d9e75be3075d15a213c60a949a50833e0d9fd21097fb85a1 Fixed/Sharp.lean
+'Stitch.Robust.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Robust.event_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+a2142541f1ce91ef8ffc276897f161296d062858269a691b896f336d07ac4043 Fixed/SizeBudget.lean
+d11549db282d586f496c2d60f1079b46bcb906ba63c87aceb2de2ba2cf8e6bbb Fixed/Threshold.lean
+f77bf31c72377f1b983afc69d6618a998709acd7d6ce045dc69c733f9bbd717a Fixed/Trace.lean
+869a6a38b239c1a0787c00e4ecf56f7df6f08ce0a305a37891a699f414b5373d Fixed/Tri.lean
+'Stitch.Fixed.tri_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+a6d284d773a42fb0a7bae52fa4b169ddfeb424658348ac0168a248d7f2283498 Fixed/TriCalc.lean
+'Stitch.Fixed.tri_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+2908a0562c39b9203a50ef89861ad351c311396db01d3d55557900284c2ca67a Fixed/Weak.lean
+'Stitch.Weak.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+e549e53e1932a865af2fbb55d03445e170ef1c55456cc9f7fabce5831a7c5dfc Fixed/WeakFreeze.lean
+'Stitch.Freeze.Local.weak_freeze_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+c80ed24047e1f3bb3a7c8f9420c02c1009b8850cf2a65b5cf0661ce5b28c0e7d Kernel/Accepted.lean
+2eb301f94082d0136705c3b488815754775cbaa5d579700365799d2c4c35bf72 Kernel/Game.lean
+'Stitch.Kernel.static_of_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.execution_of_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.rational_of_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.static_of_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.game_of_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.execution_of_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.rational_of_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+3a6f35147bb31f2cc82c72ab202a5ee44c925d025705823249372551d92738a0 Kernel/Grid.lean
+'Stitch.Kernel.dimensions' does not depend on any axioms
+'Stitch.Kernel.full' depends on axioms: [propext, Quot.sound]
+5e050d351bfb7072e7852bfe3f5e0e1d52564dacfbe88e7603dfbcafa6a8d486 Numeric/Check.lean
+8fa951bf4f4b1b6098378c1f3818f4d8b69445cd74146a4cf25ac4d66a464e9d Numeric/Core.lean
+4f20ea7df7e816243967ab852f206e255a838b0a888e0fa2fa0a4c343165f1e5 Numeric/Decode.lean
+f217e24a6694b21bda4a5521e424cfb4805244c41302c183af4beca4cd3446fd Numeric/Formula.lean
+74730366ae65260bf16a0c4bf149c37590140bfcae7273e8d2e1970f6f115b68 Numeric/Main.lean
+0f83f8b7e84571377138b51844aa3d491c055a030ed77c1072fa6fc4920db5b4 Numeric/Sound.lean
+a4f379de160a937140f6a72a7133959eb015ef7d6c39e08d2c1e1de51165994e Numeric/Tight.lean
+bd3c6e6f4df8ef3466e3b2cee7df88f0b505d3ee40be319c6163f27b709c34a5 OracleCost/ApproximateCacheBounds.lean
+51b48a083109ab47380056407c1216c6347c0ca687d5a0bd638a4b3830e79733 OracleCost/ApproximateCoreCost.lean
+27b9c865d4077ac3ce2c6232d57c2aa21b6c4d4e2b56f7342f479a6f12c78bb0 OracleCost/ApproximateEncodedCorrect.lean
+abd93094d7b386c7f03f4a3698b589e2486e256cf3cc86618100051f44420534 OracleCost/ApproximateEncodedCost.lean
+1b81d17535956b9aef0e16e6b89cc6e363c64012228f7b14510eb6394ffc5891 OracleCost/ApproximateEncodedOracle.lean
+b1b75a11341f706ea88dd3126919bb652db23354818cf8737c34895c9d8e8cc8 OracleCost/ApproximateEncodedWidth.lean
+fd60b7270f7064c4d195d79dc93c6b7c785941870606d47b2d7d37c402e7b053 OracleCost/ApproximateOracleContract.lean
+7fe4ed5f571287231fccf872af22407af7648b1ccdb3c0598662bd3c7fb8cc10 OracleCost/ApproximateOracleKernel.lean
+fd1dacc4922144f0c7e1247a304dda69095a9a9b46e89427b2137b81e3a48eec OracleCost/ApproximateOraclePolynomial.lean
+520cc072377f09a373fc7b44f0e76a47cd6930949d24993a7ebb16ce9501ca30 OracleCost/ApproximatePrepareCost.lean
+ffea05eea25bf9465e2580cfd7981849d59fa8756f31569731bfd4fa06116de8 OracleCost/ApproximateReadback.lean
+18275f59c1fe141fa786a65a7a48bb06e1d0d6681e30e6ac6ea8141d1e502506 OracleCost/ApproximateStoreCost.lean
+3492d8082d100b7c46bdca5d882825aee94228f00608af47660c8ccf8a00c7d0 OracleCost/EncodedExtremaCost.lean
+f4484a86c185580cd6ae29f95e4388f14f1e2a3891db0ae6c62f72e1ec991d6e OracleCost/EncodedReadout.lean
+02dab9a66d95009b4471be840bd7c3c07a6fa5fb1c5bf7835a7b62e7ae6b4750 OracleCost/ReadbackExtrema.lean
+b650e292e77a2d4c9004a7cfc3e5f77844eb331fe4fe6e8fe997e0da89b22ba0 OracleCost/ReadoutCost.lean
+2b0c9582fe2993620a7600d89065e4f0b0815fa5897e1f034e21940a7975cd5a OracleCost/ReadoutTable.lean
+362c786b006b519ef858bd2c08d83e7cbd1e1fdb17406e73344ae397eb2a482c Packed/Base.lean
+97da8c59167b18469650569bd89d5448d778fd5f727a874115eb07e5e657825c Packed/Bounds.lean
+'Stitch.Packed.residual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Packed.dual_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+28230237348294f4b1362d976e76d6e5bb92d710ecf6940280cd5b05ab5e0fd0 Packed/Check.lean
+'Stitch.Packed.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+56b1787101148c37a8e88324c9a80cf95a568eda92c5b01f23c980d75b521dac Packed/Compute.lean
+4cd9ad2c0a774aae99aa6432a7d8ca1ad89afe60f12aa3784a6cdf9745528177 Packed/FastBlossom.lean
+'Stitch.Packed.quickBlossom_eq' depends on axioms: [propext, Quot.sound]
+d165631ab2c19bafc08963e64abb84beabb34679d945ae218df1361a48af4923 Packed/FastBounds.lean
+'Stitch.Packed.valid_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+d980675c13d44be7b2f2858508bc88762e70712ac9af657d4f74292da6fe5af2 Packed/FastCheck.lean
+'Stitch.Packed.Fast.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+986f2271bba75c509165df80b749e1cfe00c24c224667e475c4293484b63fc11 Packed/FastCost.lean
+'Stitch.Packed.quickCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ce97d2420a4029fe0b7725ed4bad762ef0dd995838d246e022ec40b79eea0842 Packed/FastFormula.lean
+'Stitch.Packed.Fast.line_eq' depends on axioms: [propext, Quot.sound]
+54b62c130b25e4df751fa19ec90b054aa28d0894a72ff801987b90196ca47e0f Packed/FastGroup.lean
+'Stitch.Packed.Fast.valid_group' depends on axioms: [propext, Quot.sound]
+'Stitch.Packed.Fast.dMass_group' depends on axioms: [propext]
+'Stitch.Packed.Fast.checked' depends on axioms: [propext, Quot.sound]
+ff91a64bc1cd8778dcc9627ae6307155786bbc968820bf06f436e42a99e7e1b1 Packed/FastLiteral.lean
+1f8ba1595c6f882c4fdff93f600e5e96b6881b7343d5b3ba02b722f50937d11d Packed/FastPoints.lean
+d7221c7ed5dfec9c5e1304be662cb6b726a5ee72b7e56f6aa6797fa89e62d0ce Packed/FastRaw.lean
+0538b6f9383112d701307d66a392c6fbd92479a92c31e9efd1dc3c0f14f7d0d5 Packed/FastTable.lean
+'Stitch.Packed.Fast.use_params' depends on axioms: [propext, Quot.sound]
+a178f92e14a97c4be8ffe5a50ea60677ca72f23fe77ebce90e4146aacd13e74f Packed/FastTest.lean
+30b489eb45290fa48deeabd972855b62ee4168b0f913e1563f232dda201b3dda Packed/FastWeights.lean
+d486a1d72c68eb69ff5a031257699b0ea13d8a7ed8b3a5632ca4cc3a4667ae2c Packed/Linear.lean
+'Stitch.Packed.packed_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+1f02664385b931535aa2c70aac365f40e0aa366630d1e4e800f58a0001e68f23 Packed/Positive.lean
+'Stitch.Packed.pos_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+23227842bfcca5063134fbb411a06268a17fd4fc18cc04cddc2022a705f5cbf6 Packed/Read.lean
+'Stitch.Packed.ok_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Packed.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+9f3bc0e0adfc6ff697380d2b15a21f90097466ff9b24d262d40784700d841c9c Packed/Test.lean
+7c4335eef418901873f34d4d0c38353607fe4b205fcb15a0fb67275c29a4f20a Packed/Weave.lean
+'Stitch.Packed.weave_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Packed.kernel_costs' depends on axioms: [propext]
+bcefd995160518969aab7f7e96a74ff459fa7f94e27cd11fd1dcacb82895ce63 Stitch/Application.lean
+035f794cf15ced5a6f5b0a8f1478172706651c4d4ada413982cc4e51ac6f0779 Stitch/Axes.lean
+e5f8829a963c6d9ae5ad54bd4b0d84d5efed2622bd875d78b2bb618ca88f1127 Stitch/Blossom.lean
+804de670171b51d74948503ef63cdc3d3d0635c31df6a733aeb5022310179b96 Stitch/Brouwer.lean
+4e345ddba379f4499a98da28367763c7535400c6fbfebf875c062394ea18040f Stitch/Certificates.lean
+4136730633e9449b0b39f4a5263b135272af9f7a8c0c366de1e6b835ec99b4db Stitch/Charts.lean
+03a0c4206999e7faf3a0d9c040a6ae9223b9ed648096cc672ce56266157fa6d2 Stitch/Complete.lean
+24e15d6d2d78b10bbcb43a0257c6a9798e47a11e1e846050ba70f5f46b5cafb0 Stitch/Counting.lean
+c7b069f69be96b5d02a2539582755963b203402d6dcb09d13e7f7701a354df54 Stitch/Cover.lean
+6e532b15a18e27b3c82386e7e343ef4106ee00a0d9149d1220bb5b80fa0d87a3 Stitch/CoverKnots.lean
+5e8866adf5a2fc4a32be90fd572175b87fa27c12b02960dc43e011d72d3fbf6f Stitch/CoverList.lean
+5b6bf15cb3dc81f6e20c1245712e04d4f789feaf32947d334c3ee85e7cde12f9 Stitch/Density.lean
+d232359f28e3ef3ca884c1d9b8344bbbc0954b6f575516b28294e712871ecfd4 Stitch/Endgame.lean
+f1d7e5dc85d349f6b19f38a2d07cf209884446a7dc5feb9c81b408755390116d Stitch/Endpoints.lean
+d034f0d7c42ae47e239d9522163aa898d0d774f85cfa149a2ed0dd500447aee0 Stitch/Envelope.lean
+a443cd9a2344c71e9f39ec958cb19327a0076d1a088588842ccd604ee2d82c7b Stitch/Evaluate.lean
+54bbcbf846aec11cc51ce258d1eda15165b5be1e3372b48ad0ecff09ea4c6a22 Stitch/Fine.lean
+9c2913f865b7a5b2988c126e80bd4402f19f57119b97b71666e85afb4b71ca7a Stitch/Freeze.lean
+b99413d10d58fedefccc2d0a8e2f3add4020a2779598e1188dd4347628b23894 Stitch/Game.lean
+f1aff7c11d130b5ac7f7f1c09e258cf9411457c5978b0186974ae33f84e4263c Stitch/GridAtlas.lean
+3e007a766e55261d467256c06195bf4d28f39e09bac3584e5c29a29cb1247edd Stitch/GridBase.lean
+40f5968b0d003a50eff9644e920239635396f4490613b09c49a603ca46ce1c3c Stitch/GridCover.lean
+333e50fb652e066311a2262796fd5cf5777c93870abe1e677e7dd4e037971355 Stitch/GridExecution.lean
+287665f8e14c1e29f4d64891b1cdb0d24eca74069ee29338a24543db0f3bb825 Stitch/GridOverlap.lean
+799d9ecf215bfac29d757ab84421a0b69abc4021fb127592c92418ad68f5dd1f Stitch/GridPhysical.lean
+18d95969c87030d900c8fce261038765dd4cc318edf60b1189cf1b9644537463 Stitch/GridProject.lean
+36a2c0c463e63be0963a0977bb25b598a90c45bb576858602ca777b32138b5a5 Stitch/GridRefine.lean
+39113d595e232e5c50adbb47d35afee7d6ba69976b348c2d7cdf0bc469e852c5 Stitch/GridSize.lean
+79e05627f536f1a276aefbf80efb537b9508999a955b84a924b672555e05a0e7 Stitch/History.lean
+6203bbfef0e55f705d72e5655f88e3ba444c1ce99d6ba2614fc57e04a868a7f9 Stitch/IntAxes.lean
+27f8f64e79865cda5e6f4020ac6c6969cba5908634d9a6279cdc41d294af1da5 Stitch/IntBridge.lean
+cdcae9d09755f5f29aaee9ac6a94f0db5f2e40735a4b5e258a88a86b8bcde30d Stitch/Interpolation.lean
+22d7c07527c08d639b8dff4e5270d5c8568ceebd7b251d695b05cd1046b549d4 Stitch/IntKernel.lean
+e5bf97d336873d80795268ebbd34ff894b2a29310228ba79609479178b2c34b9 Stitch/IntScore.lean
+924d432c6176709f2190f1084b91b459a1b6bff35a4c94ed8ada004d0862b841 Stitch/Matching.lean
+2937f658de5124d478d2941619bab973217ce497890e3992ac5ab692fcea8367 Stitch/Means.lean
+f0aa0e263f007f759780cc2a1c63b34c30af8077e350988336345de462f8d329 Stitch/Minimax.lean
+2d4f187ccbb9a540119b5cd1e84b13a334d9509d692e23aa0ed0b784dd8789b6 Stitch/Partition.lean
+70f7d43499864396712c1e67ff704ac84fbabd05f6988427c36d6f063d177bfb Stitch/Polar.lean
+831a7340f383d3ef6949c2a55245b3e20024bb13152a800aac21f45723732362 Stitch/Prediction.lean
+870dc6c81c13eff57b428cd9aa694a9d8407fe6f222017ca27fc93724d897df7 Stitch/Primitive.lean
+9825a8e172077533c863291a12e10c0b5d3d721c3309bd6a5d6a58c7ea457ac4 Stitch/QBase.lean
+70a9dcdf32f77b5631af9479d0d42459aa15d35524759ac2aa974485907efe54 Stitch/QFreeze.lean
+33aa433e3a2fcbe5e30a11061ff83e5ea925f4227421d8466e801c235b592e0d Stitch/QGrid.lean
+672959ad7049589e381e63e6cc4f10b92e00a41867a54506335293944a549855 Stitch/QHistory.lean
+4a2fdfd7408f89e7e2f5fbc1ea2cf2dc37695c0e00d0195adb671c7af08f283f Stitch/QLP.lean
+bfd12253fed84d4317034631b4cd5a6a5bbd3a7f2b3cd6098948a0e7d2fc3093 Stitch/QPolicy.lean
+a040a4163ef0ae861a730d03adf93ed75674d39c0cf813f55a91d38a02b2e081 Stitch/QProject.lean
+5889b31b94c881f33b0873476deef31ea659b0507777f73e28fb268b2636509c Stitch/QRun.lean
+eecf5e889bca0876a59ab630b67ac7e23d8ef85f5e1b5e865c085c0f972f443d Stitch/QTransfer.lean
+5ead664f3957de9dbcfc10cc4fd1e7b09622bb263d49e9ec63ef8dab869cb1e1 Stitch/RationalGame.lean
+df04c747f1af351e80ecdd9010d2a75dafa5cfda3b32d5312e55c26a1b7d3af6 Stitch/Reduction.lean
+7c38e96b7cd25346015e224ab65b5c5af4d1bf4de1c899d0f87491df5785c56e Stitch/Selection.lean
+705a6629d7ff72f130d03d65446043eb898c8a4ac98dedab21cfa0d5d074e11c Stitch/Slot.lean
+a7b4494f4dab6244c3b0eb2bc5c15c5a83c332e1ce48ac90825d9674fc86d446 Stitch/Static.lean
+b0ea6620f1933a8feb954c75094e9cea62fa03371d9c26a4a1efbe126c36f45a Stitch/Subgrid.lean
+4ddb21660664296c590b913c82f19163de4cac50474d3ea4571222d0824b2ab9 Stitch/Valid.lean
+e87c0520c33010c04b90036a188e3cc5555a4182d2dfe7aea0db3d98c3d1c51c Stitch/Verified.lean
+de867385126e5f1a59b68670a595551a16525f5255e658b3ca49308c75c5d129 Stitch/Windows.lean
+cf5c5a335be463959625df5954f168568ae64cf7c73a6561514c44e4ad9b3271 Stitch.lean
+def Stitch.IntCert.VerifiedCover : Prop :=
+∀ (u : Stitch.Cover.Box), Stitch.Cover.Leaf u → ∃ d vs, Stitch.IntCert.checkFrame u d = some vs
+Stitch.Verified.static_chunks {parts : List (List ByteArray)} (ok : Stitch.IntCert.verifyChunks parts = true) :
+  Stitch.Endgame.StaticHyp Stitch.Endgame.windows
+Stitch.Grid.execution_1794 {I J : Type} [Fintype I] [Fintype J] [Nonempty J] {A B : I → J → ℝ}
+  (cert : Stitch.Endgame.StaticHyp Stitch.Endgame.windows) [Nonempty I] (hA : Stitch.Game.Box A)
+  (hB : Stitch.Game.Box B) (s : Stitch.Game.Dist I) (hs : Stitch.Game.Safe A s)
+  (hi : ∀ (i : I), Stitch.Game.Fails A B (Stitch.Game.point i))
+  (hj : ∀ (j : J), Stitch.Game.Fails (Stitch.Game.flipM B) (Stitch.Game.flipM A) (Stitch.Game.point j)) :
+  Nonempty (Stitch.Grid.Policy A B) ∧
+    ∀ (σ : Stitch.Grid.Policy A B),
+      ∃ H,
+        Stitch.Grid.Program.Executes σ s H ∧
+          (∃ t,
+              (∀ j < t, Stitch.Grid.Program.AllDual σ (Stitch.Application.prediction H.data j)) ∧
+                Stitch.Grid.Program.Hit σ (Stitch.Application.prediction H.data t)) ∧
+            ∃ p y, Stitch.Game.Nash A B p y
+Stitch.Complete.game_of_chunks {I J : Type} [Fintype I] [Fintype J] [Nonempty I] [Nonempty J] {A B : I → J → ℝ}
+  {parts : List (List ByteArray)} (ok : Stitch.IntCert.verifyChunks parts = true) (hA : Stitch.Game.Box A)
+  (hB : Stitch.Game.Box B) : ∃ p y, Stitch.Game.Nash A B p y
+Stitch.Complete.bound {I J : Type} [Fintype I] [Fintype J] [Nonempty I] [Nonempty J] {A B : I → J → ℝ}
+  (ok : Stitch.IntCert.VerifiedCover) (hA : Stitch.Game.Box A) (hB : Stitch.Game.Box B) :
+  ∃ p y,
+    (∀ (u : Stitch.Game.Dist I), Stitch.Game.pay A u y - Stitch.Game.pay A p y ≤ 897 / 5000) ∧
+      ∀ (v : Stitch.Game.Dist J), Stitch.Game.pay B p v - Stitch.Game.pay B p y ≤ 897 / 5000
+'Stitch.Cover.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Verified.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Verified.static_chunks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Reduction.dynamic_discrete_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Grid.execution_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Complete.game_of_chunks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Complete.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stitch.Rational.game_1794 {I J : Type} [Fintype I] [Fintype J] [Nonempty I] [Nonempty J]
+  (ok : Stitch.IntCert.VerifiedCover) (A B : I → J → ℚ) (hA : ∀ (i : I) (j : J), 0 ≤ A i j ∧ A i j ≤ 1)
+  (hB : ∀ (i : I) (j : J), 0 ≤ B i j ∧ B i j ≤ 1) :
+  ∃ x y,
+    (∀ (u : Stitch.Game.Dist I),
+        Stitch.Game.pay (Stitch.Rational.realMatrix A) u y.real -
+            Stitch.Game.pay (Stitch.Rational.realMatrix A) x.real y.real ≤
+          897 / 5000) ∧
+      ∀ (v : Stitch.Game.Dist J),
+        Stitch.Game.pay (Stitch.Rational.realMatrix B) x.real v -
+            Stitch.Game.pay (Stitch.Rational.realMatrix B) x.real y.real ≤
+          897 / 5000
+'Stitch.Rational.game_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiled or imported 193 modules.
+replaying Fixed.WeakFreeze
+replaying Fixed.Weak
+replaying Fixed.TriCalc
+replaying Fixed.Tri
+replaying Fixed.Trace
+replaying Fixed.Threshold
+replaying Fixed.SizeBudget
+replaying Fixed.Sharp
+replaying Fixed.Scan
+replaying Fixed.Round
+replaying Fixed.Robust
+replaying Fixed.Reliable
+replaying Fixed.RawUniform
+replaying Fixed.Raw
+replaying Fixed.RationalGate
+replaying Fixed.Plan
+replaying Fixed.OracleWidth
+replaying Fixed.MWTransfer
+replaying Fixed.MWInput
+replaying Fixed.MWCost
+replaying Fixed.MWCharge
+replaying Fixed.MW
+replaying Fixed.Main
+replaying Fixed.Input
+replaying Fixed.Flow
+replaying Fixed.FanTicks
+replaying Fixed.Execute
+replaying Fixed.Encoding
+replaying Fixed.Depth
+replaying Fixed.Compiler
+replaying Fixed.Compiled
+replaying Fixed.CodeWire
+replaying Fixed.CodeVector
+replaying Fixed.CodeTicks
+replaying Fixed.CodeSemantics
+replaying Fixed.CodeFields
+replaying Fixed.Code
+replaying Fixed.Cell
+replaying Fixed.Caps
+replaying Fixed.Bundle
+replaying Fixed.Bounds
+replaying Fixed.Algorithm
+replaying Fixed.Advice
+replaying Packed.Weave
+replaying Packed.Test
+replaying Packed.Read
+replaying Packed.Positive
+replaying Packed.Linear
+replaying Packed.FastWeights
+replaying Packed.FastTest
+replaying Packed.FastTable
+replaying Packed.FastRaw
+replaying Packed.FastPoints
+replaying Packed.FastLiteral
+replaying Packed.FastGroup
+replaying Packed.FastFormula
+replaying Packed.FastCost
+replaying Packed.FastCheck
+replaying Packed.FastBounds
+replaying Packed.FastBlossom
+replaying Packed.Compute
+replaying Packed.Check
+replaying Packed.Bounds
+replaying Packed.Base
+replaying Kernel.Grid
+replaying Kernel.Game
+replaying Kernel.Accepted
+replaying Bit.Writer
+replaying Bit.Width
+replaying Bit.VertexBasis
+replaying Bit.Vertex
+replaying Bit.Trace
+replaying Bit.Stream
+replaying Bit.SmallSystem
+replaying Bit.SmallLP
+replaying Bit.School
+replaying Bit.Round
+replaying Bit.Repair
+replaying Bit.Query
+replaying Bit.Pick
+replaying Bit.PairCost
+replaying Bit.Main
+replaying Bit.Interface
+replaying Bit.Input
+replaying Bit.History
+replaying Bit.Flow
+replaying Bit.EndToEnd
+replaying Bit.DetBound
+replaying Bit.Depth
+replaying Bit.Decode
+replaying Bit.Cramer
+replaying Bit.Contract
+replaying Bit.Clear
+replaying Bit.Choice
+replaying Bit.Cell
+replaying Bit.Canonical
+replaying Bit.Budget
+replaying Bit.Base
+replaying Bit.Algorithm
+replaying OracleCost.ReadoutTable
+replaying OracleCost.ReadoutCost
+replaying OracleCost.ReadbackExtrema
+replaying OracleCost.EncodedReadout
+replaying OracleCost.EncodedExtremaCost
+replaying OracleCost.ApproximateStoreCost
+replaying OracleCost.ApproximateReadback
+replaying OracleCost.ApproximatePrepareCost
+replaying OracleCost.ApproximateOraclePolynomial
+replaying OracleCost.ApproximateOracleKernel
+replaying OracleCost.ApproximateOracleContract
+replaying OracleCost.ApproximateEncodedWidth
+replaying OracleCost.ApproximateEncodedOracle
+replaying OracleCost.ApproximateEncodedCost
+replaying OracleCost.ApproximateEncodedCorrect
+replaying OracleCost.ApproximateCoreCost
+replaying OracleCost.ApproximateCacheBounds
+replaying Feedback.ApproximateRoundMeter
+replaying Feedback.ApproximatePrimitives
+replaying Feedback.ApproximateMinCost
+replaying Feedback.ApproximateMeterSum
+replaying Feedback.ApproximateMeterBasic
+replaying Feedback.ApproximateMeter
+replaying Feedback.ApproximateLP
+replaying Feedback.ApproximateDigitCost
+replaying Feedback.ApproximateCachedSolve
+replaying Feedback.ApproximateCache
+replaying Numeric.Tight
+replaying Numeric.Sound
+replaying Numeric.Main
+replaying Numeric.Formula
+replaying Numeric.Decode
+replaying Numeric.Core
+replaying Numeric.Check
+replaying Stitch
+replaying Stitch.Windows
+replaying Stitch.Verified
+replaying Stitch.Valid
+replaying Stitch.Subgrid
+replaying Stitch.Static
+replaying Stitch.Slot
+replaying Stitch.Selection
+replaying Stitch.Reduction
+replaying Stitch.RationalGame
+replaying Stitch.QTransfer
+replaying Stitch.QRun
+replaying Stitch.QProject
+replaying Stitch.QPolicy
+replaying Stitch.QLP
+replaying Stitch.QHistory
+replaying Stitch.QGrid
+replaying Stitch.QFreeze
+replaying Stitch.QBase
+replaying Stitch.Primitive
+replaying Stitch.Prediction
+replaying Stitch.Polar
+replaying Stitch.Partition
+replaying Stitch.Minimax
+replaying Stitch.Means
+replaying Stitch.Matching
+replaying Stitch.IntScore
+replaying Stitch.IntKernel
+replaying Stitch.Interpolation
+replaying Stitch.IntBridge
+replaying Stitch.IntAxes
+replaying Stitch.History
+replaying Stitch.GridSize
+replaying Stitch.GridRefine
+replaying Stitch.GridProject
+replaying Stitch.GridPhysical
+replaying Stitch.GridOverlap
+replaying Stitch.GridExecution
+replaying Stitch.GridCover
+replaying Stitch.GridBase
+replaying Stitch.GridAtlas
+replaying Stitch.Game
+replaying Stitch.Freeze
+replaying Stitch.Fine
+replaying Stitch.Evaluate
+replaying Stitch.Envelope
+replaying Stitch.Endpoints
+replaying Stitch.Endgame
+replaying Stitch.Density
+replaying Stitch.CoverList
+replaying Stitch.CoverKnots
+replaying Stitch.Cover
+replaying Stitch.Counting
+replaying Stitch.Complete
+replaying Stitch.Charts
+replaying Stitch.Certificates
+replaying Stitch.Brouwer
+replaying Stitch.Blossom
+replaying Stitch.Axes
+replaying Stitch.Application
+
+PASS: leanchecker replayed all 193 maintained modules.
