@@ -1,0 +1,297 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0d75d7edafb86cc8b58c549d7ceeac9c401ab571625f251ec83a68339d507f56 Stitch.lean
+24e15d6d2d78b10bbcb43a0257c6a9798e47a11e1e846050ba70f5f46b5cafb0 Stitch/Counting.lean
+5b6bf15cb3dc81f6e20c1245712e04d4f789feaf32947d334c3ee85e7cde12f9 Stitch/Density.lean
+d232359f28e3ef3ca884c1d9b8344bbbc0954b6f575516b28294e712871ecfd4 Stitch/Endgame.lean
+a443cd9a2344c71e9f39ec958cb19327a0076d1a088588842ccd604ee2d82c7b Stitch/Evaluate.lean
+9c2913f865b7a5b2988c126e80bd4402f19f57119b97b71666e85afb4b71ca7a Stitch/Freeze.lean
+b99413d10d58fedefccc2d0a8e2f3add4020a2779598e1188dd4347628b23894 Stitch/Game.lean
+79e05627f536f1a276aefbf80efb537b9508999a955b84a924b672555e05a0e7 Stitch/History.lean
+cdcae9d09755f5f29aaee9ac6a94f0db5f2e40735a4b5e258a88a86b8bcde30d Stitch/Interpolation.lean
+924d432c6176709f2190f1084b91b459a1b6bff35a4c94ed8ada004d0862b841 Stitch/Matching.lean
+2937f658de5124d478d2941619bab973217ce497890e3992ac5ab692fcea8367 Stitch/Means.lean
+831a7340f383d3ef6949c2a55245b3e20024bb13152a800aac21f45723732362 Stitch/Prediction.lean
+99367d15c7222303f9ec0b69b1670e912d5ce4c91f5060692c77e4ce0edda94e Stitch/Reduction.lean
+7c38e96b7cd25346015e224ab65b5c5af4d1bf4de1c899d0f87491df5785c56e Stitch/Selection.lean
+705a6629d7ff72f130d03d65446043eb898c8a4ac98dedab21cfa0d5d074e11c Stitch/Slot.lean
+a7b4494f4dab6244c3b0eb2bc5c15c5a83c332e1ce48ac90825d9674fc86d446 Stitch/Static.lean
+de867385126e5f1a59b68670a595551a16525f5255e658b3ca49308c75c5d129 Stitch/Windows.lean
+Compiled Stitch/Counting.lean
+'Stitch.Counting.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Counting.walk_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Counting.walk_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/History.lean
+'Stitch.History.Q_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.Q_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.power_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.power_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.power_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.power_succ_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.mass_telescopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.column_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.column_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.strictly_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.shared_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.History.path_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Game.lean
+'Stitch.Game.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Game.fixed_repair_or_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Game.mixed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Game.transpose_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Game.initial_of_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Game.initial_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Freeze.lean
+'Stitch.Freeze.real_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.root_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.prediction_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.tv_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.gamma_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.gamma_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.theta_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.theta_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.Local.tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.Local.freeze_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.mesh_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.anchor_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Freeze.root_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Interpolation.lean
+'Stitch.Interpolation.two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Interpolation.err_at_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Interpolation.grid_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Windows.lean
+'Stitch.Windows.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.double_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.double_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.double_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.regroup_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.regroup_unmixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.window_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.window_off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.collapse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Windows.row_column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Static.lean
+'Stitch.Static.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.anchor_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.cube_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.support_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.local_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.bern_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.w_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.partition_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.kernel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.payoff_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.dynamic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.blossom_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.cost_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.anchor_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.total_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.allowance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.corrected_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.checked_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.parameter_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.blossom_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.floor_rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.mean12_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Selection.lean
+'Stitch.Selection.run_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Selection.choose_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Selection.all_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Prediction.lean
+'Stitch.Prediction.online_eq_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.run_eq_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.online_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.mixed_buffer_eq_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.frozen_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.frozen_eq_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.joint_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.prediction_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.actual_eq_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.fixed_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.path_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Prediction.path_freeze_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Matching.lean
+'Stitch.Matching.cell_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Matching.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Matching.window_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Matching.integral_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Matching.integral_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Matching.matching_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Means.lean
+'Stitch.Means.window_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Means.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Slot.lean
+'Stitch.Slot.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Endgame.lean
+'Stitch.Endgame.no_failed_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Endgame.no_failed_run_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Evaluate.lean
+'Stitch.Evaluate.frozen_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Evaluate.fixed_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Density.lean
+'Stitch.Density.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Density.contribution_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Density.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch/Reduction.lean
+'Stitch.Reduction.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Reduction.event_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Reduction.dynamic_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled Stitch.lean
+structure Stitch.Reduction.Input.{u_1, u_2, u_3} {L : Type u_1} {U : Type u_2} {J : Type u_3} [Fintype L] [Fintype U]
+  {T K : ℕ} (d : Stitch.Prediction.Data L U T K) (B D : ℕ) (Δ : ℝ) (P C : J → U → ℝ) (M : Stitch.Prediction.State T → ℝ)
+  (N : Fin T → ℝ) : Prop
+number of parameters: 15
+fields:
+  Stitch.Reduction.Input.lengths : ∀ (i : Fin K), d.n i = Stitch.Windows.len B ↑i
+  Stitch.Reduction.Input.mesh : Δ * (↑D + 1) ≤ 1 / 10 ^ 18
+  Stitch.Reduction.Input.nonneg : 0 ≤ Δ
+  Stitch.Reduction.Input.near : Stitch.History.Near d.weights d.x d.vertex Δ
+  Stitch.Reduction.Input.u₀ : d.u 0 = d.anchor
+  Stitch.Reduction.Input.v₀ : d.v 0 = d.anchor
+  Stitch.Reduction.Input.row : ∀ (j : J) (t : U), Stitch.Freeze.InUnit (P j t)
+  Stitch.Reduction.Input.col : ∀ (j : J) (t : U), Stitch.Freeze.InUnit (C j t)
+  Stitch.Reduction.Input.safe : ∀ (j : J), Stitch.Static.r ≤ Stitch.Freeze.avg d.anchor (P j)
+  Stitch.Reduction.Input.capUV : ∀ (j : J) (p : U → ℝ),
+      Stitch.Freeze.Prob p → Stitch.Freeze.avg p (P j) + Stitch.Freeze.avg p (C j) ≤ 2 - Stitch.Static.q
+  Stitch.Reduction.Input.best : ∀ (t : Stitch.Prediction.State T), Stitch.Freeze.InUnit (M t)
+  Stitch.Reduction.Input.bestU : ∀ (t : Fin T), N t ≤ 1
+  Stitch.Reduction.Input.root : ∀ (j : J), Stitch.Freeze.avg d.anchor (C j) ≤ M 0
+  Stitch.Reduction.Input.bestAt : ∀ (t : Fin T) (j : J),
+      Stitch.Freeze.avg (Stitch.Prediction.actual d ↑t) (C j) ≤ M t.succ
+  Stitch.Reduction.Input.slopeA : ∀ (t : Fin T), Stitch.Endgame.slope (d.x (↑t + 1) 0)
+  Stitch.Reduction.Input.slopeB : ∀ (t : Fin T), Stitch.Endgame.slope (d.x (↑t + 1) 1)
+  Stitch.Reduction.Input.compare : ∀ (s : Fin T),
+      ∃ j e z,
+        Stitch.Endgame.slope z ∧
+          M s.succ = Stitch.Freeze.avg (Stitch.Prediction.actual d ↑s) (C j) ∧
+            Stitch.Freeze.avg d.anchor (C j) - Stitch.Freeze.avg d.anchor (C e) ≤ Stitch.Endgame.cap z ∧
+              ∀ (p : U → ℝ),
+                Stitch.Freeze.Prob p →
+                  Stitch.Freeze.avg p (C j) + z * Stitch.Freeze.avg p (P j) - Stitch.Freeze.avg p (C e) ≤
+                    Stitch.Static.R * z - Stitch.Static.r
+  Stitch.Reduction.Input.first : ∀ (t : Fin T) (j : J),
+      let a := d.x (↑t + 1) 0;
+      Stitch.Static.r * (1 + a) - 3 / 10 ^ 17 ≤
+        Stitch.Freeze.avg (d.u t.succ) (P j) - Stitch.Freeze.avg (Stitch.Prediction.actual d ↑t) (P j) +
+          a * (M t.succ - Stitch.Freeze.avg (Stitch.Prediction.actual d ↑t) (C j))
+  Stitch.Reduction.Input.second : ∀ (t : Fin T) (j : J),
+      let b := d.x (↑t + 1) 1;
+      Stitch.Static.r * (1 + b) - 3 / 10 ^ 17 ≤
+        Stitch.Freeze.avg (d.v t.succ) (P j) - Stitch.Freeze.avg (d.u t.succ) (P j) +
+          b * (N t - Stitch.Freeze.avg (d.u t.succ) (C j))
+constructor:
+  Stitch.Reduction.Input.mk.{u_1, u_2, u_3} {L : Type u_1} {U : Type u_2} {J : Type u_3} [Fintype L] [Fintype U]
+    {T K : ℕ} {d : Stitch.Prediction.Data L U T K} {B D : ℕ} {Δ : ℝ} {P C : J → U → ℝ}
+    {M : Stitch.Prediction.State T → ℝ} {N : Fin T → ℝ} (lengths : ∀ (i : Fin K), d.n i = Stitch.Windows.len B ↑i)
+    (mesh : Δ * (↑D + 1) ≤ 1 / 10 ^ 18) (nonneg : 0 ≤ Δ) (near : Stitch.History.Near d.weights d.x d.vertex Δ)
+    (u₀ : d.u 0 = d.anchor) (v₀ : d.v 0 = d.anchor) (row : ∀ (j : J) (t : U), Stitch.Freeze.InUnit (P j t))
+    (col : ∀ (j : J) (t : U), Stitch.Freeze.InUnit (C j t))
+    (safe : ∀ (j : J), Stitch.Static.r ≤ Stitch.Freeze.avg d.anchor (P j))
+    (capUV :
+      ∀ (j : J) (p : U → ℝ),
+        Stitch.Freeze.Prob p → Stitch.Freeze.avg p (P j) + Stitch.Freeze.avg p (C j) ≤ 2 - Stitch.Static.q)
+    (best : ∀ (t : Stitch.Prediction.State T), Stitch.Freeze.InUnit (M t)) (bestU : ∀ (t : Fin T), N t ≤ 1)
+    (root : ∀ (j : J), Stitch.Freeze.avg d.anchor (C j) ≤ M 0)
+    (bestAt : ∀ (t : Fin T) (j : J), Stitch.Freeze.avg (Stitch.Prediction.actual d ↑t) (C j) ≤ M t.succ)
+    (slopeA : ∀ (t : Fin T), Stitch.Endgame.slope (d.x (↑t + 1) 0))
+    (slopeB : ∀ (t : Fin T), Stitch.Endgame.slope (d.x (↑t + 1) 1))
+    (compare :
+      ∀ (s : Fin T),
+        ∃ j e z,
+          Stitch.Endgame.slope z ∧
+            M s.succ = Stitch.Freeze.avg (Stitch.Prediction.actual d ↑s) (C j) ∧
+              Stitch.Freeze.avg d.anchor (C j) - Stitch.Freeze.avg d.anchor (C e) ≤ Stitch.Endgame.cap z ∧
+                ∀ (p : U → ℝ),
+                  Stitch.Freeze.Prob p →
+                    Stitch.Freeze.avg p (C j) + z * Stitch.Freeze.avg p (P j) - Stitch.Freeze.avg p (C e) ≤
+                      Stitch.Static.R * z - Stitch.Static.r)
+    (first :
+      ∀ (t : Fin T) (j : J),
+        let a := d.x (↑t + 1) 0;
+        Stitch.Static.r * (1 + a) - 3 / 10 ^ 17 ≤
+          Stitch.Freeze.avg (d.u t.succ) (P j) - Stitch.Freeze.avg (Stitch.Prediction.actual d ↑t) (P j) +
+            a * (M t.succ - Stitch.Freeze.avg (Stitch.Prediction.actual d ↑t) (C j)))
+    (second :
+      ∀ (t : Fin T) (j : J),
+        let b := d.x (↑t + 1) 1;
+        Stitch.Static.r * (1 + b) - 3 / 10 ^ 17 ≤
+          Stitch.Freeze.avg (d.v t.succ) (P j) - Stitch.Freeze.avg (d.u t.succ) (P j) +
+            b * (N t - Stitch.Freeze.avg (d.u t.succ) (C j))) :
+    Stitch.Reduction.Input d B D Δ P C M N
+def Stitch.Density.IntegralHyp : ℕ → Prop :=
+fun K =>
+  ∀ (a b z : ℝ),
+    Stitch.Endgame.slope a →
+      Stitch.Endgame.slope b →
+        Stitch.Endgame.slope z →
+          ∃ fj fd,
+            Stitch.Density.Admissible K fj ∧
+              Stitch.Density.Admissible K fd ∧
+                Stitch.Endgame.mass K (Stitch.Matching.mass K fj) + Stitch.Endgame.mass K (Stitch.Matching.mass K fd) =
+                    1 ∧
+                  ∀ (p : ℕ → Stitch.Static.V8),
+                    (∀ i ∈ Finset.range K,
+                        Stitch.Static.InCube (p i) ∧
+                          Stitch.Static.Feasible (Stitch.Static.pointRows b z) Stitch.Endgame.ρ (p i)) →
+                      ((a * Stitch.Endgame.g a b * Stitch.Endgame.cap z *
+                                Stitch.Endgame.mass K (Stitch.Matching.mass K fd) +
+                              Stitch.Density.integrated K a b 1 fj (fun i => (p i).xj) (fun i => (p i).yj)
+                                (fun i => (p i).xj') fun i => (p i).yj') +
+                            Stitch.Density.integrated K a b 0 fd (fun i => (p i).xd) (fun i => (p i).yd)
+                              (fun i => (p i).xd') fun i => (p i).yd') -
+                          Stitch.Static.r * (1 + Stitch.Endgame.g a b + a) ≤
+                        -(1 / 10 ^ 6) + 1000 * Stitch.Endgame.ρ
+Stitch.Reduction.dynamic_1794.{u_1, u_2, u_3} {L : Type u_1} {U : Type u_2} {J : Type u_3} [Fintype L] [Fintype U]
+  {T : ℕ} {d : Stitch.Prediction.Data L U T Stitch.Endgame.windows} {Δ : ℝ} {P C : J → U → ℝ}
+  {M : Stitch.Prediction.State T → ℝ} {N : Fin T → ℝ} (cert : Stitch.Density.IntegralHyp Stitch.Endgame.windows)
+  (hT : Stitch.Selection.horizon (Stitch.Endgame.depth Stitch.Endgame.base Stitch.Endgame.windows) (Fintype.card L) ≤ T)
+  (h :
+    Stitch.Reduction.Input d Stitch.Endgame.base (Stitch.Endgame.depth Stitch.Endgame.base Stitch.Endgame.windows) Δ P C
+      M N) :
+  False
+'Stitch.Reduction.dynamic_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Interpolation.grid_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Game.initial_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.checked_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Static.blossom_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All 17 modules compiled. Running leanchecker -v Stitch
+replaying Stitch
+replaying Stitch.Windows
+replaying Stitch.Static
+replaying Stitch.Slot
+replaying Stitch.Selection
+replaying Stitch.Reduction
+replaying Stitch.Prediction
+replaying Stitch.Means
+replaying Stitch.Matching
+replaying Stitch.Interpolation
+replaying Stitch.History
+replaying Stitch.Game
+replaying Stitch.Freeze
+replaying Stitch.Evaluate
+replaying Stitch.Endgame
+replaying Stitch.Density
+replaying Stitch.Counting
+
+PASS: 17 modules compiled and replayed.

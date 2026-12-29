@@ -1,0 +1,31 @@
+a 3 nodes 1204 leaves 1197 gaps 0 depth 1 worst -4.16645991551e-05
+a 4 nodes 1290 leaves 1240 gaps 0 depth 3 worst -6.51545531283e-05
+a 5 nodes 1476 leaves 1333 gaps 0 depth 4 worst -1.17982132558e-05
+a 2 nodes 1198 leaves 1194 gaps 0 depth 1 worst -0.00134681520735
+a 6 nodes 1722 leaves 1456 gaps 0 depth 5 worst -6.8492722686e-06
+a 0 nodes 1190 leaves 1190 gaps 0 depth 0 worst -0.00483264590937
+a 1 nodes 1190 leaves 1190 gaps 0 depth 0 worst -0.000117116510085
+a 7 nodes 2302 leaves 1746 gaps 0 depth 5 worst -5.79805139843e-06
+a 8 nodes 3736 leaves 2463 gaps 0 depth 5 worst -6.29675427425e-06
+a 9 nodes 6120 leaves 3655 gaps 0 depth 5 worst -5.31799791732e-06
+a 13 nodes 7922 leaves 4556 gaps 0 depth 7 worst -5.12748677436e-06
+a 11 nodes 8128 leaves 4659 gaps 0 depth 6 worst -5.02289577261e-06
+a 12 nodes 8076 leaves 4633 gaps 0 depth 7 worst -5.09859955484e-06
+a 10 nodes 9044 leaves 5117 gaps 0 depth 6 worst -5.04259742755e-06
+a 14 nodes 8044 leaves 4617 gaps 0 depth 8 worst -5.06601259179e-06
+a 15 nodes 8054 leaves 4622 gaps 0 depth 8 worst -5.18122271529e-06
+a 16 nodes 7364 leaves 4277 gaps 0 depth 8 worst -5.02285690675e-06
+a 22 nodes 2674 leaves 1932 gaps 0 depth 5 worst -5.58650284248e-06
+a 17 nodes 6462 leaves 3826 gaps 0 depth 7 worst -5.0325144215e-06
+a 18 nodes 7528 leaves 4359 gaps 0 depth 7 worst -5.06319245e-06
+a 23 nodes 1726 leaves 1458 gaps 0 depth 3 worst -1.15197771819e-05
+a 20 nodes 7214 leaves 4202 gaps 0 depth 7 worst -5.19032754975e-06
+a 21 nodes 6770 leaves 3980 gaps 0 depth 8 worst -5.3070452091e-06
+a 19 nodes 7826 leaves 4508 gaps 0 depth 7 worst -5.22428661894e-06
+a 27 nodes 1190 leaves 1190 gaps 0 depth 0 worst -0.075407374169
+a 26 nodes 1190 leaves 1190 gaps 0 depth 0 worst -0.031747667789
+a 25 nodes 1190 leaves 1190 gaps 0 depth 0 worst -0.00840496895966
+a 24 nodes 1226 leaves 1208 gaps 0 depth 1 worst -0.000667869748465
+all 123056 leaves 78188 gaps 0 worst -5.02285690675e-06
+upper numerator -55331791684802170568 denominator 11016000000000000000000000
+PASS

@@ -6,6 +6,12 @@
 
 **English edition** · [Paper (PDF)](paper-en.pdf) · [LaTeX source](paper-en/paper.tex) · [Build instructions](REPRODUCING.md#english-edition)
 
+> **0.1794 研究稿与验证进展**　[中文复核报告](formalization-1794/README.md) · [动态归约](formalization-1794/certificate/dynamic.md) · [静态数值证书](formalization-1794/certificate/static.md) · [Lean 主定理](formalization-1794/Stitch/Reduction.lean)
+>
+> 新稿使用不同的多尺度反馈和共享历史。两套外部检查程序覆盖了 78,188 个叶盒。Lean 已验证从两级反馈不等式、初始条件和静态积分界到全失败轨迹不可能存在的归约。完整的 0.1794 算法尚未获得端到端 Lean 验证。下文和中英文 PDF 仍对应 0.19835。
+>
+> **0.1794 research draft.** The new [proof and verification package](formalization-1794/) uses a different algorithm. Its Lean result is conditional on the static bound and local hypotheses. The two external checkers cover the continuous parameter domain. The original papers and the end-to-end result described below concern 0.19835.
+
 对于任意两张显式给出的非空有理收益矩阵，若所有收益均在 $[0,1]$ 内，本文的确定性多项式时间算法返回一对有理混合策略，使任何一方单独改用其他混合策略时，预期收益至多增加 $3967/20000=0.19835$。相对于 Cogentic 的 $1/5$ 保证，最坏情形的加性遗憾上界降低了 $0.00165$。时间界按有理输入的二进制编码长度计算，使用固定的长时域和经典有理线性规划算法。
 
 ## 为什么能跨过旧证书的端点
