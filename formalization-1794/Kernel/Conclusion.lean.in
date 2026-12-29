@@ -1,8 +1,11 @@
 import Forest.Final
 import Fixed.Encoding
+import Uniform.Main
+import Uniform.Bridge
 
 /-! This file imports both the kernel-checked instance and the metered solver.
-The only parameters of the final results are quantified inside the definitions. -/
+The three generator results have no external hypotheses.
+The last, separately named implication states the remaining evaluator obligation. -/
 namespace Stitch.Kernel.Replay
 
 theorem bit_cost_1794 :
@@ -21,6 +24,30 @@ theorem length_1794 : Fixed.LengthBound :=
 theorem dense_1794 : Fixed.DenseBound :=
   Fixed.dense_of_length length_1794
 
+theorem uniform_1794 : Uniform.LengthUniform :=
+  Uniform.length_uniform static_1794
+
+theorem uniform_dense_1794 : Uniform.DenseUniform :=
+  Uniform.dense_uniform uniform_1794
+
+theorem direct_1794 : Uniform.DirectUniform :=
+  Uniform.direct_uniform static_1794
+
+/-- Conditional bridge only. No evidence for the premise is supplied here. -/
+theorem tape_solver_of_evaluator_1794 (h : ∀ d, Uniform.Evaluator d) : Uniform.TapeSolver :=
+  Uniform.solver_of_evaluator static_1794 h
+
+#print Uniform.LengthUniform
+#print Uniform.Generated
+#print Uniform.Works
+#print Uniform.MultiTape.Computes
+#print Uniform.DenseUniform
+#print Uniform.DirectUniform
+#print Uniform.MultiTape.Produces
+#print Uniform.Solved
+#print Uniform.Evaluator
+#print Uniform.TapeSolver
+#check tape_solver_of_evaluator_1794
 #print Fixed.DenseBound
 #print Fixed.Normalized
 #print Fixed.Solves
@@ -38,4 +65,8 @@ theorem dense_1794 : Fixed.DenseBound :=
 #print axioms advice_1794
 #print axioms length_1794
 #print axioms dense_1794
+#print axioms uniform_1794
+#print axioms uniform_dense_1794
+#print axioms direct_1794
+#print axioms tape_solver_of_evaluator_1794
 end Stitch.Kernel.Replay

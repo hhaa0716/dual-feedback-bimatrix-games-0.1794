@@ -2,11 +2,13 @@
 
 对任意非空有限双矩阵博弈，若两张收益矩阵的条目都是 $[0,1]$ 内的有理数，输出的两组有理混合策略使任一方改用任意实混合策略后的收益增量至多为 $897/5000=0.1794$。这比 $0.18$ 低 $0.0006$。结论是普通加性近似纳什均衡，未涉及良支撑近似均衡。
 
-**数值证书已由内核验完。** [最终定理](Kernel/Conclusion.lean.in) 通过 [`Forest.Final`](Kernel/Final.lean.in) 引入 78,188 个叶盒的闭合证明。2,243 个分片覆盖全部 952 组。旧版的 39 批 `native_decide` 已从当前源码移除。对 [十条终局声明](logs/conclusion.txt) 的检查只允许 `propext`、`Classical.choice` 和 `Quot.sound`。最终定理无需假设 `StaticHyp`、数值判定结果或外部精确 LP 求解器的时间界。
+**数值证书已由内核验完。** [最终定理](Kernel/Conclusion.lean.in) 通过 [`Forest.Final`](Kernel/Final.lean.in) 引入 78,188 个叶盒的闭合证明。2,243 个分片覆盖全部 952 组。旧版的 39 批 `native_decide` 已从当前源码移除。对 [14 条终局声明](logs/conclusion.txt) 的检查只允许 `propext`、`Classical.choice` 和 `Quot.sound`。最终定理无需假设 `StaticHyp`、数值判定结果或外部精确 LP 求解器的时间界。
 
-**位复杂度已验证到非一致程序族。** 对每个长度上限 $L$，存在一份所有维数共用的程序位串。Lean 证明了程序长度及[计费模型](Fixed/README.md)中的执行费用均受同一个多项式控制，并证明实际输出位串可解码为满足上述保证的策略。产生这份程序位串的一致多项式时间生成算法，以及通用图灵机的运行时间，仍未形式化。理论网格和时域极大，未实际执行整个理论算法。
+**程序生成的一致性已经证明。** [`uniform_1794`](Kernel/Conclusion.lean.in) 给出一台固定的确定性多带图灵机，对任意一元长度 $1^L$ 在多项式时间内打印程序表。另一台机器可以直接数出原始位串的长度再打印。同一份表适用于编码长度不超过 $L$ 的所有非空博弈。还有一台机器能保留输入，直接在另一条带上生成对应维数的电路。见[机器模型与量词](Uniform/README.md)。
 
-**English summary.** The Lean kernel checks all 78,188 leaves of the numerical certificate. No native decision axioms remain in the final theorems. Both players' additive regrets are at most 897/5000 against arbitrary real mixed deviations. For every input length cap, a single polynomial-size advice string works across all dimensions. Its evaluation has polynomial cost under the specified bit tariffs, including the integer matrix-game solver. The proof does not establish a uniform polynomial-time advice generator or a Turing machine runtime bound.
+**完整求解器的图灵机步数界仍待证明。** Lean 已验证程序输出、策略解码和[求值计费上界](Fixed/README.md)。[机器连接定理](Uniform/Bridge.lean) 证明，若有定深度有理电路的多项式时间求值机，就能把这两阶段接成一台求解机。求值机的逐步实现尚缺，尤其是电路解析、有理数运算和整数遗憾匹配。当前证明没有提取或实跑巨大的理论程序表。
+
+**English summary.** The Lean kernel verifies all 78,188 numerical leaves. Both players' additive regrets are at most 897/5000 against arbitrary real mixed deviations. A fixed deterministic multitape Turing machine generates the required program table in polynomial time from the input length. A second construction writes the selected circuit next to the original input. Circuit evaluation has a verified polynomial bit tariff. A Turing step bound for the evaluator remains open. The last theorem in the [axiom report](logs/conclusion.txt) explicitly assumes such an evaluator.
 
 | 核查目的 | 入口 |
 |---|---|
@@ -14,6 +16,7 @@
 | 验证全域与算术 | [覆盖树](Stitch/CoverList.lean) · [闭盒覆盖](Stitch/Cover.lean) · [分段节点](Stitch/CoverKnots.lean) · [打包算术](Packed/README.md) · [验收条件](Kernel/Accepted.lean) |
 | 核对执行与量词 | [精确查询轨迹](Stitch/GridExecution.lean) · [有理执行](Stitch/QRun.lean) · [定精度反馈](Fixed/Trace.lean) · [策略选择](Fixed/Algorithm.lean) |
 | 核对位复杂度 | [证明说明](Fixed/README.md) · [解释器与费用](Fixed/Execute.lean) · [长度上限定理](Fixed/Bundle.lean) · [非填充位长](Fixed/Encoding.lean) |
+| 核对一致性和机器步数 | [证明导引](Uniform/README.md) · [尺寸模板](Uniform/Generate.lean) · [确定性纸带机](Uniform/TapeMachine.lean) · [长度定理](Uniform/Bounded.lean) · [直接生成](Uniform/Main.lean) |
 | 核对实测结果 | [工程重放](logs/modules.txt) · [分片摘要](logs/shards.txt) · [全域拼接](logs/kernel.txt) · [最终公理表](logs/conclusion.txt) |
 | 复现 | [工程脚本](audit.py) · [数值分片步骤](Kernel/README.md) · [独立整数程序](Numeric/README.md) |
 
@@ -165,7 +168,7 @@ python -B audit.py --out ../core-1794 --forest ../forest-1794 --link-only
 
 1. `audit.py` 编译所有维护中的普通模块并调用 `leanchecker` 重放声明。`--base` 只供复用可信的 `Stitch`、`Numeric`、`Feedback` 和 `OracleCost` 构建。独立复核时按上面的命令从空目录开始。
 2. `Kernel/replay.py` 从覆盖树导出盒表，调用 C++ 程序产生候选见证。Lean 为每个分片生成可核对的证明，再合并成 `Forest.All` 和 `Forest.Final`。每个分片在编译时都由内核验算。`--replay` 可为每个生成模块另外调用一次 `leanchecker`。本次额外重放了[抽查分片](Kernel/README.md)。程序的布尔输出、散列和浮点计算都不能替代证明。
-3. `--link-only` 从这两个可信构建目录导入声明，编译 `Forest.Conclusion`，检查十条终局声明的公理白名单。`length_1794` 是按输入长度合并的位串定理。`execution_1794` 是对精确反馈策略的首次成功定理。`rational_1794` 量化任意实混合偏离。生成文件只保留在本地构建目录中。
+3. `--link-only` 从这两个可信构建目录导入声明，编译 `Forest.Conclusion`，检查 14 条终局声明的公理白名单。`uniform_1794`、`uniform_dense_1794` 和 `direct_1794` 已闭合。`tape_solver_of_evaluator_1794` 是条件推论。`length_1794` 是按输入长度合并的位串定理。`execution_1794` 是对精确反馈策略的首次成功定理。`rational_1794` 量化任意实混合偏离。生成文件只保留在本地构建目录中。
 
 已有依赖缓存时可为两个 Python 脚本指定 `--bin PATH_TO_LEAN_BIN --packages PATH_TO_LAKE_PACKAGES`。核验中断后可使用自己的构建目录续跑。第三方提供的缓存不属于独立验证。早期的 `replay.py` 仍可单独重放原来的 67 个基础模块。
 

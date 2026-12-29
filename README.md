@@ -10,7 +10,7 @@
 >
 > 对归一化有理双矩阵博弈，两方相对任意实混合偏离的加性遗憾均至多为 897/5000。Lean 内核已核验所有 78,188 个叶盒。终局定理不再依赖原来的 39 批 `native_decide`。定精度整数求解器、共享反馈历史和策略读写都已纳入证明。对每个输入长度上限，一份多项式长度的程序位串覆盖所有维度，其计费执行成本有统一的多项式上界。从长度生成程序位串的一致多项式时间算法尚未形式化。下文与中英文 PDF 仍对应 0.19835。
 >
-> **0.1794 research draft.** The [Lean development](formalization-1794/) verifies all 78,188 numerical leaves by kernel reduction. It includes the integer solver, a bit-string interpreter and polynomial charged cost with polynomial-size advice depending only on the length cap. A uniform polynomial-time advice generator remains outside the formal result. The original papers and results below concern 0.19835.
+> **0.1794 research draft.** The [Lean development](formalization-1794/) verifies all 78,188 numerical leaves by kernel reduction. A [uniform program generator](formalization-1794/Uniform/) now has a polynomial transition bound on a deterministic multitape Turing machine. The emitted circuit returns rational strategies with additive regret at most 897/5000. Evaluation has polynomial charged bit cost, with a full Turing step bound for the evaluator still open. The original papers and results below concern 0.19835.
 
 对于任意两张显式给出的非空有理收益矩阵，若所有收益均在 $[0,1]$ 内，本文的确定性多项式时间算法返回一对有理混合策略，使任何一方单独改用其他混合策略时，预期收益至多增加 $3967/20000=0.19835$。相对于 Cogentic 的 $1/5$ 保证，最坏情形的加性遗憾上界降低了 $0.00165$。时间界按有理输入的二进制编码长度计算，使用固定的长时域和经典有理线性规划算法。
 

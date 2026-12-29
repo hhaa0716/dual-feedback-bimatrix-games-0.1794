@@ -1,4 +1,82 @@
 Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+def Stitch.Uniform.LengthUniform : Prop :=
+∃ gen, Uniform.Generated gen ∧ ∃ P, ∀ (l : ℕ), Uniform.Works gen P l
+def Stitch.Uniform.Generated : (ℕ → List Bool) → Prop :=
+fun gen =>
+  Uniform.BinaryPolytime gen ∧
+    Uniform.RawPolytime gen ∧
+      Uniform.MultiTape.Computes (fun l => List.replicate l true) gen ∧ Uniform.MultiTape.Polytime fun s => gen s.length
+def Stitch.Uniform.Works : (ℕ → List Bool) → Polynomial ℕ → ℕ → Prop :=
+fun gen P l =>
+  (gen l).length ≤ Polynomial.eval l P ∧
+    ∀ (m n : ℕ) [NeZero m] [NeZero n] (g : Bit.GamePair (Fin m) (Fin n)),
+      (Uniform.canonical g).length ≤ l →
+        Fixed.Bundle.charge (gen l) (Uniform.canonical g) ≤ Polynomial.eval l P ∧
+          (Fixed.Normalized g → Uniform.Solved g (Fixed.Bundle.execute (gen l) (Uniform.canonical g)))
+def Stitch.Uniform.MultiTape.Computes : {α : Type} → (α → List Bool) → (α → List Bool) → Prop :=
+fun {α} e f =>
+  ∃ K Q x x d i o q δ P,
+    ∀ (a : α),
+      Nonempty
+        (StateTransition.EvalsToInTime (Uniform.MultiTape.step δ)
+          (some q, Uniform.MultiTape.tapes (Uniform.isolated i (e a)))
+          (some (none, Uniform.MultiTape.tapes (Uniform.isolated o (f a)))) (Polynomial.eval (e a).length P))
+def Stitch.Uniform.DenseUniform : Prop :=
+∃ gen K Q x x d i o q δ P,
+  ∀ (x : Uniform.Instance),
+    have s := Uniform.canonical x.g;
+    have b := gen s.length;
+    ∃ t,
+      Nonempty
+          (StateTransition.EvalsToInTime (Uniform.MultiTape.step δ)
+            (some q, Uniform.MultiTape.tapes (Uniform.isolated i s))
+            (some (none, Uniform.MultiTape.tapes (Uniform.isolated o b))) t) ∧
+        t + Fixed.Bundle.charge b s ≤ Polynomial.eval (Fixed.denseBits x.g) P ∧
+          (Fixed.Normalized x.g → Uniform.Solved x.g (Fixed.Bundle.execute b s))
+def Stitch.Uniform.DirectUniform : Prop :=
+∃ u P,
+  (Uniform.MultiTape.Produces (fun x => Uniform.canonical x.g) fun x => u x.m x.n) ∧
+    ∀ (x : Uniform.Instance),
+      have s := Uniform.canonical x.g;
+      have b := u x.m x.n;
+      Fixed.Circuit.meter b s ≤ Polynomial.eval (Fixed.denseBits x.g) P ∧
+        (Fixed.Normalized x.g → Uniform.Solved x.g (Fixed.Circuit.interpret b s))
+def Stitch.Uniform.MultiTape.Produces : {α : Type} → (α → List Bool) → (α → List Bool) → Prop :=
+fun {α} e f =>
+  ∃ K Q x x d i o q δ P,
+    i ≠ o ∧
+      ∀ (a : α),
+        Nonempty
+          (StateTransition.EvalsToInTime (Uniform.MultiTape.step δ)
+            (some q, Uniform.MultiTape.tapes (Uniform.isolated i (e a)))
+            (some (none, Uniform.MultiTape.tapes (Function.update (Uniform.isolated i (e a)) o (f a))))
+            (Polynomial.eval (e a).length P))
+def Stitch.Uniform.Solved : {m n : ℕ} → Bit.GamePair (Fin m) (Fin n) → List Bool → Prop :=
+fun {m n} g s =>
+  have A := fun i j => ↑(g.1 i j);
+  have B := fun i j => ↑(g.2 i j);
+  ∃ p q,
+    (∀ (i : Fin m), ↑((Uniform.readOutput m n s).1 i) = p.w i) ∧
+      (∀ (j : Fin n), ↑((Uniform.readOutput m n s).2 j) = q.w j) ∧
+        (∀ (u : Game.Dist (Fin m)), Game.pay A u q - Game.pay A p q ≤ 897 / 5000) ∧
+          ∀ (v : Game.Dist (Fin n)), Game.pay B p v - Game.pay B p q ≤ 897 / 5000
+def Stitch.Uniform.Evaluator : ℕ → Prop :=
+fun d =>
+  ∃ k i b o p P,
+    i ≠ b ∧
+      ∀ (x : Uniform.Instance) (c : Fixed.Circuit x.m x.n),
+        (∀ (l : Fin x.m), Uniform.Shallow d (c.left l)) →
+          (∀ (r : Fin x.n), Uniform.Shallow d (c.right r)) →
+            have s := Uniform.canonical x.g;
+            ∃ t,
+              Uniform.Runs p (Function.update (Uniform.isolated i s) b c.serialize) t
+                  (Polynomial.eval (s.length + (c.size + c.charge s)) P) ∧
+                t o = c.execute s
+def Stitch.Uniform.TapeSolver : Prop :=
+∃ f,
+  Uniform.MultiTape.Computes (fun x => Uniform.canonical x.g) f ∧
+    ∀ (x : Uniform.Instance), Fixed.Normalized x.g → Uniform.Solved x.g (f x)
+Stitch.Kernel.Replay.tape_solver_of_evaluator_1794 (h : ∀ (d : ℕ), Uniform.Evaluator d) : Uniform.TapeSolver
 def Stitch.Fixed.DenseBound : Prop :=
 ∃ P,
   ∀ (l : ℕ),
@@ -46,8 +124,12 @@ Stitch.Kernel.Replay.length_1794 : Fixed.LengthBound
 'Stitch.Kernel.Replay.advice_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Stitch.Kernel.Replay.length_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Stitch.Kernel.Replay.dense_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.uniform_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.uniform_dense_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.direct_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.tape_solver_of_evaluator_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-PASS: all ten declarations use only standard kernel axioms.
+PASS: all 14 declarations use only standard kernel axioms.
 
 leanchecker -v Forest.All Forest.Final Forest.Conclusion
 replaying Forest.Conclusion

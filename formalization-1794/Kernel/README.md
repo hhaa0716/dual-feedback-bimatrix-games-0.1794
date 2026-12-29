@@ -75,6 +75,6 @@ python -B Kernel/replay.py --out ../scalar-1794 --mode scalar --size 16 --rows 7
 
 执行 `python -B Kernel/report.py --out ../kernel-1794 --size 40` 可检查缓存中的每份分片源码和编译产物是否仍与本地构建记录相符，汇总各片覆盖区间及其公理表。若使用外部盒表，另传 `--leaves`。清单可与[本次记录](../logs/shards.txt)对照。不同平台重新提出的见证可能不同，证明是否成立由内核判定。
 
-[完整构建步骤](../README.md)中的 `audit.py --link-only` 还会导入定精度博弈算法和费用界。[最终公理报告](../logs/conclusion.txt)覆盖从 `allLeaves` 到 `dense_1794` 的十条声明。
+[完整构建步骤](../README.md)中的 `audit.py --link-only` 还会导入定精度博弈算法和费用界。[最终公理报告](../logs/conclusion.txt)覆盖 14 条声明，含三个无外部前提的[程序生成结果](../Uniform/README.md)和显式要求求值机的条件推论。
 
 终局连接后，还可将 `LEAN_PATH` 设置为完整分片目录、`audit.py` 的输出目录和锁定的依赖目录，依次运行 `leanchecker -v Forest.All Forest.Final Forest.Conclusion` 中指定的重放。本次额外重放的返回码为 0，见[终局记录末尾](../logs/conclusion.txt)。该命令只重放三个汇总模块。需要对每个生成模块都另行重放时，使用上面的 `--replay`。

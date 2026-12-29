@@ -1,6 +1,6 @@
 Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Maintained sources and Lean output. Full declaration replay follows.
-Stitch, Numeric and the 27 upstream solver modules were supplied as local builds.
+Stitch, Numeric and the 27 upstream solver modules were supplied as local builds. The first replay covers the unchanged 193 core modules. The second replay covers all 53 Uniform modules.
 d61903538b5e03087f040bc050cd25877dc866ff27c801e7f0a9635ad5aaabc4 Bit/Algorithm.lean
 'Stitch.Bit.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 d1a003dc0b4c4f49d165a788d1fb6ec1dd4a94758b947a53f2d151204dac53bf Bit/Base.lean
@@ -365,6 +365,113 @@ Stitch.Rational.game_1794 {I J : Type} [Fintype I] [Fintype J] [Nonempty I] [Non
             Stitch.Game.pay (Stitch.Rational.realMatrix B) x.real y.real ≤
           897 / 5000
 'Stitch.Rational.game_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+28b229fa2e2abebb5360dea4089a5577b34adfd7028df24486ff0412d57c8458 Uniform/Address.lean
+5e39d880889c1e14f52e0126be60864285c0299644cbd8f8b85d5e3a15189991 Uniform/Append.lean
+de9f23dc7f9263f51a65e1bb0637bbf769165f095aa36da1d6545ae66a011479 Uniform/Bounded.lean
+'Stitch.Uniform.length_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+25a725595435484b5e4b0d24c7b217cf9e19535aa840ea6a30b693453700a646 Uniform/Bridge.lean
+'Stitch.Uniform.solver_of_evaluator' depends on axioms: [propext, Classical.choice, Quot.sound]
+e49c27497c6dc586d5c00b4544e651464fe6baa1446fc1c2da8ca7d264f499fe Uniform/Candidates.lean
+3572f84237283fe2a12ea4716c6d04f054e5fa35673a6826bb5f37f9b46889e8 Uniform/Cell.lean
+'Stitch.Uniform.selectRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+2575effdba55a3d3f4772cfcea5e921ddfcd99f128e10a18fc66d10ad2ea01ea Uniform/CircuitCost.lean
+'Stitch.Uniform.circuit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+51cf285cbb5436885925bb4e6bfe5d7efd7323fa0403c871f56464bf2c601ba6 Uniform/Clear.lean
+'Stitch.Uniform.cleanup' depends on axioms: [propext, Classical.choice, Quot.sound]
+fc35d75f0050d3df822c9c27c74b672668186b7883fa32d4d26e35b883513d47 Uniform/Context.lean
+7b0c9784b0c3125840cc38f92c8097511f206d705521f5eef794cb8551382a29 Uniform/Depth.lean
+e955f098318961153720237d7f9e225c5a0ee0fa6370fc58ee7c5eeecf014b06 Uniform/Direct.lean
+'Stitch.Uniform.direct_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+dd556f3dba0b63c5afb7bb8e6e715f6bd73ed6b00e8a3112e57218afda2cfb41 Uniform/DirectParse.lean
+f22a428a5e23fb2df49865eca68124984b4b01a6b59bdc7a55affde842323c15 Uniform/Dispatch.lean
+cde8b1a200ef3a84c31491dcb38ea84e33f078abd1b2301bca831621807116ac Uniform/Embed.lean
+'Stitch.Uniform.Runs.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+12cbb9f42751396a0de729e4c9950c5d2a4865244f4bb5620f4b87b0d0cb7911 Uniform/Fan.lean
+6eab26e4b15f6d127a7a5d58579ac25d53f6b135ba516628ff9d51eee632241b Uniform/FanRate.lean
+'Stitch.Uniform.sum_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.best_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+c55e292c0292adf08bb90800af4171ed9c7541a30d49a08b5c05328a1f198ed3 Uniform/First.lean
+66d1e2db81dbf8bf54e965ea3a7ddc67f2409f9f5946499c7f424b118e8050fe Uniform/Flow.lean
+'Stitch.Uniform.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+f804372f484ac2beb7d5d592ca03418003013b002b7c8c0dc1a0914ada04fe85 Uniform/Frame.lean
+'Stitch.Uniform.Bits.frame' depends on axioms: [propext, Quot.sound]
+8933662e68b18b92cf5e77bcfcfbd789dc8fea3423484c36800850a08ee1a25e Uniform/GateRate.lean
+'Stitch.Uniform.gate_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+e0ffd2b60239d19e027ae547fea0ff7878a8acd287420a2eb7980b4b1a4ed3c9 Uniform/Gates.lean
+'Stitch.Uniform.security' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.probeGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+fb50f8e606f149d22d7594530591374f5bd0e8f6dcbf4977ce54ff84f327d086 Uniform/Generate.lean
+'Stitch.Uniform.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+8619638b1a9de0cd7602c45aa19558152dae8aff7b64f6baf0a077cd68316d8d Uniform/Group.lean
+e03e4bf660890a0d77942afcd87e1a29f66abfb74ede845d102021cba5aeff72 Uniform/Historical.lean
+'Stitch.Uniform.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+54a38b3509ad98c0b8913277a7fcdf7a785924e627863d05083634638b412d5f Uniform/Input.lean
+'Stitch.Uniform.canonical_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.lookupA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.lookupB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.canonical_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.canonical_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+29e0dca4bd5cabd018c7e001d0c7b977b44b9f9b62f162741ab7d5d4d4fbf1c0 Uniform/Lift.lean
+'Stitch.Uniform.liftSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.triRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.pickRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+156a62485e2a55b132159cdb2107675d6a262225b7c648888c95899eaea15e52 Uniform/Loop.lean
+'Stitch.Uniform.word_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+2055dd3688850b264b6027f193ec15a2a9ef36e18af64a75b2116425b1f84c4f Uniform/LoopCore.lean
+2d3997372385f351534daa514a8c182037b3b1b1701f734c79db7d292cc7513e Uniform/LoopInput.lean
+'Stitch.Uniform.word_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+a737b5142e45ff5f9436f8d35c64e8e1ee96ac1c0b0db706522a2280bb441ea8 Uniform/LoopProgram.lean
+'Stitch.Uniform.Loops.word_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+99e89b9a66e607cee15d22b9448a03f13092c8e3f7727ec63102526f82f50d41 Uniform/LoopWords.lean
+bd13877864df31ca083d8fa1324ce2eef4ead71bd27c77032283af91455aeab1 Uniform/Macro.lean
+9286419697d28b0ee7d61ab4b6de329f3442324fc3b65714bdfeca068464adf6 Uniform/Main.lean
+'Stitch.Uniform.dense_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.direct_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+6bf8b0dc6ee058695a8b5d926f118ca6cd85a0551a866c16df4b2c3bc3e9fefe Uniform/MultiTape.lean
+'Stitch.Uniform.word_multitape_unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.word_multitape' depends on axioms: [propext, Classical.choice, Quot.sound]
+16308cdfdbcca4271769aa0cb0b5a8554ba1f9c2a15251afd330ec513b3a4c9c Uniform/Oriented.lean
+'Stitch.Uniform.reliable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.gate_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.gate2_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+97dc40dd8634c15ef1556bdcdabc0d8057950a458025412b71021977d9e9a531 Uniform/Output.lean
+'Stitch.Uniform.readOutput_ratStream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+d1ad6105261789953cbbb1e8df279300dc2faf0d496ce7c38b24ff58f4a63254 Uniform/Pairs.lean
+5f3ada5a93042b848f63e5769e9a8ee087316d177e19ab4e9978e1e02bad763c Uniform/Pool.lean
+'Stitch.Uniform.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+8bba7d085f28fb9cbabf0e070467505f5376f4a433e3a7c8bb3e426c78187e85 Uniform/Preserved.lean
+'Stitch.Uniform.MultiTape.bits_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+863834f9e05ce30c0c2a76604acafcc2d8b2744b7cfd75c70c47ceefbc0b6a7b Uniform/Query.lean
+'Stitch.Uniform.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.query' depends on axioms: [propext, Classical.choice, Quot.sound]
+b69f2487876d24eec88c6180f2ba2fecbcfa528c06f56fdebed50700125e6e4a Uniform/Rate.lean
+'Stitch.Uniform.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+3857d7dbd52c97d2b4fdb9f4a3cf961dd447b6a90c9fc65b8572be270f4fbe31 Uniform/Raw.lean
+'Stitch.Uniform.raw_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+dc6aab9773c7dc47821f39b561344ce7a959fdb8920621be373784623857ce9e Uniform/Rep.lean
+361651f0c54edffdb0b9d1a03d96756aaf195d6b65a43f0b58c9971257947906 Uniform/Repair.lean
+4aeee5f146f2b28856852e01e7e5b845f50e487f0adc4850bbd7debf66a52914 Uniform/Round.lean
+'Stitch.Uniform.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+6a9a76c3806c3be1c69b09c8a34c075d9eda189453dad4936f66ab9ca1a290d1 Uniform/Selector.lean
+86edec38cd163b08a27c35a11ff1e984c84c85ebcbd3d2a39e478fcfd7ecaffc Uniform/Table.lean
+'Stitch.Uniform.table' depends on axioms: [propext, Quot.sound]
+'Stitch.Uniform.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+77df14946850f546cfb3a89660b6c8311b53d012e7a6a712f2d6b1b574a18eb9 Uniform/TapeMachine.lean
+'Stitch.Uniform.MultiTape.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+f595e14343e234e1c1a5a2b96acc4ed7f9a9ec5ccb8d2af651b46e809c9b8308 Uniform/Template.lean
+9883fdb8ae2cc26746de4ba12a305d037aa1ce8edfaf165501a9566d7191ccb0 Uniform/TemplateSize.lean
+'Stitch.Uniform.word_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+b91f3e4952c878b4473332fcb2d04e3381fc7c9396cbde57225b3a5f091afb66 Uniform/TM.lean
+5b97e380c5aa793e798c0a665cdde03d678515f8389eeb7902aabc31750231e9 Uniform/TMClean.lean
+'Stitch.Uniform.Compiler.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.compile_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Uniform.uniform_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+22b8bccd23e11aa040a1a34206315eece18704d767d47ab928b7ffad5f560d17 Uniform/TMCompile.lean
 Compiled or imported 193 modules.
 replaying Fixed.WeakFreeze
 replaying Fixed.Weak
@@ -561,3 +668,60 @@ replaying Stitch.Axes
 replaying Stitch.Application
 
 PASS: leanchecker replayed all 193 maintained modules.
+
+Additional uniformity replay with leanchecker -v Uniform
+replaying Uniform.TMCompile
+replaying Uniform.TMClean
+replaying Uniform.TM
+replaying Uniform.TemplateSize
+replaying Uniform.Template
+replaying Uniform.TapeMachine
+replaying Uniform.Table
+replaying Uniform.Selector
+replaying Uniform.Round
+replaying Uniform.Repair
+replaying Uniform.Rep
+replaying Uniform.Raw
+replaying Uniform.Rate
+replaying Uniform.Query
+replaying Uniform.Preserved
+replaying Uniform.Pool
+replaying Uniform.Pairs
+replaying Uniform.Output
+replaying Uniform.Oriented
+replaying Uniform.MultiTape
+replaying Uniform.Main
+replaying Uniform.Macro
+replaying Uniform.LoopWords
+replaying Uniform.LoopProgram
+replaying Uniform.LoopInput
+replaying Uniform.LoopCore
+replaying Uniform.Loop
+replaying Uniform.Lift
+replaying Uniform.Input
+replaying Uniform.Historical
+replaying Uniform.Group
+replaying Uniform.Generate
+replaying Uniform.Gates
+replaying Uniform.GateRate
+replaying Uniform.Frame
+replaying Uniform.Flow
+replaying Uniform.First
+replaying Uniform.FanRate
+replaying Uniform.Fan
+replaying Uniform.Embed
+replaying Uniform.Dispatch
+replaying Uniform.DirectParse
+replaying Uniform.Direct
+replaying Uniform.Depth
+replaying Uniform.Context
+replaying Uniform.Clear
+replaying Uniform.CircuitCost
+replaying Uniform.Cell
+replaying Uniform.Candidates
+replaying Uniform.Bridge
+replaying Uniform.Bounded
+replaying Uniform.Append
+replaying Uniform.Address
+Exit code 0
+Checked union of the two replay sets: 246 maintained modules, matching the source inventory.
