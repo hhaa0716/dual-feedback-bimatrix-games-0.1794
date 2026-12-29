@@ -164,5 +164,19 @@ theorem dynamic_1794 {L U J : Type*} [Fintype L] [Fintype U] {T : ℕ}
     exact h.near ht hT' l hl (if i then 1 else 0)
 
 #print axioms dynamic_1794
+theorem dynamic_discrete_1794 {L U J : Type*} [Fintype L] [Fintype U] {T : ℕ}
+    {d : Data L U T windows} {Δ : ℝ} {P C : J → U → ℝ}
+    {M : State T → ℝ} {N : Fin T → ℝ}
+    (cert : Endgame.StaticHyp windows)
+    (hT : horizon (depth base windows) (Fintype.card L) ≤ T)
+    (h : Input d base (depth base windows) Δ P C M N) : False := by
+  apply no_failed_run_1794 d.weights Δ (fun t => axis (d.x t)) M hT
+    h.nonneg h.mesh h.best (fun l => axis (d.vertex l)) _ cert
+  · exact fun s => Classical.choice (event_exists h s)
+  · intro t ht hT' l hl i
+    exact h.near ht hT' l hl (if i then 1 else 0)
+
+
+#print axioms dynamic_discrete_1794
 end Stitch.Reduction
 

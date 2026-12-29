@@ -1,0 +1,40 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Cover.leaves 78188
+Ordered leaf SHA-256 (LF) 60efccea6f8af764fec7d4ea495277be8ec1b1fd1972cfe44f9c06a0462aa4bf
+External ordered leaf list matches
+Accepted leaves 1
+Active branches 1
+Slope controls 12
+Support bounds 396
+Worst upper bound -55331791684802170568/11016000000000000000000000
+Tightest box 10500000 10800000 15000000 15500000 12000000 12200000
+Tightest slope control { clip := Stitch.IntCert.Clip.affine, i := 3, j := 2 }
+Every numerator strictly below -55080000000000000000
+PASS
+Rejected wrong endpoint
+Rejected non-unit mass
+Rejected out-of-range multiplier
+Rejected zero multipliers
+Rejected missing control
+Rejected truncation
+Rejected trailing data
+Witness frames 78188
+Witness bytes 1173929416
+Verified 8192 leaves
+Verified 16384 leaves
+Verified 24576 leaves
+Verified 32768 leaves
+Verified 40960 leaves
+Verified 49152 leaves
+Verified 57344 leaves
+Verified 65536 leaves
+Verified 73728 leaves
+Accepted leaves 78188
+Active branches 80690
+Slope controls 968280
+Support bounds 31953240
+Worst upper bound -55331791684802170568/11016000000000000000000000
+Tightest box 10500000 10800000 15000000 15500000 12000000 12200000
+Tightest slope control { clip := Stitch.IntCert.Clip.affine, i := 3, j := 2 }
+Every numerator strictly below -55080000000000000000
+PASS

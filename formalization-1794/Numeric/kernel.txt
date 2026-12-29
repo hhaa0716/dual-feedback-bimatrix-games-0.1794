@@ -1,0 +1,16 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Stitch.IntCert.verifiedCover_of_chunks' depends on axioms: [propext, Quot.sound]
+'Stitch.IntCert.VerifiedCover.leaf' depends on axioms: [propext, Quot.sound]
+'Stitch.IntCert.checkLeaf_control' depends on axioms: [propext, Quot.sound]
+'Stitch.IntCert.checkFrame_spec' depends on axioms: [propext, Quot.sound]
+'Stitch.IntCert.Tight.accepted' depends on axioms: [propext]
+'Stitch.IntCert.Tight.maximum' depends on axioms: [propext, Quot.sound]
+'Stitch.IntCert.Tight.member' depends on axioms: [propext]
+replaying Stitch.CoverList
+replaying Numeric.Core
+replaying Numeric.Formula
+replaying Numeric.Check
+replaying Numeric.Decode
+replaying Numeric.Sound
+replaying Numeric.Tight
+Kernel replay passed for the tight leaf

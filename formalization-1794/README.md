@@ -1,12 +1,20 @@
-# 0.1794 通用保证的独立复核
+# 0.1794 双矩阵博弈保证的 Lean 验证
 
-**复核结论**　按下述计算机辅助证明的证据标准，结论成立。对任意有限、非空、显式给出的有理双矩阵博弈，两方收益都在 $[0,1]$ 内，有确定性多项式位时间算法返回一对独立混合策略，两方最大加性遗憾不超过 $897/5000=0.1794$。这比 $0.18$ 低 $0.0006$。本次未发现会推翻结论的动态归约或跨区间拼接漏洞。这个结论针对普通近似纳什均衡，未证明良支撑近似均衡。固定常数极大，不能据此推断实际求解速度。
+**结论**　对任意非空有限双矩阵博弈，若输入为 $[0,1]$ 内的有理数，存在一对有理混合策略，使任一方单独改用任意实混合策略后，期望收益至多增加 $897/5000=0.1794$。相对 $0.18$ 的差为 $0.0006$。这里讨论普通加性近似纳什均衡，未证明良支撑近似均衡。
 
-**证据边界**　[Lean 主定理](Stitch/Reduction.lean)已经把初始约束、未冻结的两次反馈估计 (8) 和[静态积分不等式](Stitch/Density.lean)接到一起，严格排除所有检验持续失败的轨迹。静态数值部分由两套 C++ 全域检查处理。顶点检验、局部插值和静态证书的多项数学引理也已分别形式化。还没有一条不带这些前提、输入任意有理博弈就直接给出多项式时间算法的 Lean 定理。此处未做外部同行评审，也不判定文献优先权。
+**如何核对算法保证**　仅证明策略存在不能说明给定算法会找到它。[`execution_1794` 和 `rational_1794`](Optional/AllGames.lean) 分别给出反馈过程的有限时域保证和有理输入输出定理。若初始检验未退出，选择安全方后，存在保持有理性的合法选择规则。对每一种这样的确定性规则，Lean 构造基于同一份旧历史的轨迹，证明两层顶点查询会在规定时域内首次成功，并证明成功的查询可修复为满足界的策略。若初始检验已成功，[`Rational.output`](Stitch/QRun.lean) 也处理直接返回与交换玩家的分支。
 
-- [修订后的动态证明](certificate/dynamic.md)与[静态证明](certificate/static.md)给出完整数学论证。
-- [第二套核验的推导](certificate/cross.md)与[逐盒比对记录](logs/compare.txt)给出独立计算。
-- [Lean 入口](Stitch.lean)、[主定理及前提](Stitch/Reduction.lean)和[编译与重放日志](logs/lean.txt)便于检查形式化范围。
+**信任边界**　静态证书、全参数域覆盖、动态归约、执行轨迹和有理结果已在 Lean 中连接。完整实例使用官方 `native_decide` 进行 39 批整数计算。逐批依赖出现在 [`#print axioms` 清单](Optional/replay.log) 中。普通内核构建隔离这 39 批，仅保留一个可核验的证书前提。最紧盒另有纯内核验算。当前未在 Lean 中实现可执行的多项式时间有理 LP 求解器，也未形式化整个算法的图灵机位复杂度。多项式位时间论证见[动态证明第 8 节](certificate/dynamic.md)。理论时域极大，未实际运行整个博弈算法。本文不作优先权判断。
+
+**English summary.** The Lean proof links a finite integer certificate to the continuous slope domain, the dynamic reduction, the online execution and rational output. For normalized rational games the two regrets against arbitrary real mixed deviations are at most 897/5000. The full instance uses 39 official `native_decide` computations. The kernel-only build leaves their common certificate premise explicit. The polynomial bit-time analysis is a mathematical argument outside Lean.
+
+| 核查目的 | 入口 |
+|---|---|
+| 阅读数学证明 | [动态归约](certificate/dynamic.md) · [静态证书](certificate/static.md) · [独立交叉推导](certificate/cross.md) |
+| 核对全域通用性 | [覆盖树](Stitch/CoverList.lean) · [闭盒覆盖](Stitch/Cover.lean) · [分段节点](Stitch/CoverKnots.lean) · [整数到静态定理](Stitch/Verified.lean) |
+| 核对量词和轨迹 | [两层顶点测试](Stitch/GridExecution.lean) · [有理执行](Stitch/QRun.lean) · [任意实混合偏离](Stitch/RationalGame.lean) |
+| 重放 | [主工程](Stitch.lean) · [内核日志](logs/lean.txt) · [整数程序](Numeric/README.md) · [全量原生证明](Optional/README.md) |
+
 
 ## 一　最容易出错的五处
 
@@ -20,11 +28,11 @@ $$
 R f_1+r f_2\le r.
 $$
 
-检验失败时将极大策略按行项的系数归一化，行项总权重落在 $[r,R]$，斜率因此落在 $[q,L]$。安全行、纯格收益和上界及固定列的反馈约束可同时取得。[Game.lean](Stitch/Game.lean) 对上述步骤使用有限混合策略求和，有限矩阵极小极大二择结论是显式参数。
+检验失败时将极大策略按行项的系数归一化，行项总权重落在 $[r,R]$，斜率因此落在 $[q,L]$。安全行、纯格收益和上界及固定列的反馈约束可同时取得。[Game.lean](Stitch/Game.lean) 对上述步骤使用有限混合策略求和，有限矩阵极小极大二择结论由 [Minimax.lean](Stitch/Minimax.lean) 提供。
 
 第二次对偶检验的输入必须是一级插值得到的 $u(w)$。固定一个二级三角形，记其内部点相对二级、一级、原三角形的权重为 $\ell_2,\ell_1,\ell_0$。若二级顶点在上一级的坐标为 $c_w$，一级顶点在原三角形的坐标为 $c_v$，则 $\ell_1=\sum_w\ell_{2,w}c_w$ 且 $\ell_0=\sum_v\ell_{1,v}c_v$。两次输入误差均由相邻一级的三个坐标各相差至多 $1/N$ 控制。把输入换到该点后，反馈行和斜率才能同时作仿射平均。两行各自损失至多 $2(1+2L)/N<3\cdot10^{-17}$。见 [grid_fixed_point](Stitch/Interpolation.lean)。
 
-不动点存在性的手写步骤如下。同一细分顶点只保留一份解。相邻三角形的仿射函数在公共边两个端点一致，所以在整条边一致。两层对应三角形相互嵌套，故整个斜率映射在闭方形上连续，且以斜率界映回方形。Brouwer 定理给出实不动点。在任一含该点的二级三角形内，两个定点等式和三角形归属都是有理线性条件。非空有理多面体有有理点，定点在边界上或不唯一都不影响枚举。Lean 局部引理从给定的两条不动点等式出发。
+不动点存在性的手写步骤如下。同一细分顶点只保留一份解。相邻三角形的仿射函数在公共边两个端点一致，所以在整条边一致。两层对应三角形相互嵌套，故整个斜率映射在闭方形上连续，且以斜率界映回方形。Brouwer 定理给出实不动点。在任一含该点的二级三角形内，两个定点等式和三角形归属都是有理线性条件。非空有理多面体有有理点，定点在边界上或不唯一都不影响枚举。[GridAtlas.lean](Stitch/GridAtlas.lean) 已证明实不动点条件，[QPolicy.lean](Stitch/QPolicy.lean) 进一步证明可以选取有理坐标。
 
 
 ### 2. 跨区间的历史来自同一矩阵
@@ -116,50 +124,55 @@ $[1.05,1.08]\times[1.5,1.55]\times[1.2,1.22]$。
 
 两套程序保留断言并使用 `-ftrapv`。主程序最大的锚点乘积可由
 $12\cdot4.6\cdot10^{12}\cdot10^{12}\cdot10^8\cdot3060<2^{124}$
-控制。交叉程序的斜率控制值用 $S=3.6\cdot10^{16}$ 表示，验收时绝对值至多 $10S$，时间及乘子倍率为 $K_0=3.672\cdot10^{12}$。每个乘子至多 $100K_0$，矩阵、右侧各项绝对值小于 $5S$，33 组支撑上界累加远小于有符号 128 位上限。它还会检查样点反解矩阵的整数乘积。完整静态结论仍依赖程序、编译器、数据和数学公式间的对应。
+控制。交叉程序的斜率控制值用 $S=3.6\cdot10^{16}$ 表示，验收时绝对值至多 $10S$，时间及乘子倍率为 $K_0=3.672\cdot10^{12}$。每个乘子至多 $100K_0$，矩阵、右侧各项绝对值小于 $5S$，33 组支撑上界累加远小于有符号 128 位上限。它还会检查样点反解矩阵的整数乘积。下节的 Lean 证明将整数验收公式直接连接到静态结论，不依赖这两套 C++ 验收结果。
 
-## 三　形式化覆盖与边界
+## 三　从分盒到有理输出的形式化链条
 
-主定理 `Stitch.Reduction.dynamic_1794` 的三个显式前提为
+### 全域覆盖与数值证书
 
-1. `Density.IntegralHyp windows`，即静态式 (5) 在所需松弛和细格常值收益路径上的积分形式。密度可依赖 $(A,b,z)$，先于收益路径选取。
-2. `hT`，即轨迹长度达到原证明的时域上限。
-3. `Reduction.Input`，即对共同的实际历史，给出原始收益范围、初始安全与比较约束、标签和网格条件、最佳回应值及式 (8) 两条估计。此处未把冻结、命中概率、窗口比较或最终矛盾作为输入。
+1. [`Cover.covers_outer`](Stitch/Cover.lean) 沿三轴有序网格和整数中点二分树证明每个外立方体内的实点都落在某个叶盒中。`covers` 将此结果用于 $[q,1/q]^3$，`leaves_length` 通过内核归约核对 78,188 个叶盒。[`Leaf.knots`](Stitch/CoverKnots.lean) 保证叶盒不跨越必须分段的折点。闭盒允许共边，各点只需选一个包含它的盒。
+2. [整数检查器](Numeric/Check.lean) 逐项核对端点、质量、截断分支、乘子、八个残差与严格整数阈值。[`Sound`](Numeric/Sound.lean) 从成功的验算中提取每个合法索引的条件。[`Blossom`](Stitch/Blossom.lean) 和 [`IntScore.score_bound`](Stitch/IntScore.lean) 把实际整数公式、舍入误差、锚点、六行放松和支撑界转成实数不等式。C++ 单纯形只负责提出见证，浮点最优性不参与证明。
+3. [`Certificates.leaf_bound`](Stitch/Certificates.lean) 对固定可行收益向量使用参数凸组合，得到整盒结论。每个斜率分支包含 $4\times3$ 个控制，每个控制可独立处理 $11\times3$ 个八维向量。`points` 在选定三元组后先选两组质量，随后对所有可行收益向量成立。
+4. [`Fine.static_of_points`](Stitch/Fine.lean) 使用分段原函数端点差，将 11 段上的时间控制连接到 $K=765\cdot12\cdot10^{12}$ 个细窗口。每个二次基的非负权重在整段求和为 $1/3$。这一步直接证明算法所需的 [`Endgame.StaticHyp windows`](Stitch/Endgame.lean)，避开了早期版本中更强的积分前提 `Density.IntegralHyp`。
+5. [`Verified.static_1794`](Stitch/Verified.lean) 唯一的证书前提 `VerifiedCover` 是每个实际叶盒存在一份通过纯函数验算的见证。[`Native.join`](Optional/Chunk.lean) 用列表等式连接相邻半开区间。前 38 批各 2,048 盒，末批 364 盒，整表长度由内核证明。[`Native.accepted`](Optional/Accepted.lean) 消去证书前提。
 
-结论 `False` 的含义是不存在这么长的全失败轨迹。形式化链条同时使用 [式 (6) 的预测](Stitch/Prediction.lean)、[冻结预测收益恒等式](Stitch/Evaluate.lean)、[积分到离散质量的转换](Stitch/Density.lean) 与 [两位置合并](Stitch/Endgame.lean)。[Static.lean](Stitch/Static.lean) 额外证明了六行放宽、八元支撑上界、时间核、舍入界、单个控制点的积分上界和斜率分支的 Bernstein 凸组合。
+### 动态归约与实际查询
 
-以下衔接由数学证明或外部程序完成，尚未在 Lean 中端到端连接。
+[`Reduction.dynamic_discrete_1794`](Stitch/Reduction.lean) 排除达到时域的全失败轨迹。[`Application`](Stitch/Application.lean) 用实际支付矩阵、对偶 LP、历史和最佳回应构造归约的输入。[`Minimax`](Stitch/Minimax.lean) 通过有限维鞍点给出极小极大二择。[`Brouwer`](Stitch/Brouwer.lean)、[`Charts`](Stitch/Charts.lean) 和 [`GridAtlas`](Stitch/GridAtlas.lean) 证明方形不动点、公共边一致性、两级细分和同一顶点取值的一致性。
 
-- 初始博弈、插值和动态模块采用不同的策略表示。手工实例化时令 `J` 为所有混合列，对每个混合列 $e$ 取 $P(e,i)=(\mathcal R e)_i$ 和 $C(e,i)=(\mathcal C e)_i$。令 $M$ 为实际预测行的最佳列收益，$N$ 为第一反馈行的最佳列收益。`Input.compare` 用当前最优纯列及其转置反馈列实例化。`Input.first`、`Input.second` 使用局部插值结果并把误差放宽至 $3\cdot10^{-17}$。
-- 有限矩阵极小极大定理、方形三角剖分与全局连续性、Brouwer 不动点存在性、有理 LP 求解与执行轨迹的构造尚未合成机器证明。
-- [静态证明](certificate/static.md)将各叶盒的系数与乘子核验接至积分不等式。Lean 没有逐盒读取证书、执行 C++ 或自动证明分割覆盖，`IntegralHyp` 是动态定理的前提。
-- 多项式位复杂度由手写论证给出。所有网格、窗口和总轮数都是与输入无关的有限常数。每步只做固定次数的有理运算及多项式规模有理 LP，顶点解位长由子式界控制。固定次数的多项式复合仍为多项式。密度和命中概率只用于证明。未实际运行整个理论时域。
+[`Grid.execution_1794`](Stitch/GridExecution.lean) 对实际网格的两层全部顶点检验作结论。规则在没有成功查询时选择合法的对偶解和不动点。轨迹补全到固定长度是证明工具。首次成功之前的预测仅依赖前缀，后续占位数据不改变首次成功的位置。若成功出现在第二层，同一轮第一层的所有检验均已失败。
 
+### 有理数与位复杂度
+
+[`Rational.projection`](Stitch/QTransfer.lean) 构造保持常数 1、保持指定有限组正性的有理线性映射。应用于一个线性系统时，只转换见证及相应松弛量。有理系数和零松弛保持精确，严格正松弛仍严格为正。[`QProject`](Stitch/QProject.lean)、[`QLP`](Stitch/QLP.lean) 处理安全检验、失败对偶和成功修复。[`QGrid`](Stitch/QGrid.lean) 与 [`QPolicy`](Stitch/QPolicy.lean) 保证可在同一个三角形上获得有理不动点。
+
+[`QHistory`](Stitch/QHistory.lean) 仅假定锚点、标签和此前所有记录有理。[`QRun`](Stitch/QRun.lean) 按时间归纳，构造有理执行并证明时域内有可修复的查询。[`RationalGame`](Stitch/RationalGame.lean) 显式给出以 `ℚ` 为权重类型的两份策略，对手允许任意实混合偏离。
+
+有理性证明使用经典选择，未从 Lean 提取具体可运行的 LP 算法。手写复杂度证明使用有理线性规划的多项式位时间定理和顶点解位长界。所有窗口、细分层数和时域是与输入无关的有限常数。该论证不保证任意有理选择规则都有多项式代价。
 
 ## 四　复现
 
-使用 Lean 4.33.1、Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`（v4.33.1）、Python 3.9 以上和支持 `__int128` 的 GCC。解压后在带 `lakefile.toml` 的目录运行以下命令。首次获取依赖需要网络。
+使用 Lean 4.33.1、Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`、Python 3.9 或以上。完整原生验证另需支持 `__int128` 的 GCC。从含 `lakefile.toml` 的目录运行。
 
 ~~~sh
 lake update
 lake exe cache get
 lake build Stitch
-python -B replay.py
+python -B replay.py -j 4
+python -B Optional/replay.py --out ../native-1794 --build .lake/build/lib/lean
+~~~
+
+`replay.py` 在空临时目录中编译普通工程的全部模块，再用 `leanchecker` 重放声明。已缓存依赖时可直接运行 `python -B replay.py --bin PATH_TO_LEAN_BIN --packages PATH_TO_LAKE_PACKAGES -j 4`。普通工程不导入 `Optional`，没有 `sorry`、用户增加的公理或原生计算依赖。主定理的基础公理为 `propext`、`Classical.choice`、`Quot.sound`。
+
+最后一条命令重建整数见证和原生分片。使用尚不存在的输出目录，预留约 4 GB 空间，缺少 OpenMP 时加 `--serial`。脚本会在重放后检查四个定理的公理表是否精确等于三项标准公理加 39 项原生依赖。`leanchecker` 重放声明时保留原生依赖。见[完整说明](Optional/README.md)和[本次重放记录](Optional/replay.log)。
+
+另可运行以下独立复算。`Numeric/leaf.py` 用 `decide +kernel` 验算指定叶盒。三行示例覆盖两类截断和最紧仿射盒。全树的纯内核逐盒归约尚未完成。
+
+~~~sh
+python -B Numeric/run.py -j 4
+python -B Numeric/leaf.py 771 48258 73691 -j 2
 python -B certificate/verify_all.py --serial
 python -B certificate/compare.py
 ~~~
 
-`replay.py` 直接调用 Lean，在新建临时目录中按依赖次序编译 16 个子模块和总入口。它保留已构建的 Mathlib 作为依赖，编译结束后用 `leanchecker -v Stitch` 重放本项目声明。`leanchecker` 使用 Lean 内核，提供第二次声明检查，并非另一套证明助理。已有匹配的依赖缓存时可跳过前三条命令，像本次一样使用以下方式，分别指向工具链的 `bin` 目录和含 `mathlib` 等子目录的 Lake 依赖目录。
-
-~~~sh
-python -B replay.py --bin PATH_TO_LEAN_BIN --packages PATH_TO_LAKE_PACKAGES -j 4
-~~~
-
-[Lean 日志](logs/lean.txt)列出逐文件 SHA-256、关键定理依赖、主定理的前提和重放结果。本项目的证明不使用 `sorry`、额外公理或 `native_decide`。主定理的 `#print axioms` 仅列出 `propext`、`Classical.choice` 和 `Quot.sound`。
-
-[主程序串行记录](logs/serial.txt)还包括精确分数辅助检查。[交叉检查记录](logs/compare.txt)包括两套程序的结果及完整叶盒清单的比较，[交叉程序串行记录](logs/cross-serial.txt)提供额外对照。若不支持 OpenMP，最后一条命令也可加 `--serial`。硬件或编译器变化可能影响浮点候选、分盒方向及叶盒数量，判断结论须看完整验收条件。`SHA256SUMS.txt` 可用于核对解压后的文件。
-
-复核版补明了 $\rho\ge0$、式 (11) 中变化的顺序、细格和静态分段的对齐，以及安全值分支和返回时的玩家还原。核心参数、网格数据、原检查器与 0.1794 数值未改动。
-
-研究起点见 [hhaa0716 的双反馈博弈仓库](https://github.com/hhaa0716/dual-feedback-bimatrix-games) 和 [Atashbar 的固定行检验等基础步骤](https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation/blob/2873d7827cdd7d2d29a293ade9033b2730420497/paper/beyond_019_toward_018.tex#L287-L406)。本包的数字和拼接论证由本包的证明及核验记录支撑。
-
+[整数程序记录](Numeric/result.txt)包括损坏见证的拒绝测试。[主程序串行记录](logs/serial.txt)、[交叉检查记录](logs/compare.txt)和[交叉程序串行记录](logs/cross-serial.txt)便于复核不同算法的上界和叶盒清单。`SHA256SUMS.txt` 记录分发文件的摘要。研究起点见[原仓库](https://github.com/hhaa0716/dual-feedback-bimatrix-games)和 [Atashbar 的固定行检验](https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation/blob/2873d7827cdd7d2d29a293ade9033b2730420497/paper/beyond_019_toward_018.tex#L287-L406)。

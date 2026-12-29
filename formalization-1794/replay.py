@@ -4,7 +4,10 @@ a prebuilt Lake packages directory. Requires Lean 4.33.1 and Python >= 3.9.
 """
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from pathlib import Path
-import argparse, hashlib, os, re, shutil, subprocess, tempfile
+import argparse, hashlib, os, re, shutil, subprocess, sys, tempfile
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
@@ -37,16 +40,17 @@ def replay(tmp):
     if "version 4.33.1" not in v:
         raise RuntimeError("The audit is pinned to Lean 4.33.1")
     (tmp / "Stitch").mkdir()
-    sources = [Path("Stitch.lean")] + sorted(Path("Stitch").glob("*.lean"))
+    (tmp / "Numeric").mkdir()
+    sources = [Path("Stitch.lean")] + sorted(Path("Stitch").glob("*.lean")) + sorted(Path("Numeric").glob("*.lean"))
     need = {}
     for f in sources:
         b = (root / f).read_bytes()
-        print(hashlib.sha256(b).hexdigest(), f.as_posix(), flush=True)
         code = b.decode("utf-8-sig")
         need[f] = {Path(s.replace(".", "/") + ".lean")
-                   for s in re.findall(r"^import (Stitch\.\w+)", code, re.M)}
+                   for s in re.findall(r"^import ((?:Stitch|Numeric)\.\w+)", code, re.M)}
 
     def build(f):
+        print(hashlib.sha256((root / f).read_bytes()).hexdigest(), f.as_posix(), flush=True)
         return run([tool("lean"), "-j2", "-o", str(tmp / f.with_suffix(".olean")), str(f)], env)
     done, jobs = set(), {}
     with ThreadPoolExecutor(max_workers=args.j) as pool:
@@ -62,10 +66,10 @@ def replay(tmp):
                 print("Compiled", f.as_posix(), flush=True)
                 print(task.result(), flush=True)
                 done.add(f)
-    print("All", len(done), "modules compiled. Running leanchecker -v Stitch", flush=True)
-    check = run([tool("leanchecker"), "-v", "Stitch"], env)
+    print("All", len(done), "modules compiled. Running leanchecker -v Stitch Numeric", flush=True)
+    check = run([tool("leanchecker"), "-v", "Stitch", "Numeric"], env)
     print(check, flush=True)
-    found = set(re.findall(r"^replaying (Stitch(?:\.\w+)*)", check, re.M))
+    found = set(re.findall(r"^replaying ((?:Stitch|Numeric)(?:\.\w+)*)", check, re.M))
     expected = {f.with_suffix("").as_posix().replace("/", ".") for f in done}
     if found != expected:
         raise RuntimeError("Unexpected replay set: " + repr(found ^ expected))
