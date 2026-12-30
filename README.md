@@ -2,6 +2,16 @@
 
 *Computing a 0.1794-Approximate Nash Equilibrium in Bimatrix Games*
 
+## 最新进展 · Research update
+
+**0.17765 的计算机辅助证明工作稿**已完成四维参数域的整数核验。对反馈列再检验一次，得到一个由所有历史来源共享的斜率。核验器覆盖了 2,641,323 个叶盒，最紧的叶盒也通过了有理数复算。新版尚未用 Lean 形式化，主论文和 Lean 定理仍对应 **0.1794**。
+
+**0.17765** is the bound in a new computer-assisted proof draft. Retesting the feedback column gives a single slope shared across all histories. The integer checker covered all 2,641,323 leaves of the four-dimensional domain. The main paper and Lean theorem remain at **0.1794**.
+
+[研究概览 · Overview](research/0.17765/README.md) · [中文证明 · Proof in Chinese](research/0.17765/proof.md) · [全域核验记录 · Full run](research/0.17765/general/result.log) · [复现 · Reproduce](REPRODUCING.md#research-17765)
+
+**本项目尚未突破 0.17。** [0.16999 的部分覆盖](research/0.17765/frontier/README.md)和 [a 接近 1 的核心区域分析](research/0.17765/corejoint/FOCUS.md)记录了现有约束的局限。The partial results at 0.16999 do not establish a general guarantee below 0.17.
+
 ## 主论文 0.1794 · Main paper
 
 | 版本 · Edition | 阅读 · Read | 源码 · Source |

@@ -4,6 +4,25 @@
 
 Run commands at the repository root. Use `python scripts/check_manifest.py` before rebuilding to check the distributed files. PDF metadata and TeX versions can change the checksums of rebuilt files.
 
+<a id="research-17765"></a>
+
+## 0.17765 研究工作稿 · Research draft
+
+[证明](research/0.17765/proof.md) · [整数核验器](research/0.17765/general/multi.cpp) · [核验记录](research/0.17765/general/result.log) · [0.16999 部分覆盖](research/0.17765/frontier/README.md)
+
+使用 Python 3.10 或更新版本及支持 `__int128` 的 g++。没有 OpenMP 时可加 `--serial`。请保留断言。复核随附证书只需 Python 标准库和 C++，程序会在临时目录编译。下列命令按需选择。
+
+Use Python 3.10+ and g++ with `__int128` support. Add `--serial` if OpenMP is unavailable. Keep assertions enabled. The checker builds in a temporary directory and needs no third-party Python packages.
+
+| 目的 · Scope | 仓库根目录命令 · Command from the repository root |
+|---|---|
+| 常数、五盒分数复算和局部证书 · Quick checks, no full enumeration | `python -B research/0.17765/verify_all.py --quick` |
+| 0.17765 全域静态证书 · Full static certificate | `python -B research/0.17765/verify_all.py --general-only` |
+| 0.16999 探索 · Partial coverage and local checks | `python -B research/0.17765/verify_all.py --partial-only` |
+| 两组全部重算 · Run both | `python -B research/0.17765/verify_all.py` |
+
+0.17765 的动态归约和多项式位复杂度见工作稿。全域核验程序检验其中的静态数值引理。The dynamic reduction and bit-complexity argument are written proofs. The full run checks the static numerical lemma. The 0.1794 Lean theorem does not cover this draft.
+
 <a id="main-paper"></a>
 
 ## 0.1794 主论文 · Main paper

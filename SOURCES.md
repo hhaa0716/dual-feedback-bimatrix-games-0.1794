@@ -1,5 +1,9 @@
 # 来源与归属
 
+## 0.17765 研究工作稿
+
+[工作稿](research/0.17765/proof.md)沿用 0.1794 主论文的安全值初始化、固定策略检验和多尺度历史框架。新增的转置检验让所有历史来源共享一个斜率。[研究目录](research/0.17765/)收录了 AI 辅助推导、实现和复核的证明材料，以及冲击 0.17 时得到的部分结果。下列主论文和上游工作的归属说明同样适用。
+
 ## 0.1794 主论文
 
 [中文论文](paper-0.1794/Bimatrix-0.1794-ZH.pdf)和[英文论文](paper-0.1794/Bimatrix-0.1794-EN.pdf)使用下述 Cogentic 的安全值初始化与多尺度平均，并沿用 Tohid Atashbar 的 [固定行检验、修复与转置比较](https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation/blob/2873d7827cdd7d2d29a293ade9033b2730420497/paper/beyond_019_toward_018.tex#L287-L346)。附录 E 指向[论文引用的证明版本](https://github.com/hhaa0716/dual-feedback-bimatrix-games-0.1794/tree/9e7ddea9fe0297731c2c6b753c59cb0c74b18a46/formalization-1794)，并说明研究与写作分工。

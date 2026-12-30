@@ -3,6 +3,11 @@ __pycache__/
 .venv/
 *.aux
 *.log
+!research/0.17765/checks.log
+!research/0.17765/general/check.log
+!research/0.17765/general/result.log
+!research/0.17765/frontier/result.log
+!research/0.17765/frontier/volume.log
 !formalization/audit/*.log
 !optional-native/audit/*.log
 !oracle-cost/audit/*.log
