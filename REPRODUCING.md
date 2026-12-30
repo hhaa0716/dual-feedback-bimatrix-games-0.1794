@@ -1,5 +1,9 @@
 # 复现指南
 
+**0.1794 主结果**　请从 [Lean 工程和完整重建命令](formalization-1794/README.md) 开始。机器语义及求值器可按[单独检查步骤](formalization-1794/Tape/README.md)复核。下文保留早期论文的复现流程。
+
+For the 0.1794 result, use the [Lean build instructions](formalization-1794/README.md) and [machine proof](formalization-1794/Tape/README.md). The instructions below cover the earlier papers.
+
 在仓库根目录执行命令。文件之间使用相对路径，下载 GitHub 的源码 ZIP 时请先解压整个目录。[中文 PDF](paper.pdf) · [中文 LaTeX 源码](paper/paper.tex) · [English PDF](paper-en.pdf) · [English LaTeX source](paper-en/paper.tex)
 
 重新排版或重建前，在新解压的目录中核对原始发布文件的 SHA-256。脚本逐文件对照随包清单，可在 Windows、macOS 和 Linux 上运行。

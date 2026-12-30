@@ -1,6 +1,6 @@
 Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Maintained sources and Lean output. Full declaration replay follows.
-Stitch, Numeric and the 27 upstream solver modules were supplied as local builds. The first replay covers the unchanged 193 core modules. The second replay covers all 53 Uniform modules.
+Stitch, Numeric and the 27 upstream solver modules were supplied as local builds. The first replay covers the unchanged 193 core modules. The second replay covers all 53 Uniform modules. The third replay covers all 62 Tape modules.
 d61903538b5e03087f040bc050cd25877dc866ff27c801e7f0a9635ad5aaabc4 Bit/Algorithm.lean
 'Stitch.Bit.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 d1a003dc0b4c4f49d165a788d1fb6ec1dd4a94758b947a53f2d151204dac53bf Bit/Base.lean
@@ -365,6 +365,136 @@ Stitch.Rational.game_1794 {I J : Type} [Fintype I] [Fintype J] [Nonempty I] [Non
             Stitch.Game.pay (Stitch.Rational.realMatrix B) x.real y.real ≤
           897 / 5000
 'Stitch.Rational.game_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+21a150a6588a7587b541f89f584f9616856379257641a9d4ff71a974c41f3046 Tape/Aggregate.lean
+25d95d84b84517e333ae40471926e2184414be9ab3574ba189924f2cbe290344 Tape/Array.lean
+0b23c3884bd1afe877128e48273843acc38000caaa6585809dd28586e6d26800 Tape/Base.lean
+86a03386de0a4bba205f72ddfcf66fb31b171c85709d6f28283d2265fa573890 Tape/Best.lean
+'Stitch.Tape.QA.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+2071e32760a21c78a59f0bdfdb2f1b8c0ad57a7979a2bac905068577ba5c1423 Tape/Branch.lean
+'Stitch.Tape.P.cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Q.ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.BP.cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+386a7e48a77fc2d4951c511fbb509d6d810ca97ad6657cc2b075cedeace78a60 Tape/Close.lean
+'Stitch.Tape.eval_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+edb733ccfc29e347c98a96475c78bc5c3dbaf714e174bfab4173041c24a2ef5f Tape/Codec.lean
+61b325e891ba7219d37d59ffc79237831b7e84a95c10157c03c95ab529717019 Tape/Compile.lean
+'Stitch.Tape.compile_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+80a6bab86f364dd6b29ae8108ca63c08f74c942691bb0fa585d9b6176f011c7d Tape/CompileCore.lean
+dc3b45bf5cd7905b82f59ccffd637db28616ad700ff6fbcf61dd7af41b9c2588 Tape/CompileDrain.lean
+'Stitch.Tape.drainPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.drainRev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.eraseStack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ca6cc9ba40f56120efd4356dfc2b23175e569df9cecab87701ad634314eca66a Tape/CompileDup.lean
+'Stitch.Tape.dupStack' depends on axioms: [propext, Classical.choice, Quot.sound]
+af0ae77870bf4476893cc6a60c2957ad6a6a2866f29aac4c477741db287d94a9 Tape/CompileFork.lean
+'Stitch.Tape.implements_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+e7239f7d92a85b7b04b2c5e4148204e60d2aaf2976ebf8e5717d7947e56aa51e Tape/CompileLoop.lean
+'Stitch.Tape.implements_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+3f4e1b4f19ff5945dc14dde3b5a90d9eee49bf2ed76938658dcd7d1d93774cfc Tape/CompileMachine.lean
+'Stitch.Tape.P.toMultiTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.P.toTM2' depends on axioms: [propext, Classical.choice, Quot.sound]
+84e9b9d77431b9ea624af634dc4aab125e96cb3a5cf0403b1998276549c5db5d Tape/CompilePrim.lean
+'Stitch.Tape.implements_ident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.implements_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.implements_pop' depends on axioms: [propext, Quot.sound]
+'Stitch.Tape.implements_push' depends on axioms: [propext, Quot.sound]
+1ce0a0d3fa5197c11e1236dd003381b78fde8ceaedb8a26e757fb7199d51e0dd Tape/CompileProj.lean
+'Stitch.Tape.implements_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.implements_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+bc1b414c73b61e3abbe610eb6d0f30d57e030ad4f6d919d0e158718648f0a32f Tape/CompileSplit.lean
+'Stitch.Tape.splitPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+a3f4c9836658f4f9a5e17424782c39a245112a982cf2d60f08ba5cc5bb6dfa35 Tape/Core.lean
+bc940dcec9318b69d5d50962028fe7e387269859265f8af2dbd025f528f7855a Tape/Defs.lean
+85c348e76142df5279ac2178614cbd0a64b1e5e7090b45d90357416236acfb30 Tape/Gate.lean
+'Stitch.Tape.Q.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+583e4bbb116846e5ea0586adc4a6a6a9534eb5c08ad2cfad8efd1e5522130c7b Tape/GateData.lean
+1449b72485513b30eec2a6455abca1c8055df096229f4977b677cf8fb6eeb75e Tape/GateLength.lean
+'Stitch.Tape.Gate.stateBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+17c1f421685c617b7d749afe2e3ba1b9e9c5344781e3f423362ff1145932b7e1 Tape/GateMeans.lean
+'Stitch.Tape.Gate.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+ea6b85e5f90a7a2a0ffc7b2de9a9290e96dc57806fde1bff365d1d6960a70f2c Tape/GateProjection.lean
+'Stitch.Tape.Q.pickProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+fecb414a1f5616b57f8f01ab2753d43d8b447af408ee1aafbbf9027788505dfe Tape/GateState.lean
+'Stitch.Tape.Gate.trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+e504b8110d08f84088f27d7cdfec836bac1e81d1fdec2765c4ea4bad04adcffd Tape/GateStep.lean
+'Stitch.Tape.Gate.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Gate.bestIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Gate.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+bee543cdd71bdaa4f12538fa0d331a85c31cd4e4d3ce16e70a792ae5c096dd98 Tape/GateValue.lean
+'Stitch.Tape.Gate.gate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+956b9c293c593428cdb94b3903c7d1810106f0ed628a896e7fa9d16b1a9fa12c Tape/Input.lean
+'Stitch.Tape.Q.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+bf984b0e1c5c10352e28197a07d7c442bf9c543f0905619211ef44baad50b16e Tape/InputBits.lean
+'Stitch.Tape.Q.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+681a89aa95cbcec097790abf3860be43d0863aa3c1ca542543d67c0c48c97cf4 Tape/InputOrder.lean
+'Stitch.Tape.canonical_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+fef5c15ac9c7666ff9549a43e0c25fc0506c9db447072fef1da5cf9a8eb8e4a1 Tape/Int.lean
+'Stitch.Tape.Z.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Z.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+538b3808836275133529b6ed6e96f98b920decf437296470c59cdd805301cd02 Tape/IO.lean
+'Stitch.Tape.Q.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Q.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Q.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+1c0043654551f1e11c5a0cc43b9a1aabf07a0b7b26e47222f2f68246dbfd949b Tape/Iter.lean
+c5e3f8daaab3060c8b57f1edfea0684a5a66b7d1fc5516cfd4660e1fccb3bafe Tape/Main.lean
+'Stitch.Tape.reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.evaluator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.dense_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+459be3b21f5aea5f33cf8b6b8f44863954e6505a76db4c85cbe2cdc8024cfbb1 Tape/Matrix.lean
+861829ebeb65dd63b97bde911eb3a343e51e4f3663718917680d782987495549 Tape/MinIdx.lean
+'Stitch.Tape.QA.minIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+c1a2bd1559713a3ddc0fea9a5af66fa0f0b89b903a3311fde593c5f1b1f8f795 Tape/Nat.lean
+cc47fa7a7eccc250c1cfb2eba8e7b7898a9df8eaccbea220621bdb8c0d3b6ff9 Tape/NatAdd.lean
+c05fc6144b76fe208c6f50bdc879836c7bb6a650f6415c079ab752f8ed877023 Tape/NatCmp.lean
+7dd9ef2ebe0bccb1e34cf7b317a9eaeb0a32592f1355ecfd6b50d73d3e03462d Tape/NatConvert.lean
+85613806bc72170ddc183bafbd7b057eb2603e05aaadba03f08f69cac45fbae5 Tape/NatCore.lean
+5c4b10f62ac7dd777bff85c4798c28e724149f2918fc38240766bb68711b4561 Tape/NatDiv.lean
+85f9412886bc2004b818b18697a8fad650cf03172f029e475a54faf6d9f63f9f Tape/NatGcd.lean
+59fed506c26b8a383c684a30029bea06511b83641740b2172ba38a360fe4b1d1 Tape/NatMul.lean
+f64be38980c4683ef5f24888bcdaf5f5a1938f0c334b0d56d5e4a7228368834f Tape/Output.lean
+'Stitch.Tape.Q.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+c8c44130d367766b6ecb067984d4a51188b44ce491c450da8decb9f44cfcf9cb Tape/OutputFields.lean
+'Stitch.Tape.output_fields' depends on axioms: [propext, Quot.sound]
+95a31637a983ed5f9310bc556464590cb4d77d525d0911404f4a64f879d29bff Tape/Pack.lean
+'Stitch.Tape.Arr.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Arr.of_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+f7618a61f9644f4f2a503f3471a45d7d3c4478eb5722bccc17f19b2be3459bb4 Tape/Rat.lean
+'Stitch.Tape.B.toQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+1cf06c5468963b5cf06d9d899585e0dcb1a59b7fa251cd14c84624335eab5721 Tape/RatFloor.lean
+'Stitch.Tape.Q.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Q.ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+a986da1cb3d85090f7f46b24bb7ce6d9b07a7c21ce64848b667cc3a209f7fadc Tape/RatFrac.lean
+'Stitch.Tape.Q.frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+d9fcb55baccbf36572cea1ab1ceeb80c470338d33100a348fa4d0e4a5cac9896 Tape/RatOps.lean
+'Stitch.Tape.Q.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Q.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Q.max' depends on axioms: [propext, Classical.choice, Quot.sound]
+fd84b85758db38ce8d061ec607d83887684068dc66a06335a993adfd359734f7 Tape/Read.lean
+'Stitch.Tape.P.unaryPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.P.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+482cc5b1eb60a670a03216c05332be153c0544ee082cce7b6a977f4b50db068c Tape/Scalar.lean
+73017d788bf67baa4ded49e8fb8aad87a56d8e2394681abe511ed944cf203461 Tape/Small.lean
+e9c335e51b1b0085d3aab6204092a59f04718fdb9d01058130a5d1ca5bb19747 Tape/Spec.lean
+1c8d2a607c430d3951ec8518815056b1f3055f11d34f59cb495adaee8009a98c Tape/Sum.lean
+'Stitch.Tape.QA.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.ZA.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+4cabc35b7e79ee2c5f2cb505e41a6c657a5022ab17d597262cfcb1892dc4041d Tape/Tag.lean
+e052e4d78396a4f39f9eee4de0a9dfaf3a932e5a65001e3d591f30af4c63cf7d Tape/Two.lean
+'Stitch.Tape.P.two_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.P.toTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+614f5e16f6ed20588be9cf841e9e6a2d582bf90c7bd3d564fbdeb55134ab929e Tape/Unary.lean
+05d0315165d39e19cd5076a89cb070def3ca70e3001e6fde24596b72f1e41819 Tape/Vector.lean
+'Stitch.Tape.Reads.vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.Reads.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+4e21555afc71ac83d0edf3f7a7b45a66a70fd7c340a62365081c7b9b6180e281 Tape/WordOps.lean
+669826e84928ad7f66d1e700fc96104b4d862f539fdb38689c2ba71e2b2cfede Tape/Words.lean
+'Stitch.Tape.P.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.P.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.U.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Tape.U.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 28b229fa2e2abebb5360dea4089a5577b34adfd7028df24486ff0412d57c8458 Uniform/Address.lean
 5e39d880889c1e14f52e0126be60864285c0299644cbd8f8b85d5e3a15189991 Uniform/Append.lean
 de9f23dc7f9263f51a65e1bb0637bbf769165f095aa36da1d6545ae66a011479 Uniform/Bounded.lean
@@ -724,4 +854,69 @@ replaying Uniform.Bounded
 replaying Uniform.Append
 replaying Uniform.Address
 Exit code 0
-Checked union of the two replay sets: 246 maintained modules, matching the source inventory.
+
+Evaluator replay with leanchecker -v Tape
+replaying Tape.Words
+replaying Tape.WordOps
+replaying Tape.Vector
+replaying Tape.Unary
+replaying Tape.Two
+replaying Tape.Tag
+replaying Tape.Sum
+replaying Tape.Spec
+replaying Tape.Small
+replaying Tape.Scalar
+replaying Tape.Read
+replaying Tape.RatOps
+replaying Tape.RatFrac
+replaying Tape.RatFloor
+replaying Tape.Rat
+replaying Tape.Pack
+replaying Tape.OutputFields
+replaying Tape.Output
+replaying Tape.NatMul
+replaying Tape.NatGcd
+replaying Tape.NatDiv
+replaying Tape.NatCore
+replaying Tape.NatConvert
+replaying Tape.NatCmp
+replaying Tape.NatAdd
+replaying Tape.Nat
+replaying Tape.MinIdx
+replaying Tape.Matrix
+replaying Tape.Main
+replaying Tape.Iter
+replaying Tape.IO
+replaying Tape.Int
+replaying Tape.InputOrder
+replaying Tape.InputBits
+replaying Tape.Input
+replaying Tape.GateValue
+replaying Tape.GateStep
+replaying Tape.GateState
+replaying Tape.GateProjection
+replaying Tape.GateMeans
+replaying Tape.GateLength
+replaying Tape.GateData
+replaying Tape.Gate
+replaying Tape.Defs
+replaying Tape.Core
+replaying Tape.CompileSplit
+replaying Tape.CompileProj
+replaying Tape.CompilePrim
+replaying Tape.CompileMachine
+replaying Tape.CompileLoop
+replaying Tape.CompileFork
+replaying Tape.CompileDup
+replaying Tape.CompileDrain
+replaying Tape.CompileCore
+replaying Tape.Compile
+replaying Tape.Codec
+replaying Tape.Close
+replaying Tape.Branch
+replaying Tape.Best
+replaying Tape.Base
+replaying Tape.Array
+replaying Tape.Aggregate
+Exit code 0
+Checked union of the three replay sets: 308 maintained modules, matching the source inventory.

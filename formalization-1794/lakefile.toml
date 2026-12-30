@@ -1,6 +1,6 @@
 name = "stitch"
-version = "1.2.0"
-defaultTargets = ["Stitch", "Numeric", "Kernel", "Packed", "Bit", "Fixed", "Feedback", "OracleCost", "Uniform"]
+version = "1.3.0"
+defaultTargets = ["Stitch", "Numeric", "Kernel", "Packed", "Bit", "Fixed", "Feedback", "OracleCost", "Uniform", "Tape"]
 
 [[require]]
 name = "mathlib"
@@ -41,3 +41,7 @@ globs = ["OracleCost.+"]
 [[lean_lib]]
 name = "Uniform"
 globs = ["Uniform.+"]
+
+[[lean_lib]]
+name = "Tape"
+globs = ["Tape.+"]

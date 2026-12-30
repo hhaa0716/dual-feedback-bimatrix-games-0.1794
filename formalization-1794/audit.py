@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "Kernel"))
 from replay import Build, call, digest
 
-PARTS = ("Stitch","Numeric","Feedback","OracleCost","Bit","Kernel","Packed","Fixed","Uniform")
+PARTS = ("Stitch","Numeric","Feedback","OracleCost","Bit","Kernel","Packed","Fixed","Uniform","Tape")
 
 def sources():
     data = {}
@@ -110,7 +110,8 @@ def link(forest,b,deps):
     print(log,flush=True)
     expected={"allLeaves","static_1794","game_1794","execution_1794","rational_1794",
               "bit_cost_1794","circuits_1794","advice_1794","length_1794","dense_1794",
-              "uniform_1794","uniform_dense_1794","direct_1794","tape_solver_of_evaluator_1794"}
+              "uniform_1794","uniform_dense_1794","direct_1794","tape_solver_of_evaluator_1794",
+              "evaluator_1794","tape_solver_1794","tape_dense_1794"}
     ax=re.findall(r"'Stitch\.Kernel\.Replay\.(\w+)' depends on axioms:\s*\[([^\]]*)\]",log)
     if {k for k,_ in ax}!=expected:
         raise RuntimeError("Incomplete list of axiom reports")
@@ -118,7 +119,7 @@ def link(forest,b,deps):
         extra={a.strip() for a in v.split(",")}-{"propext","Classical.choice","Quot.sound"}
         if extra:
             raise RuntimeError(f"Unexpected axiom in {k}: {extra}")
-    print("PASS: all 14 declarations use only standard kernel axioms.",flush=True)
+    print("PASS: all 17 declarations use only standard kernel axioms.",flush=True)
 
 if __name__=="__main__":
     sys.stdout.reconfigure(encoding="utf8")

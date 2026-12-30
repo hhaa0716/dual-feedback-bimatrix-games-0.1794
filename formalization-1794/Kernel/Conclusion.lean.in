@@ -2,10 +2,13 @@ import Forest.Final
 import Fixed.Encoding
 import Uniform.Main
 import Uniform.Bridge
+import Tape.Main
 
-/-! This file imports both the kernel-checked instance and the metered solver.
-The three generator results have no external hypotheses.
-The last, separately named implication states the remaining evaluator obligation. -/
+/-!
+The certificate, program generator and evaluator are all instantiated below.
+The main result is tape_solver_1794. Its dense-size variant is tape_dense_1794.
+Neither has a certificate or evaluator hypothesis.
+-/
 namespace Stitch.Kernel.Replay
 
 theorem bit_cost_1794 :
@@ -33,10 +36,27 @@ theorem uniform_dense_1794 : Uniform.DenseUniform :=
 theorem direct_1794 : Uniform.DirectUniform :=
   Uniform.direct_uniform static_1794
 
-/-- Conditional bridge only. No evidence for the premise is supplied here. -/
+/-- Compatibility with the earlier conditional theorem. Its premise follows below. -/
 theorem tape_solver_of_evaluator_1794 (h : ∀ d, Uniform.Evaluator d) : Uniform.TapeSolver :=
   Uniform.solver_of_evaluator static_1794 h
 
+/-- Every fixed depth has one evaluator, uniform over all program lengths. -/
+theorem evaluator_1794 : ∀ d, Uniform.Evaluator d :=
+  Tape.evaluator
+
+/-- A deterministic finite multitape machine on the literal input and output bits. -/
+theorem tape_solver_1794 : Uniform.TapeSolver :=
+  tape_solver_of_evaluator_1794 evaluator_1794
+
+/-- Transition bound in the sum of the individual binary lengths. -/
+theorem tape_dense_1794 : Tape.DenseSolver :=
+  Tape.dense_solver tape_solver_1794
+
+#check tape_solver_1794
+#check tape_dense_1794
+#print Tape.DenseSolver
+#print Uniform.Instance
+#print Uniform.MultiTape.step
 #print Uniform.LengthUniform
 #print Uniform.Generated
 #print Uniform.Works
@@ -69,4 +89,7 @@ theorem tape_solver_of_evaluator_1794 (h : ∀ d, Uniform.Evaluator d) : Uniform
 #print axioms uniform_dense_1794
 #print axioms direct_1794
 #print axioms tape_solver_of_evaluator_1794
+#print axioms evaluator_1794
+#print axioms tape_solver_1794
+#print axioms tape_dense_1794
 end Stitch.Kernel.Replay

@@ -1,4 +1,34 @@
 Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Stitch.Kernel.Replay.tape_solver_1794 : Uniform.TapeSolver
+Stitch.Kernel.Replay.tape_dense_1794 : Tape.DenseSolver
+def Stitch.Tape.DenseSolver : Prop :=
+∃ f K Q x x d i o q δ P,
+  ∀ (x : Uniform.Instance),
+    Nonempty
+        (StateTransition.EvalsToInTime (Uniform.MultiTape.step δ)
+          (some q, Uniform.MultiTape.tapes (Uniform.isolated i (Uniform.canonical x.g)))
+          (some (none, Uniform.MultiTape.tapes (Uniform.isolated o (f x)))) (Polynomial.eval (Fixed.denseBits x.g) P)) ∧
+      (Fixed.Normalized x.g → Uniform.Solved x.g (f x))
+structure Stitch.Uniform.Instance : Type
+number of parameters: 0
+fields:
+  Stitch.Uniform.Instance.m : ℕ
+  Stitch.Uniform.Instance.n : ℕ
+  Stitch.Uniform.Instance.hm : NeZero self.m
+  Stitch.Uniform.Instance.hn : NeZero self.n
+  Stitch.Uniform.Instance.g : Bit.GamePair (Fin self.m) (Fin self.n)
+constructor:
+  Stitch.Uniform.Instance.mk (m n : ℕ) (hm : NeZero m) (hn : NeZero n) (g : Bit.GamePair (Fin m) (Fin n)) :
+    Uniform.Instance
+def Stitch.Uniform.MultiTape.step : {K Q : Type} →
+  [DecidableEq K] →
+    Uniform.MultiTape.Table K Q → Uniform.MultiTape.Configuration K Q → Option (Uniform.MultiTape.Configuration K Q) :=
+fun {K Q} [DecidableEq K] δ x =>
+  match x with
+  | (none, snd) => none
+  | (some q, t) =>
+    have x := δ q fun k => (t k).head;
+    some (x.1, Uniform.MultiTape.act t x.2)
 def Stitch.Uniform.LengthUniform : Prop :=
 ∃ gen, Uniform.Generated gen ∧ ∃ P, ∀ (l : ℕ), Uniform.Works gen P l
 def Stitch.Uniform.Generated : (ℕ → List Bool) → Prop :=
@@ -128,8 +158,11 @@ Stitch.Kernel.Replay.length_1794 : Fixed.LengthBound
 'Stitch.Kernel.Replay.uniform_dense_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Stitch.Kernel.Replay.direct_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Stitch.Kernel.Replay.tape_solver_of_evaluator_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.evaluator_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.tape_solver_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stitch.Kernel.Replay.tape_dense_1794' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-PASS: all 14 declarations use only standard kernel axioms.
+PASS: all 17 declarations use only standard kernel axioms.
 
 leanchecker -v Forest.All Forest.Final Forest.Conclusion
 replaying Forest.Conclusion
