@@ -1,0 +1,511 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. No external figures or bibliography needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amsthm,booktabs,array,xcolor}
+\usepackage{fontspec}
+\usepackage{newtxtext,newtxmath}
+\usepackage[width=153mm,top=26mm,bottom=26mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{fancyhdr,titlesec,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{162F49}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{note}{HTML}{42586B}
+\definecolor{pale}{HTML}{DCEDE9}
+\definecolor{rulegray}{HTML}{B8C9D1}
+\usepackage[unicode,colorlinks,allcolors=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Computing a 0.1794-Approximate Nash Equilibrium in Bimatrix Games},pdfsubject={Two rounds of dual feedback on a shared history}}
+\newcommand{\headtitle}{A 0.1794-approximation for bimatrix games}
+\newcommand{\themeright}{Dual feedback and shared history}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{note}\headtitle}
+\fancyhead[R]{\small\color{note}\themeright}
+\fancyfoot[C]{\color{note}\thepage}
+\renewcommand{\headrule}{\color{rulegray}\hrule height .45pt}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\color{note}\thepage}\renewcommand{\headrule}{}}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\color{sea}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\newcommand{\para}[1]{\par\addvspace{8pt}\noindent{\color{ink}\bfseries #1}\quad\ignorespaces}
+\newcommand{\subh}[1]{\par\addvspace{9pt}{\color{ink}\bfseries\large #1}\par\nobreak\vspace{1pt}}
+\newcommand{\captext}[1]{\par\nobreak\begingroup\small\color{note}\noindent #1\par\endgroup}
+\newcommand{\lemma}[2]{\par\addvspace{7pt}{\color{sea}\bfseries Lemma~#1\enspace #2}\quad\ignorespaces}
+\newcommand{\A}{\mathsf A}\newcommand{\C}{\mathsf C}
+\newcommand{\Dx}{\mathcal D}\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\clip}{\operatorname{clip}}\newcommand{\cp}{\operatorname{cap}}
+\newcommand{\ve}{\varepsilon}\newcommand{\ind}{\mathbf 1}
+\newcommand{\gitref}[2]{\href{https://github.com/hhaa0716/dual-feedback-bimatrix-games-0.1794/blob/9e7ddea9fe0297731c2c6b753c59cb0c74b18a46/formalization-1794/#1}{#2}}
+\newcommand{\repo}{\href{https://github.com/hhaa0716/dual-feedback-bimatrix-games-0.1794/tree/9e7ddea9fe0297731c2c6b753c59cb0c74b18a46}{\texttt{hhaa0716/dual-feedback-bimatrix-games-0.1794}}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\begin{document}
+\fontsize{12}{18}\selectfont
+\setlength{\abovedisplayskip}{8.5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8.5pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{3.5pt}
+\thispagestyle{opening}
+\pdfbookmark[0]{\headtitle}{title}
+\begin{center}
+{\color{ink}\bfseries\fontsize{21}{25}\selectfont
+Computing a 0.1794-Approximate Nash\\[2pt] Equilibrium in Bimatrix Games\par}
+\vspace{4pt}
+{\color{sea}\large Two rounds of dual feedback on a shared history\par}
+\smallskip
+{\small\color{note}Anonymous preprint\quad December 2026\par}
+\end{center}
+\para{Abstract}Given a rational bimatrix game with payoffs in $[0,1]$, we compute a $0.1794$-approximate Nash equilibrium in deterministic polynomial time. If a test fails, we construct a new row strategy from its dual solution and test it in turn. The two resulting slopes determine how much past feedback to use, yet both slopes can change abruptly. By letting nearby slopes share records, we find one round that controls every averaging window at once. Grouping pairs of nested windows by their larger scale reduces the proof to a family of linear inequalities in three parameters. A finite rational certificate covers the entire parameter domain. A Lean formalization connects the certificate to a single deterministic multitape Turing machine.
+
+\medskip
+\section{The guarantee}
+Write $p,y$ for the row and column strategies and $p\A y$ for $p^\top\A y$. Identify pure actions with unit vectors. The largest gains from a unilateral deviation are
+\[
+ f_1=\underbrace{\max_i i\A y}_{N(y)}-p\A y,\qquad
+ f_2=\underbrace{\max_j p\C j}_{M(p)}-p\C y .
+\]
+{\color{sea}\bfseries Theorem 1}\quad
+There is a single deterministic multitape Turing machine that, for every explicitly listed pair of rational matrices $\A,\C\in[0,1]^{m_0\times n_0}$ with $m_0,n_0\ge1$, returns rational mixed strategies $p,y$ in time polynomial in the dense binary size, with
+\begin{equation}\label{goal}
+ \max\{f_1,f_2\}\ \le\ r=\frac{897}{5000}=0.1794 .
+\end{equation}
+Linearity covers arbitrary real mixed deviations. The guarantee concerns expected regret. A single action in the support can incur a larger loss. The bound is $0.0006$ below $0.18$. The number of outer rounds is independent of game size, but the constants preclude practical use of this running-time bound.
+
+Deligkas et al. proved a $1/3$ guarantee~\cite{dfm}. Manuscripts by Cogentic and Atashbar give bounds of $1/5$ and $0.18630$, respectively~\cite{cog,ata}. We combine Cogentic's security initialization and multiscale averaging with Atashbar's fixed-row test and transposed comparison. Our main step is to organize two successive feedback queries around a common history so that both constraints apply to the same averages.
+\newpage
+\section{What a failed test tells us}\label{test}
+All terminating decimals denote rationals. Set
+\[
+ R=1-r,\qquad q=r/R,\qquad L=1/q<5,\qquad \delta=10^{-24}.
+\]
+Fix the row $p$ and let the column $y$ vary. It suffices to find a pair with
+\begin{equation}\label{repair}
+ K_r=R\max(f_1,f_2)+r\min(f_1,f_2)\le r.
+\end{equation}
+If $f_1>r$, retain $p$ with probability $r/f_1$ and otherwise play a best response to $y$. Row regret becomes $r$. Convexity bounds column regret by $(r/f_1)f_2+1-r/f_1\le r$, exactly by~\eqref{repair}. If $f_2>r$, interchange the players.
+
+\lemma{1}{Fixed-row alternative}
+A test either finds $y$ satisfying~\eqref{repair} or returns a row $u$ and a slope $a\in[q,L]$ such that, simultaneously for every mixed column $e$,
+\begin{equation}\label{sep}
+ (u-p)\A e+a\big(M(p)-p\C e\big)>(r-\delta)(1+a).
+\end{equation}
+\para{Proof}Form a zero-sum game with rows $(i,\tau)$ for $\tau\in\{r,R\}$ and entries
+\[
+ D_{(i,\tau),j}=(1-\tau)(\A_{ij}-p\A j)+\tau(M(p)-p\C j).
+\]
+The largest row payoff against $y$ is $K_r$. Appendix~\ref{bit} computes $\pi,y$ with a gap of at most $10^{-25}$ between $U=\max_{i,\tau}(Dy)_{i,\tau}$ and $V_0=\min_j(\pi^\top D)_j$. If $U\le r$, repair and return. Otherwise $V_0>r-\delta$. Put
+\[
+ h_i=\sum_\tau(1-\tau)\pi_{i,\tau},\qquad h_*=\sum_i h_i,\qquad
+ u=h/h_*,\qquad a=1/h_*-1 .
+\]
+Since $r\le h_*\le R$, the slope lies in the stated range. Divide $\pi^\top D e\ge V_0$ by $h_*$ to obtain~\eqref{sep}.\hfill$\square$
+
+\para{Initialization}Solve the security games $\A,\C^\top$ to the same precision. If both upper bounds are at most $r$, pair the minimizers. Otherwise swap players if necessary to get an anchor $p_*$ with $p_*\A e\ge r-\delta$ for all $e$. Test every pure row and every transposed pure column. If all fail, each cell has $r-\delta<K_r\le R(2-\A_{ij}-\C_{ij})$. Averaging gives
+\[
+ p\A e+p\C e\le 2-q+10^{-23}.
+\]
+Apply~\eqref{sep} to a transposed pure column $j$. Using $N(j)\le1$ and the anchor guarantee gives a column $d$ and $z\in[q,L]$ with, for every $p$,
+\begin{equation}\label{comp}
+\begin{aligned}
+ p\C(j-d)+z p\A j&\le Rz-r+10^{-22},\\
+ p_*\C(j-d)&\le \cp(z)+10^{-22},\qquad
+ \cp(z)=\min\{1,(1-2r)z-r\}.
+\end{aligned}
+\end{equation}
+\newpage
+\section{Organizing the history by slope}\label{hist}
+The earlier $0.19835$ analysis in this project already used constraints across rounds~\cite{artifact}. Here the feedback slopes themselves determine which records to average together.\par
+A failed test of $p$ gives $u,a$. Testing $u$ gives $u',b$ on failure. This second inequality links the two payoffs of $u$ to the row payoff of $u'$. A chronological average would also average the varying factor $b$ against the payoffs, leaving no common slope to factor out. We index the history by $x=(a,b)$ instead. Section~\ref{fix} will keep both slopes nearly unchanged on each backward step. Section~\ref{round} will use a bound on the mass of each record to find a round from which we can look sufficiently far back.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\coordinate (A) at (0,0);\coordinate (B) at (3.4,0);\coordinate (C) at (1.4,2.25);
+\coordinate (v) at (1.65,.82);
+\fill[pale] (A)--(B)--(C)--cycle;
+\draw[note,thick] (A)--(B)--(C)--cycle;
+\foreach \p/\k/\dir in {A/1/below,B/2/below,C/3/above}{
+\draw[sea,thick,->,shorten >=4pt] (\p)--(v);
+\fill[ink] (\p) circle (2.6pt) node[\dir,ink] {$A_{\k}$};}
+\fill[sea] (v) circle (2.6pt) node[above right,ink] {$x_s$};
+\draw[rulegray] (4.35,-.24) -- (4.35,2.55);
+\node[ink,anchor=west] at (4.85,2.25){Following the history backwards};
+\foreach \i/\j/\t in {5.5/.73/s,7.65/1.46/v,7.65/.04/w,9.8/.73/h,12/.73/0}
+\node[circle,draw=ink,fill=white,minimum size=6.7mm,inner sep=1pt] (n\t) at (\i,\j){$\t$};
+\foreach \i/\j in {s/v,s/w,v/h,w/h,h/0}{\draw[thick,sea,->] (n\i)--(n\j);}
+\draw[sea,->,thick] (nw) to[bend right=17] (n0);
+\node[above,note] at (6.25,1.15){$Q_{sv}$};
+\node[above,note] at (11,0.78){$Q_{h0}$};
+\end{tikzpicture}
+\end{center}
+\captext{Figure 1.\enspace The three vertex records on the left supply one row of $Q$ by barycentric averaging. Arrows point to earlier rounds. Every window reaching $h$ continues with the same row $Q_{h,\bullet}$.}
+
+\para{From a record to a prediction}
+Triangulate $\Dx=[q,L]^2$. Each vertex $\ell$ stores a distribution $A_\ell$ over past rounds, initially $\delta_0$. At the root set $p_0=u_0=u'_0=p_*$ and $Q_{00}=1$. Every completed real round $v$ has a transition row $Q_{v,\bullet}$ supported on earlier rounds. Set
+\[
+ B=10^{14},\quad K=3060\cdot3\cdot10^{12},\quad n_i=B^i,\quad
+ t_i=i/K\quad (1\le i\le K),\quad t_0=0.
+\]
+At $x$ put $m=1-\gamma(x)$ and $\vartheta_i(x)=\theta(x)\ind_{\{t_i\le7/12\}}$. Both $\gamma,\theta$ take values in $[0,1]$ and are $1$-Lipschitz in the sup norm (Appendix~\ref{mix}). Define
+\begin{equation}\label{pred}
+\begin{aligned}
+ w_i^x(v)&=u_v+\vartheta_i(x)(u'_v-u_v),\\
+ \mathcal P_x(A)&=\gamma(x)p_*+\frac{m}{K}\sum_{i=1}^K
+ \frac{1}{n_i}\sum_{h=1}^{n_i} A Q^{h-1} w_i^x .
+\end{aligned}
+\end{equation}
+The table $w_i^x$ lists a row strategy for each round. Short windows mix in the second response. Long windows retain only the first. Evaluate $\mathcal P_\ell(A_\ell)$ at each vertex and interpolate affinely to get $p(x)$. All data in~\eqref{pred} are already available. How can we make the label used to read the records agree with the slopes returned by the tests?
+\newpage
+\section{A joint fixed point and a single update}\label{fix}
+Let $D_*=2n_K$. Divide each side of the slope square into $\lceil (L-q)(D_*+1)10^{18}\rceil$ equal parts and split the small squares along parallel diagonals. Write $V$ for the vertex count and $\Delta$ for the triangle diameter in the sup norm. Thus $(D_*+1)\Delta\le10^{-18}$. Keep the records fixed throughout the following queries.
+
+\para{First refinement}
+Subdivide each edge into $N_*=10^{18}$ equal parts, drawing lines parallel to the three sides. Test $p(v)$ at each new mesh vertex $v$. If all tests fail, interpolate the pairs $(u(v),\widehat a(v))$ affinely on the refined triangles. A single answer at each shared vertex ensures continuity across edges.
+
+\para{Second refinement}
+Repeat the subdivision. At each second-level vertex $w$, test the interpolated row $u(w)$. If these tests also fail, interpolate to obtain $(u'(x),\widehat b(x))$. Brouwer's theorem gives a fixed point $x_s$ of the continuous self-map $x\mapsto(\widehat a(x),\widehat b(x))$. Record
+\[
+ x_s=(a_s,b_s),\qquad(p_s,u_s,u'_s)=(p(x_s),u(x_s),u'(x_s)).
+\]
+Both slopes match at one point. On each final triangle the three nonnegative barycentric coordinates obey two affine fixed-point equations and sum to one. Enumerate linearly independent column supports, solve the rational systems and check all constraints. A nonempty feasible polytope has a vertex, even when the equations are dependent.
+
+\para{Interpolation error}
+At either level, input rows on a child triangle differ by at most $2/N_*$ in total variation, since the parent map is affine with distributions at its vertices. Replace vertex inputs by the same row before averaging~\eqref{sep}. Payoffs and their maxima are $1$-Lipschitz in total variation, so each test loses at most
+\[
+ (1+L)\delta+2(1+2L)/N_*<25\cdot10^{-18}.
+\]
+Thus~\eqref{sep} holds for $(p_s,u_s,a_s)$ and $(u_s,u'_s,b_s)$ with right side $r(1+\text{slope})-25\cdot10^{-18}$ and a weak inequality.
+
+\para{Read before writing}
+Let $\lambda_{s\ell}$ be the barycentric weights of $x_s$ on its original triangle, zero elsewhere. Form one row and then update the records,
+\begin{equation}\label{update}
+ Q_{s,\bullet}=\sum_\ell\lambda_{s\ell} A_\ell^-,
+ \qquad A_\ell^+=(1-\lambda_{s\ell})A_\ell^-+\lambda_{s\ell}\delta_s .
+\end{equation}
+If $Q_{sv}>0$ and $v>0$, rounds $s,v$ used a common vertex. Hence $\|x_s-x_v\|_\infty\le2\Delta$ along a backward edge. Consecutive rounds may be far apart.
+\newpage
+\section{One round for every window}\label{round}
+Suppose every test fails. We first concentrate all solver error in the two feedback inequalities. This leaves the remaining constraints of the numerical certificate exact.
+
+\para{Two copies for the analysis}
+Give every pure column two copies labelled $c\in\{0,1\}$. For $\alpha=10^{-19}$ use payoffs
+\[
+ \overline{\A}_c=(1-\alpha)\A+0.3\alpha,\qquad
+ \overline{\C}_c=(1-\alpha)\C+c\alpha .
+\]
+Constants are added entrywise. Set $M_0=1$ and for real rounds use $M_v=(1-\alpha)M(p_v)$ and $N_v=(1-\alpha)M(u_v)$. Suppress bars below, taking copy $0$ for the scoring column $j$ and copy $1$ for every component of the comparison mixture $d$. The security floor becomes $r$, the sum cap becomes $2-q$, and both errors in~\eqref{comp} disappear. Indeed the auxiliary payoffs sum to at most $1.3$. Their comparison value $0.3z-1$ lies at least $1-r$ below $Rz-r$, and their anchor difference is $-1$ while $\cp(z)\ge-1/2$.
+
+Write $\Phi_e(p,u,a,M)=(u-p)\A e+a(M-p\C e)$ for any labelled column. The perturbation scales the old expression by $1-\alpha$ and subtracts $ac\alpha$. Since $r(1+L)=1$,
+\begin{equation}\label{robust}
+\begin{aligned}
+ \Phi_e(p_v,u_v,a_v,M_v)&\ge r(1+a_v)-3\cdot10^{-17},\\
+ \Phi_e(u_v,u'_v,b_v,N_v)&\ge r(1+b_v)-3\cdot10^{-17}.
+\end{aligned}
+\end{equation}
+A scoring column attains $M_v$, although a different copy may exceed it. We will keep the actual score fixed when changing the prediction.
+
+\lemma{2}{Common round}
+Put $\eta=10^{-11}$, $J=1/\eta$, $C_0=0$, $C_{k+1}=JD_*(V+C_k)$. Among $T=C_{J+1}+1$ rounds there is an $s>0$ such that a walk from $s$ under $Q$ has probability less than $\eta$ of reaching the root or any $M_v\ge M_s+\eta$ within $D_*$ steps.
+
+\para{Proof}Summing~\eqref{update}, stored mass changes by $\delta_s-Q_{s,\bullet}$. Total inflow is at most one per real column and $V$ at the root, excluding its loop. The real block $Q_+$ and its powers have column sums at most one. With $q_0$ the root column from real rounds, total first-hit probability at step $h$ is $\ind^\top Q_+^{h-1}q_0\le V$.
+
+For any set $E$ of real rounds, the total probability of occupying $E$ at step $h$, summed over real starts, is $\ind^\top Q_+^h\ind_E\le |E|$. The root loop explains why its first hits require separate accounting.
+
+Let $E_k=\{v>0:M_v\ge k\eta\}$. If every start were bad, summing over $E_k$ and taking a union bound gives $\eta|E_k|\le D_*(V+|E_{k+1}|)$. Backwards from $E_{J+1}=\varnothing$ this implies $T=|E_0|\le C_{J+1}$, a contradiction.\hfill$\square$
+\newpage
+\section{Freezing the slopes along backward paths}\label{freeze}
+Fix the round $s$ from Lemma 2, put $x=x_s=(a,b)$ and choose a scoring column with $p_s\C j=M_s$ together with its $d,z$. Use these same two columns in every window, weighting them separately even if the original columns coincide. Write
+\begin{equation}\label{predf}
+ P_i=\frac1{n_i}\sum_{h=1}^{n_i} Q^h,\qquad
+ p_v^x=\gamma p_*+\frac{m}{K}\sum_{i=1}^K(P_i w_i^x)(v),\qquad
+ \gamma=\gamma(x).
+\end{equation}
+Here $P_i$ starts at step one. Reading a vertex record in~\eqref{update} supplies the first step, turning $Q^{h-1}$ in~\eqref{pred} into $Q^h$. Write $[F]_i=(P_iF)(s)$. Lemma 2 gives, for every $i$,
+\[
+ [M]_i\le M_s+2\eta,\qquad [\ind_{\{0\}}]_i\le\eta .
+\]
+\para{Cost of freezing}
+Changing a vertex label to any point of its triangle costs at most $2\Delta$ in total variation in~\eqref{pred}, one $\Delta$ each for $\gamma$ and $\theta$. Barycentric averaging gives $\tv(p_s,p_s^x)\le2\Delta$. Every real round $v$ reachable within $D_*$ steps lies within $2D_*\Delta$ of $x$ in slope space, so
+\[
+ \tv(p_v,p_v^x)\le(2+4D_*)\Delta .
+\]
+Define $Z_e(v)=\Phi_e(p_v^x,u_v,a,M_v)-r(1+a)$. Change the prediction while preserving $M_v$. Since $|M_v-p_v\C e-r|\le1+r$, the loss from the first line of~\eqref{robust} is at most
+\[
+ 3\cdot10^{-17}+(1+L)(2+4D_*)\Delta+2(1+r)D_*\Delta
+ <\ve=10^{-14}.
+\]
+Use $N_v\le1$ in the second line and change $b_v$ to $b$ at cost at most $3\cdot10^{-17}+2D_*\Delta<\ve$. At reachable real rounds,
+\[
+ Z_e(v)\ge-\ve,\qquad
+ u_v\A e+b\,u_v\C e-u'_v\A e\le Rb-r+\ve .
+\]
+At the root $p_0^x=u_0=u'_0=p_*$ and $M_0=1$, so the same bounds hold with $1$ in place of $\ve$. Put $\rho=\ve+\eta$. For $e=j,d$ define
+\[
+ (X_e,Y_e,X'_e,Y'_e)_i=
+ \big([u\A e]_i,[u\C e]_i,[u'\A e]_i,[u'\C e]_i\big).
+\]
+Averaging gives $[Z_e]_i\ge-\rho$. At each scale the eight numbers lie in $[0,1]$ and satisfy six constraints (index $i$ suppressed). The first line uses the second feedback and the sum cap. The second uses the transposed test.
+\begin{equation}\label{six}
+\begin{aligned}
+ X_e+bY_e-X'_e&\le Rb-r+\rho,& X'_e+Y'_e&\le 2-q &&(e=j,d),\\
+ Y_j+zX_j-Y_d&\le Rz-r,& Y'_j+zX'_j-Y'_d&\le Rz-r .
+\end{aligned}
+\end{equation}
+We now use just these six constraints to control a weighted average of the first feedback.
+\newpage
+\section{Combining nested windows}\label{joint}
+Choose any weights $\omega_{ei}\ge0$ across both columns and all $K$ scales with total mass one. The first feedback supplies a lower bound on
+\begin{equation}\label{lower}
+ I=\sum_{e,k}\omega_{ek}[Z_e]_k\ge-\rho .
+\end{equation}
+To bound $I$ from above, replace $[M]_k$ by $p_s^x\C j$ at cost at most $a(2\eta+2\Delta)$. Substitute~\eqref{predf} for both $p_s^x$ and $p_v^x$. Averaging the latter inside a window produces the product $P_kP_i$. In the negative terms we have
+\[
+ [p^x]_k=\gamma p_*+\frac{m}{K}\sum_i(P_kP_i w_i^x)(s).
+\]
+
+\para{The longer window absorbs the shorter one}
+For $k<i$, a fixed shift $h\le n_k$ in $Q^hP_i$ moves the averaging interval by $h$. On functions in $[0,1]$ this costs at most $h/n_i\le1/B$. The operators commute since both are polynomials in $Q$. On the diagonal use the bound one, with total weight $1/K$. Thus replacing $P_kP_i$ by $P_{\max(k,i)}$ costs at most
+\[
+ (1+a)m(1/B+1/K).
+\]
+Set $G_e(t_i)=\sum_{k\le i}\omega_{ek}$, $H(t)=\theta\min(t,7/12)$ and $\delta_iF=F(t_i)-F(t_{i-1})$. A pair with maximum $i$ has outer index $i$ and inner index at most $i$, or inner index $i$ and outer index strictly below $i$. Hence
+\begin{equation}\label{prefix}
+\begin{aligned}
+ S_{ei}&=\delta_i(tG_e)=t_i\omega_{ei}+G_e(t_{i-1})/K,\\
+ V_{ei}&=\delta_i(HG_e)=H(t_i)\omega_{ei}+\vartheta_iG_e(t_{i-1})/K .
+\end{aligned}
+\end{equation}
+For $i=2$ the pairs $(2,1),(2,2),(1,2)$ contribute $(2\omega_{e2}+\omega_{e1})/K$. The diagonal $(2,2)$ enters once. The mixing weight in the second identity follows the inner index.
+
+\para{Collecting coefficients}
+Put $\iota_j=1,\ \iota_d=0$. Suppressing indices at $(e,i)$, the terms away from the anchor are
+\begin{equation}\label{target}
+\begin{aligned}
+ F_{ei}={}&(\omega-mS)X+am(\iota_e/K-S)Y\\
+ &-mV(X'-X)+am(\iota_e\,\delta_iH-V)(Y'-Y).
+\end{aligned}
+\end{equation}
+The $\iota_e$ terms come from the current score. Security contributes at most $-\gamma r$. At the anchor $j$ cancels against itself, leaving only the comparison with $d$. Thus with
+\begin{equation}\label{target2}
+ \mathcal F=\sum_{e,i}F_{ei}+a\gamma\cp(z)G_d(1)-r(1+\gamma+a),
+\end{equation}
+we get $\displaystyle I\le\mathcal F+a(2\eta+2\Delta)+(1+a)m(1/B+1/K)$.
+\newpage
+\section{A static inequality rules out persistent failure}\label{end}
+\lemma{3}{Uniform certificate}
+For the functions $\gamma,\theta$ in Appendix~\ref{mix} and each $(a,b,z)\in[q,L]^3$, there are nonnegative weights $\omega_{ji},\omega_{di}$ of total mass one such that, for every $\rho\ge0$ and every sequence of unit-cube vectors satisfying~\eqref{six} at each scale,
+\begin{equation}\label{static}
+ \mathcal F\le-10^{-6}+1000\rho .
+\end{equation}
+The weights may depend on the three slopes but must be chosen before seeing the payoffs. The eight coordinates may jump arbitrarily between scales. Once the slopes are fixed, even the worst payoff vector can be chosen separately at each scale. Appendices~\ref{mix}--\ref{cert} give the computer-assisted proof. We first show why the inequality suffices.
+
+\subh{Proof of Theorem 1}
+Take $a,b,z$ from the single round in Lemma 2. Form~\eqref{lower} with the weights of Lemma 3. Section~\ref{freeze} verifies~\eqref{six}, and Section~\ref{joint} bounds the resulting average from above. If all tests fail, then
+\[
+ -\rho\le I\le -10^{-6}+1000\rho
+       +a(2\eta+2\Delta)+(1+a)m(1/B+1/K).
+\]
+Rearranging and using $a<5$, $m\le1$ and $\rho=10^{-11}+10^{-14}$ gives
+\begin{equation}\label{gap}
+ 10^{-6}\le
+ \underbrace{1001\rho}_{\text{local errors}}
+ +\underbrace{2a(\eta+\Delta)}_{\text{score}}
+ +\underbrace{(1+a)m(1/B+1/K)}_{\text{windows}}
+ <2\cdot10^{-8}.
+\end{equation}
+This contradiction forces a successful test. Return the security pair if it already works. Otherwise apply the repair in Section~\ref{test} and restore the original player order to get~\eqref{goal}. Appendix~\ref{bit} establishes the uniform polynomial step bound.\hfill$\square$
+
+\subh{What the algorithm needs}
+Each round forms predictions by~\eqref{pred}, then tests predicted rows and interpolated feedback rows in turn. If all vertex tests fail, the solver finds a joint fixed point, updates the records by~\eqref{update} and continues. The start in Lemma 2, the densities in Lemma 3 and the random walk occur only in the proof. The solver never has to identify the round that yields~\eqref{gap} or to run the parameter verifier. The formal program generates candidates in both orientations and filters them using the two original regrets. Stopping at the first success gives the same guarantee.
+
+The margin $10^{-6}$ belongs to a weighted inequality. Changing $r$ also changes the test, the slope range and all six constraints. The margin cannot be subtracted directly from $0.1794$.
+\newpage
+\appendix
+\renewcommand{\themeright}{Appendices\enspace$\cdot$\enspace Certificate and bit complexity}
+\section{Mixing rules and scale weights}\label{mix}
+We begin the proof of Lemma 3. Write $\clip_{[l,h]}(u)=\max\{l,\min\{h,u\}\}$. The following functions set the weight of the anchor and the fraction of the second response in a short window, respectively.
+\begin{equation}\label{mixrule}
+\begin{aligned}
+ \gamma&=\clip_{[.16,.405]}\big(.25+.162(a-1)+.021(\min\{b,1.8\}-1)\big),\\
+ \theta&=\clip_{[.2,1.3]}(a+.05)\,\Theta(b).
+\end{aligned}
+\end{equation}
+Interpolate $\Theta$ linearly between the knots below and keep the end values outside.
+\begin{center}
+\small\setlength{\tabcolsep}{3.65pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l*{13}{c}@{}}
+\toprule
+$b$&.22&.45&.65&.8&.9&1&1.15&1.4&1.7&2&2.5&3.5&4.6\\
+$\Theta$&.26&.205&.14&.115&.095&.086&.078&.068&.061&.055&.05&.041&.031\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sup-norm Lipschitz constants are at most $.162+.021$ and $.26+1.3\cdot .325$, respectively, both below one.
+
+\para{Encoding all weights in eleven intervals}
+Each parameter box uses one pair of nonnegative piecewise affine densities $g_j,g_d$ of combined integral one. The interval endpoints have denominator $3060$ and numerators
+\[
+ 0,\ 960,\ 1520,\ 1664,\ 1785,\ 1900,\ 2060,\ 2284,\ 2528,\ 2720,\ 2900,\ 3060 .
+\]
+The fourth interval ends at $f=7/12$. Put $G_e(t)=\int_0^t g_e(u)\,du$ and $\omega_{ei}=\delta_iG_e$. Since $3060\mid K$, every fine cell belongs to a single interval. The density may jump at a boundary. Its cumulative mass $G_e$ carries across.
+
+\para{Exact integration on a fine cell}
+On an interval starting at $x$ of length $h$, let $l,u$ equal the endpoint densities for one column times $h/2$, and $p=G_e(x)$. For $t=x+h\tau$ we have $G_e(t)=p+2l\tau+(u-l)\tau^2$. In the basis $((1-\tau)^2,2\tau(1-\tau),\tau^2)$ the coefficients of $hg_e$, $h(tG_e)'$ and $h(\min(t,f)G_e)'$ are
+\[
+ w=(2l,l+u,2u),\qquad s=xw+h(p,p+2l,p+l+3u),\qquad
+ v=\begin{cases}s&x<f,\\fw&x\ge f.\end{cases}
+\]
+Let $c=m\theta$, $J_e=h\iota_e$, $J'_e=J_e\ind_{\{x<f\}}$. At each basis position take the corresponding components of $w,s,v$. Equation~\eqref{target} gives the four payoff coefficients
+\begin{equation}\label{coeff}
+ \big(w-ms+cv,\quad am(J_e-s)-ac(J'_e-v),\quad -cv,\quad ac(J'_e-v)\big).
+\end{equation}
+Integrating the three basis functions on a fine cell recovers the differences in~\eqref{prefix} exactly. Their weights are nonnegative and each sums to $1/3$ over the interval. We can bound each basis position separately and average the three bounds, even when every cell has a different payoff vector.
+\newpage
+\section{How to certify an entire box}\label{box}
+Fix a closed box $[a_0,a_1]\times[b_0,b_1]\times[z_0,z_1]$. Set $\beta=Rb_1+rb_0$ and $\zeta=Rz_1+rz_0$. Checking $y=0,1$ proves $b(R-y)\le Rb_1-\beta y$ on $[0,1]$, and similarly for $z$. Hence a common relaxation of~\eqref{six} is
+\begin{equation}\label{wide}
+\begin{aligned}
+ X_e+\beta Y_e-X'_e&\le Rb_1-r+\rho &&(e=j,d),\\
+ Y_j+\zeta X_j-Y_d&\le Rz_1-r,\quad
+ Y'_j+\zeta X'_j-Y'_d\le Rz_1-r,\\
+ X'_e+Y'_e&\le2-.218 &&(e=j,d).
+\end{aligned}
+\end{equation}
+Write this as $M\xi\le J_0+\rho(1,1,0,0,0,0)^\top$ with the four $j$ coordinates first, then the four $d$ coordinates. Bound $\cp(z)$ in the anchor term by $\cp(z_1)$.
+
+\para{Six multipliers suffice}
+Concatenate the two copies of~\eqref{coeff} into a vector $d_0$. For any six nonnegative multipliers $\lambda$, decompose $d_0$ into $M^\top\lambda$ and a residual. By~\eqref{wide} and $0\le\xi\le1$,
+\begin{equation}\label{support}
+ d_0^\top\xi\le\lambda^\top J_0+
+ \sum_{k=1}^8(d_0-M^\top\lambda)_{k,+}+(\lambda_1+\lambda_2)\rho ,
+\end{equation}
+where $u_+=\max(u,0)$. The verifier checks $\lambda_1+\lambda_2\le1000\cdot115/3060\le1000h$. Averaging the three positions and summing over intervals costs at most $1000\rho$. The proposed multipliers need never be optimal.
+
+\para{Twelve controls for continuous parameters}
+The grid splits at $a=1.25$, $b=1.8$ and the knots of $\Theta$. The unclipped formula for $\gamma$ is monotone. Two opposite corners identify every possible clipping branch. Verify each such affine formula over the whole box. For fixed payoffs the objective is affine in $(a,m,c,am,ac)$ and has bidegree at most $(3,2)$ in $(a,b)$.
+
+To see the convex combination, draw three independent endpoint variables $A_1,A_2,A_3$ of mean $a$ and two independent endpoint variables $B_1,B_2$ of mean $b$, all mutually independent. Let $m_*=m(A_2,B_1)$ and $\theta_*=\theta(A_3,B_2)$. Then
+\[
+ \mathbb E(A_1,m_*,m_*\theta_*,A_1m_*,A_1m_*\theta_*)=(a,m,c,am,ac).
+\]
+Condition on the counts of upper endpoints in each group. This yields $4\times3$ controls, each an average over $3!\,2!$ permutations. Applying~\eqref{support} at each control covers the box. We interpolate objective coefficients at fixed payoffs. The optimal value of the linear program need not be a polynomial.
+\newpage
+\section{Integer checks and full coverage}\label{cert}
+\para{Rounding budget}
+Let $P=10^{12}$. Scale box endpoints by $10^7$ and half-masses $l,u$ by $10^8$. The matrix and right side of~\eqref{wide} are exact in units of $1/P$ at $\rho=0$. Controls use scale $12P$ and multipliers use $\Lambda=12\cdot3060\cdot10^8$. Round the anchor term upwards at scale $P\Lambda$, retain the exact constant and compare the entire bound as an integer at scale $3P\Lambda$.
+
+The controls for $a,m$ are exact. Each fixed-point multiplication and the evaluation of $\Theta$ err by less than $1/P$. Since the clipped factor is at most $1.3$ and $a\le4.6$, the respective errors in $c,am,ac$ are bounded by $(3.3,1,17)/P$. From $\sum_{e,i}S_{ei}=1$, $0\le v\le s$ and unit payoff differences, the total sensitivities in~\eqref{coeff} are at most $1,2,2$. Adding $1/P$ for the anchor gives a correction below $60/P$. Every control passes the strict integer test at $\rho=0$, so
+\[
+ \mathcal F<-5\cdot10^{-6}+60/P+1000\rho<-10^{-6}+1000\rho .
+\]
+
+\para{Coverage}
+The three axes have $28,34,35$ intervals covering $[.218,4.6]^3\supset[q,L]^3$. Split an unresolved box along one axis at an integer midpoint. Both closed children cover their parent together. Every leaf rechecks nonnegativity, normalization and all bounds. The archived run~\cite{artifact} records
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr lr@{}}
+\toprule
+Root boxes&33,320&Active branches&80,690\\
+Tree nodes&123,056&Parameter controls&968,280\\
+Accepted leaves&78,188&Bounds in~\eqref{support}&31,953,240\\
+Maximum depth&8&Unresolved boxes&0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Induction on the trees proves Lemma 3. Floating-point search proposes candidates. Acceptance uses only integers.\hfill$\square$
+
+\para{When one density vanishes}
+The largest recorded upper bound occurs on $[1.05,1.08]\times[1.50,1.55]\times[1.20,1.22]$. Its mass allocation is
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.84\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Column&$[0,7/12]$&$(7/12,1]$&Total\\
+\midrule
+$j$&0.43061994&0.46693206&0.89755200\\
+$d$&0.10014838&0.00229962&0.10244800\\
+\bottomrule
+\end{tabular*}
+\end{center}
+On the last five intervals, starting at $2060/3060$, $g_d=0$ but $G_d=0.102448$. Thus~\eqref{prefix} still gives $S_{di}=0.102448/K$. Resetting the prefix at a boundary would lose this term. An independent rational check of this leaf gives an unrounded upper bound of approximately $-5.022856906754\cdot10^{-6}$.
+\newpage
+\section{From a zero-sum test to a Turing machine}\label{bit}
+\para{A fixed-precision zero-sum routine}
+Every matrix $H$ submitted to the solver has entries in $[-1,1]$. For $d$ rows let $N_0=10^{25}$, $K_0=6N_0$, $T_0=dK_0^2$ and $g=\lfloor K_0(H+1)/2\rfloor$ entrywise. Start with $s_i=0$. At each of $T_0$ steps, normalize the weights $(s_i)_+$ to a row distribution $\pi_t$, using the uniform distribution if all weights vanish. Choose the least minimizing column $j_t$ and update
+\[
+ v_t=\min_j\pi_t^\top g j,\qquad
+ s_i\ \gets\ s_i+g_{i j_t}-\lceil v_t\rceil .
+\]
+The potential $\sum_i(s_i)_+^2$ increases by at most $dK_0^2$ per step. The cross term is nonpositive because the normalized positive scores earn exactly $v_t$. Thus
+\[
+ \max_i\sum_t g_{ij_t}\le\sum_t v_t+T_0+K_0\sqrt{dT_0}
+ \le\min_j\sum_t\pi_t^\top g j+2T_0 .
+\]
+The two time-average strategies give gap at most two for the integer matrix. Flooring costs at most one further unit. Scaling back gives $2(2+1)/K_0=10^{-25}$, the precision required in Lemma 1.
+
+\para{Intermediate bit lengths}
+Throughout, $|s_i|\le T_0K_0$, and each row distribution has denominator at most $d(1+T_0K_0)$. Even a common denominator formed by multiplication costs only the sum of their bit lengths plus counter bits for the average. Sums, comparisons, reduction and rounding take polynomial bit time. Fixed points require at most three rational unknowns. The grids, windows, horizon and outer nesting depth are constants, so finite composition preserves polynomial bounds.
+
+\para{Uniform generation and execution}
+A unary header gives the dimensions and common field width. The two row-major matrices encode signs, numerator magnitudes and denominators. If $D_{\rm bin}$ counts dimensions and individual binary field lengths without padding, the canonical input $s$ satisfies
+\[
+ |s|\le 3D_{\rm bin}+3+D_{\rm bin}(1+2D_{\rm bin}).
+\]
+From the header the machine generates the rational circuit for these dimensions using a fixed template. Its bounded-depth evaluator parses the circuit sequentially, with polynomial bounds on all intermediate loop states. After compilation to a finite-control stack program, each stack step takes at most two tape transitions. Generation, evaluation, output and cleanup are all charged. The size conversion changes the time bound only. The machine still reads the canonical string.
+\newpage
+\section{Formal proof and reproducibility}\label{sources}
+The computer-assisted proof is archived at revision \texttt{9e7ddea9fe02}~\cite{artifact}. The links below point to that revision. The final declarations give a starting point for tracing each mathematical condition back to its proof.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.34}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Mathematical step&Lean sources and records\\
+\midrule
+Two tests and perturbation
+&\gitref{Fixed/Trace.lean}{\texttt{Fixed/Trace}} \enspace \gitref{Fixed/Robust.lean}{\texttt{Fixed/Robust}}\\
+Selection and joint weights
+&\gitref{Stitch/Counting.lean}{\texttt{Stitch/Counting}} \enspace \gitref{Stitch/Endgame.lean}{\texttt{Stitch/Endgame}}\\
+Integer bounds and fine cells
+&\gitref{Numeric/Formula.lean}{\texttt{Numeric/Formula}} \enspace \gitref{Stitch/Fine.lean}{\texttt{Stitch/Fine}}\\
+Coverage and Lemma 3
+&\gitref{Kernel/README.md}{\texttt{Kernel/README}} \enspace \gitref{Kernel/Final.lean.in}{\texttt{Kernel/Final}}\\
+Generation and execution
+&\gitref{Uniform/Direct.lean}{\texttt{Uniform/Direct}} \enspace \gitref{Tape/Main.lean}{\texttt{Tape/Main}}\\
+Final declarations and replay
+&\gitref{Kernel/Conclusion.lean.in}{\texttt{Kernel/Conclusion}} \enspace \gitref{logs/conclusion.txt}{\texttt{logs/conclusion.txt}}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The project uses Lean 4.33.1 and a pinned Mathlib revision. The numerical proof comprises 952 groups in 2,243 shards. The declaration \texttt{Stitch.Kernel.Replay.tape\_dense\_1794} states the dense-size version of Theorem 1. The archived dependency checks for 17 final declarations list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The \gitref{README.md}{project guide} gives build instructions and resource requirements.
+
+The following commands reproduce the single leaf in Appendix~\ref{cert} from the repository root. The full-domain result uses the proof shards above.
+\begin{quote}\small\ttfamily
+cd formalization-1794/certificate\\
+\gitref{certificate/audit_tight.py}{python audit\_tight.py}
+\end{quote}
+
+\para{Disclosure}
+The project initiator proposed the research question and direction. OpenAI Codex assisted with mathematical derivations, verification code and the preparation of both language editions.
+
+\begingroup
+\small
+\renewcommand{\refname}{References and data}
+\titleformat{\section}{\color{ink}\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{dfm} A. Deligkas, M. Fasoulakis and E. Markakis.
+\emph{A Polynomial-Time Algorithm for $1/3$-Approximate Nash Equilibria in Bimatrix Games}.
+\href{https://arxiv.org/abs/2204.11525}{ESA 2022, LIPIcs 244, Article 41}.
+\bibitem{cog} Cogentic.
+\emph{An Exact Polynomial-Time Algorithm for $1/5$-Approximate Nash Equilibria in Bimatrix Games}.
+\href{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf}{Google Research, revision 4a7bc8a}, 2026. \textcopyright\ 2026 Google LLC, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+We adapt the security and multiscale arguments.
+\bibitem{ata} T. Atashbar.
+\emph{Beyond 0.19, Toward 0.18: Polynomial-Time Approximation of Bimatrix Nash Equilibria}.
+\href{https://hexagonmath.org/2612.04821v3}{Version 1.1}, 2026.
+\href{https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation/blob/2873d7827cdd7d2d29a293ade9033b2730420497/paper/beyond_019_toward_018.tex\#L287-L346}{Fixed-row and transposed tests}.
+\bibitem{artifact} \repo.\newline
+Proof sources, numerical certificates and kernel replay records.
+\gitref{README.md}{\texttt{formalization-1794}}, 2026.
+\href{https://github.com/hhaa0716/dual-feedback-bimatrix-games-0.1794/blob/9e7ddea9fe0297731c2c6b753c59cb0c74b18a46/paper-en/paper.tex}{Earlier $0.19835$ manuscript}.
+\end{thebibliography}
+\endgroup
+\end{document}

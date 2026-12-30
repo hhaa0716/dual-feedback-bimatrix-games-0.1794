@@ -1,0 +1,511 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. No external figures or bibliography needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amsthm,booktabs,array,xcolor}
+\usepackage[scheme=plain,fontset=fandol]{ctex}
+\usepackage{newtxtext,newtxmath}
+\usepackage[width=153mm,top=26mm,bottom=26mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{fancyhdr,titlesec,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{162F49}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{note}{HTML}{42586B}
+\definecolor{pale}{HTML}{DCEDE9}
+\definecolor{rulegray}{HTML}{B8C9D1}
+\usepackage[unicode,colorlinks,allcolors=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={双矩阵博弈的 0.1794 近似纳什均衡},pdfsubject={两次对偶反馈与共享历史}}
+\newcommand{\headtitle}{双矩阵博弈的 0.1794 近似纳什均衡}
+\newcommand{\themeright}{对偶反馈与共享历史}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{note}\headtitle}
+\fancyhead[R]{\small\color{note}\themeright}
+\fancyfoot[C]{\color{note}\thepage}
+\renewcommand{\headrule}{\color{rulegray}\hrule height .45pt}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\color{note}\thepage}\renewcommand{\headrule}{}}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\color{sea}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\newcommand{\para}[1]{\par\addvspace{8pt}\noindent{\color{ink}\bfseries #1}\quad\ignorespaces}
+\newcommand{\subh}[1]{\par\addvspace{9pt}{\color{ink}\bfseries\large #1}\par\nobreak\vspace{1pt}}
+\newcommand{\captext}[1]{\par\nobreak\begingroup\small\color{note}\noindent #1\par\endgroup}
+\newcommand{\lemma}[2]{\par\addvspace{7pt}{\color{sea}\bfseries 引理~#1\enspace #2}\quad\ignorespaces}
+\newcommand{\A}{\mathsf A}\newcommand{\C}{\mathsf C}
+\newcommand{\Dx}{\mathcal D}\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\clip}{\operatorname{clip}}\newcommand{\cp}{\operatorname{cap}}
+\newcommand{\ve}{\varepsilon}\newcommand{\ind}{\mathbf 1}
+\newcommand{\gitref}[2]{\href{https://github.com/hhaa0716/dual-feedback-bimatrix-games-0.1794/blob/9e7ddea9fe0297731c2c6b753c59cb0c74b18a46/formalization-1794/#1}{#2}}
+\newcommand{\repo}{\href{https://github.com/hhaa0716/dual-feedback-bimatrix-games-0.1794/tree/9e7ddea9fe0297731c2c6b753c59cb0c74b18a46}{\texttt{hhaa0716/dual-feedback-bimatrix-games-0.1794}}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\begin{document}
+\fontsize{11.75}{21.2}\selectfont
+\setlength{\abovedisplayskip}{8.5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8.5pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{3.5pt}
+\thispagestyle{opening}
+\pdfbookmark[0]{\headtitle}{title}
+\begin{center}
+{\color{ink}\bfseries\fontsize{23}{32}\selectfont
+双矩阵博弈的 0.1794 近似纳什均衡\par}
+\vspace{4pt}
+{\color{sea}\large 两次对偶反馈与共享历史\par}
+\smallskip
+{\small\color{note}匿名预印本\quad 2026 年 12 月\par}
+\end{center}
+\para{摘要}给定两张收益在 $[0,1]$ 内的有理矩阵，我们在确定性多项式时间内求得一对混合策略，使任何一方单独改变策略所能增加的收益至多为 $0.1794$。第一次检验失败时，我们从对偶解构造一个新的行策略，接着检验这个策略。两次失败给出两个斜率，决定应当怎样利用过去的反馈。困难在于斜率可以逐轮跳变。我们让相近的斜率共享历史记录，并证明总有一轮能同时控制所有回溯窗口。把嵌套窗口按较大尺度合并后，剩下一个三参数线性不等式。有限有理证书覆盖整个参数域。Lean 形式化把该证书与一台固定的确定性多带图灵机联系起来。
+
+\medskip
+\section{问题与主结果}
+用 $p,y$ 表示行、列混合策略，简写 $p\A y=p^\top\A y$，纯动作与其单位向量通用。双方能通过单方偏离获得的最大收益增量为
+\[
+ f_1=\underbrace{\max_i i\A y}_{N(y)}-p\A y,\qquad
+ f_2=\underbrace{\max_j p\C j}_{M(p)}-p\C y .
+\]
+{\color{sea}\bfseries 定理 1}\quad
+存在一台固定的确定性多带图灵机，对任意显式给出的非空有理双矩阵博弈 $\A,\C\in[0,1]^{m_0\times n_0}$，能在稠密二进制输入规模的多项式步内输出有理混合策略 $p,y$，满足
+\begin{equation}\label{goal}
+ \max\{f_1,f_2\}\ \le\ r=\frac{897}{5000}=0.1794 .
+\end{equation}
+线性性保证此界覆盖任意实混合偏离。它约束的是期望遗憾，支撑中单个纯动作的损失仍可更大。阈值比 $0.18$ 低 $0.0006$。外层反馈轮数与博弈大小无关，但常数极大，实际计算耗时不能从这个界得到有用估计。
+
+Deligkas 等人给出了 $1/3$ 保证~\cite{dfm}。Cogentic 和 Atashbar 的手稿分别给出 $1/5$ 与 $0.18630$ 的界~\cite{cog,ata}。本文沿用 Cogentic 的安全值初始化与多尺度平均、Atashbar 的固定行检验与转置比较。关键变化在于把两次反馈放在一份共享历史中，从而在一次估计里同时使用这两个约束。
+\newpage
+\section{一次失败能告诉我们什么}\label{test}
+以下有限小数一律表示有理数。记
+\[
+ R=1-r,\qquad q=r/R,\qquad L=1/q<5,\qquad \delta=10^{-24}.
+\]
+固定行策略 $p$，允许列策略 $y$ 自由变化。只需找到一对策略使
+\begin{equation}\label{repair}
+ K_r=R\max(f_1,f_2)+r\min(f_1,f_2)\le r.
+\end{equation}
+若 $f_1>r$，让行方以概率 $r/f_1$ 保留 $p$，其余概率改用对 $y$ 的最佳回应。行遗憾恰好降到 $r$。由凸性，列遗憾至多为 $(r/f_1)f_2+1-r/f_1\le r$，最后一步即式~\eqref{repair}。若 $f_2>r$，交换双方即可。
+
+\lemma{1}{固定行的二择一检验}
+一次检验或得到满足式~\eqref{repair} 的 $y$，或返回行策略 $u$ 和斜率 $a\in[q,L]$，使下式对所有混合列 $e$ 同时成立，
+\begin{equation}\label{sep}
+ (u-p)\A e+a\big(M(p)-p\C e\big)>(r-\delta)(1+a).
+\end{equation}
+\para{证明}构造一个零和博弈，行方选 $(i,\tau)$，其中 $\tau\in\{r,R\}$，收益为
+\[
+ D_{(i,\tau),j}=(1-\tau)(\A_{ij}-p\A j)+\tau(M(p)-p\C j).
+\]
+对 $y$ 的最大行收益恰为 $K_r$。用附录~\ref{bit} 的算法求 $\pi,y$，使上界 $U=\max_{i,\tau}(Dy)_{i,\tau}$ 与下界 $V_0=\min_j(\pi^\top D)_j$ 之差至多 $10^{-25}$。若 $U\le r$ 就修复退出。否则 $V_0>r-\delta$。令
+\[
+ h_i=\sum_\tau(1-\tau)\pi_{i,\tau},\qquad h_*=\sum_i h_i,\qquad
+ u=h/h_*,\qquad a=1/h_*-1 .
+\]
+由 $r\le h_*\le R$ 得斜率范围。将 $\pi^\top D e\ge V_0$ 除以 $h_*$ 即得式~\eqref{sep}。\hfill$\square$
+
+\para{初始检验}先对 $\A,\C^\top$ 求同样精度的零和策略。若两个上界都不超过 $r$，组合两份极小策略即可。否则必要时交换玩家，得到对所有 $e$ 都满足 $p_*\A e\ge r-\delta$ 的安全策略 $p_*$。再逐个检验纯行与转置后的纯列。若全失败，则每个单元有 $K_r>r-\delta$，又因 $K_r\le R(2-\A_{ij}-\C_{ij})$，所有混合策略也满足
+\[
+ p\A e+p\C e\le 2-q+10^{-23}.
+\]
+对纯列 $j$ 转置使用式~\eqref{sep}，由 $N(j)\le1$ 和安全界得一列 $d$ 及 $z\in[q,L]$，对所有行 $p$ 有
+\begin{equation}\label{comp}
+\begin{aligned}
+ p\C(j-d)+z p\A j&\le Rz-r+10^{-22},\\
+ p_*\C(j-d)&\le \cp(z)+10^{-22},\qquad
+ \cp(z)=\min\{1,(1-2r)z-r\}.
+\end{aligned}
+\end{equation}
+\newpage
+\section{把历史按斜率组织起来}\label{hist}
+本项目早期的 $0.19835$ 论证已经利用了不同轮次之间的约束~\cite{artifact}。这里让反馈斜率直接决定哪些记录可以一起平均。\par
+检验 $p$ 失败给出 $u,a$，再检验 $u$ 失败给出 $u',b$。第二次检验把 $u$ 的两项收益与 $u'$ 的行收益联系起来。若把不同轮的反馈直接平均，系数 $b$ 也会变，便无法从平均式中提出一个共同的 $b$。我们改用斜率对 $x=(a,b)$ 索引历史。第~\ref{fix} 节将保证每走一步，两个斜率都只改变一点。第~\ref{round} 节再利用每份记录的总质量有限，找出能回溯足够远的一轮。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\coordinate (A) at (0,0);\coordinate (B) at (3.4,0);\coordinate (C) at (1.4,2.25);
+\coordinate (v) at (1.65,.82);
+\fill[pale] (A)--(B)--(C)--cycle;
+\draw[note,thick] (A)--(B)--(C)--cycle;
+\foreach \p/\k/\dir in {A/1/below,B/2/below,C/3/above}{
+\draw[sea,thick,->,shorten >=4pt] (\p)--(v);
+\fill[ink] (\p) circle (2.6pt) node[\dir,ink] {$A_{\k}$};}
+\fill[sea] (v) circle (2.6pt) node[above right,ink] {$x_s$};
+\draw[rulegray] (4.35,-.24) -- (4.35,2.55);
+\node[ink,anchor=west] at (4.85,2.25){从本轮向过去回溯};
+\foreach \i/\j/\t in {5.5/.73/s,7.65/1.46/v,7.65/.04/w,9.8/.73/h,12/.73/0}
+\node[circle,draw=ink,fill=white,minimum size=6.7mm,inner sep=1pt] (n\t) at (\i,\j){$\t$};
+\foreach \i/\j in {s/v,s/w,v/h,w/h,h/0}{\draw[thick,sea,->] (n\i)--(n\j);}
+\draw[sea,->,thick] (nw) to[bend right=17] (n0);
+\node[above,note] at (6.25,1.15){$Q_{sv}$};
+\node[above,note] at (11,0.78){$Q_{h0}$};
+\end{tikzpicture}
+\end{center}
+\captext{图 1\quad 左图中三个顶点的记录按重心权重合成 $Q$ 的一行。右图中箭头都指向较早的轮次。多个窗口可以经过同一轮 $h$，其后都按同一行 $Q_{h,\bullet}$ 继续。}
+
+\para{一份记录如何产生预测}
+把 $\Dx=[q,L]^2$ 剖分成三角形。每个顶点 $\ell$ 存一个过去轮次上的概率分布 $A_\ell$，初值为 $\delta_0$。第 $0$ 轮是根，令 $p_0=u_0=u'_0=p_*$，$Q_{00}=1$。每个已完成的真实轮次 $v$ 都有一行转移概率 $Q_{v,\bullet}$，只指向更早的轮次。令
+\[
+ B=10^{14},\quad K=3060\cdot3\cdot10^{12},\quad n_i=B^i,\quad
+ t_i=i/K\quad (1\le i\le K),\quad t_0=0.
+\]
+给定 $x$，令 $m=1-\gamma(x)$，$\vartheta_i(x)=\theta(x)\ind_{\{t_i\le7/12\}}$。两个混合系数在附录~\ref{mix} 给出，均在 $[0,1]$ 内，且对最大范数为 $1$-Lipschitz。定义
+\begin{equation}\label{pred}
+\begin{aligned}
+ w_i^x(v)&=u_v+\vartheta_i(x)(u'_v-u_v),\\
+ \mathcal P_x(A)&=\gamma(x)p_*+\frac{m}{K}\sum_{i=1}^K
+ \frac{1}{n_i}\sum_{h=1}^{n_i} A Q^{h-1} w_i^x .
+\end{aligned}
+\end{equation}
+这里 $w_i^x$ 是逐轮排列的行策略表。短窗口混入第二次反馈，长窗口只保留第一次。每个顶点计算 $\mathcal P_\ell(A_\ell)$，三角形内仿射插值得 $p(x)$。式~\eqref{pred} 全部使用已知数据。剩下的问题是，如何保证所读记录的标签与本轮实际得到的斜率相符？
+\newpage
+\section{一次联合不动点与一次写入}\label{fix}
+取 $D_*=2n_K$。把斜率方形每边等分为 $\lceil (L-q)(D_*+1)10^{18}\rceil$ 份，沿同一方向的对角线切开小方格。记顶点总数为 $V$，三角形的最大范数直径为 $\Delta$，则 $(D_*+1)\Delta\le10^{-18}$。本节在每轮开始时固定所有顶点的记录。
+
+\para{第一层}
+把每个三角形的每条边分成 $N_*=10^{18}$ 份，用平行于三边的直线作一致细分。在细分顶点 $v$ 检验 $p(v)$。如果均失败，就把各点的结果 $(u(v),\widehat a(v))$ 在细三角形内仿射插值。共享顶点只求解一次，故跨边连续。
+
+\para{第二层}
+再按相同规则细分一次。在新顶点 $w$ 检验刚刚插值得到的 $u(w)$。若仍全失败，插值得 $(u'(x),\widehat b(x))$。由 Brouwer 不动点定理，连续自映射 $x\mapsto(\widehat a(x),\widehat b(x))$ 有不动点 $x_s$。记录
+\[
+ x_s=(a_s,b_s),\qquad(p_s,u_s,u'_s)=(p(x_s),u(x_s),u'(x_s)).
+\]
+两个斜率在同一点匹配。每个二级三角形上的不动点条件只是三个非负重心坐标满足两个仿射等式及和为一。枚举线性无关的列支撑，解对应有理线性方程并核查全部约束即可。可行时存在极点，等式退化也能处理。
+
+\para{插值代价}
+在任一层，一个子三角形内的输入行相差至多 $2/N_*$ 的全变差距离，因为父三角形上输入仿射且三个端点均为分布。把各顶点输入换成同一输入，再平均式~\eqref{sep}。收益与最大收益对全变差均为 $1$-Lipschitz，故每层总损失至多
+\[
+ (1+L)\delta+2(1+2L)/N_*<25\cdot10^{-18}.
+\]
+换言之，对 $(p_s,u_s,a_s)$ 与 $(u_s,u'_s,b_s)$，式~\eqref{sep} 的右侧均可取 $r(1+\text{斜率})-25\cdot10^{-18}$，用非严格不等号。
+
+\para{先读后写}
+取 $x_s$ 在原三角形上的重心权重 $\lambda_{s\ell}$，其余权重为零。先生成一行，再更新顶点记录，
+\begin{equation}\label{update}
+ Q_{s,\bullet}=\sum_\ell\lambda_{s\ell} A_\ell^-,
+ \qquad A_\ell^+=(1-\lambda_{s\ell})A_\ell^-+\lambda_{s\ell}\delta_s .
+\end{equation}
+若 $Q_{sv}>0$ 且 $v>0$，则 $s,v$ 使用过同一顶点，故 $\|x_s-x_v\|_\infty\le2\Delta$。这个局部性只沿回溯边成立，相邻轮次可以相距很远。
+\newpage
+\section{所有窗口共用同一轮}\label{round}
+下文反设所有检验都失败。先把近似求解产生的微小误差集中到两条反馈式中。这样静态证书里的其他约束就不必留松弛量。
+
+\para{仅在证明中复制列}
+为每个纯列保留两份副本，分别标记为 $c\in\{0,1\}$，取 $\alpha=10^{-19}$，将双方收益替换为
+\[
+ \overline{\A}_c=(1-\alpha)\A+0.3\alpha,\qquad
+ \overline{\C}_c=(1-\alpha)\C+c\alpha .
+\]
+常数逐项加入。令 $M_0=1$，真实轮次取 $M_v=(1-\alpha)M(p_v)$、$N_v=(1-\alpha)M(u_v)$。以下省略横线，用 $j$ 表示标记 $0$ 的评分列，比较策略 $d$ 的各分量全部取标记 $1$。安全界恢复到 $r$，收益和上界恢复到 $2-q$，式~\eqref{comp} 的两个误差项均可删除。确实，辅助收益的和至多为 $1.3$，比较式左侧在辅助收益处为 $0.3z-1$，比 $Rz-r$ 至少小 $1-r$。锚点差为 $-1$，而 $\cp(z)\ge-1/2$。
+
+对任意带标记的列 $e$，把式~\eqref{sep} 左侧记作 $\Phi_e(p,u,a,M)=(u-p)\A e+a(M-p\C e)$。扰动把原左侧乘以 $1-\alpha$ 再减去 $ac\alpha$。因 $r(1+L)=1$，有
+\begin{equation}\label{robust}
+\begin{aligned}
+ \Phi_e(p_v,u_v,a_v,M_v)&\ge r(1+a_v)-3\cdot10^{-17},\\
+ \Phi_e(u_v,u'_v,b_v,N_v)&\ge r(1+b_v)-3\cdot10^{-17}.
+\end{aligned}
+\end{equation}
+此时 $M_v$ 能由某个评分列取到，但未必支配所有副本。这正是后面要保持原评分的原因。
+
+\lemma{2}{共同轮次}
+取 $\eta=10^{-11}$，$J=1/\eta$，$C_0=0$，$C_{k+1}=JD_*(V+C_k)$。若运行 $T=C_{J+1}+1$ 轮，则存在 $s>0$，从 $s$ 沿 $Q$ 回溯前 $D_*$ 步，碰到根或遇到 $M_v\ge M_s+\eta$ 的总概率小于 $\eta$。
+
+\para{证明}对式~\eqref{update} 求和，记录总量每轮恰好改变 $\delta_s-Q_{s,\bullet}$。实轮次各列的入流至多为 $1$，根的入流至多为 $V$，均不计根自环。设 $Q_+$ 为真实轮次子矩阵，$q_0$ 是入根列。$Q_+$ 的各次幂列和至多为 $1$，故第 $h$ 步首次入根的概率对所有真实起点求和至多为 $\ind^\top Q_+^{h-1}q_0\le V$。
+
+特别地，对任意真实轮次集合 $E$，第 $h$ 步落在 $E$ 中的概率对所有真实起点求和，至多为 $|E|$。这是因为 $\ind^\top Q_+^h\ind_E\le\ind^\top\ind_E$。根处有自环，故必须另计首次到达。
+
+令 $E_k=\{v>0:M_v\ge k\eta\}$。若每个起点都不合格，对 $E_k$ 内起点求和并用并集界，得 $\eta|E_k|\le D_*(V+|E_{k+1}|)$。由 $E_{J+1}=\varnothing$ 倒推得 $T=|E_0|\le C_{J+1}$，矛盾。\hfill$\square$
+\newpage
+\section{沿回溯路径固定斜率}\label{freeze}
+现在固定引理 2 的 $s$，取 $x=x_s=(a,b)$，选取 $p_s\C j=M_s$ 的评分列及其对应的 $d,z$。所有窗口都使用同一对列。即便原博弈中的 $j,d$ 重合，也分别计权。记
+\begin{equation}\label{predf}
+ P_i=\frac1{n_i}\sum_{h=1}^{n_i} Q^h,\qquad
+ p_v^x=\gamma p_*+\frac{m}{K}\sum_{i=1}^K(P_i w_i^x)(v),\qquad
+ \gamma=\gamma(x).
+\end{equation}
+此处 $P_i$ 从一步开始。第一步已经由式~\eqref{update} 读取顶点记录，所以代入式~\eqref{pred} 中的 $Q^{h-1}$ 后恰好得到 $Q^h$。记 $[F]_i=(P_iF)(s)$。引理 2 同时给出
+\[
+ [M]_i\le M_s+2\eta,\qquad [\ind_{\{0\}}]_i\le\eta .
+\]
+\para{固定斜率的代价}
+在一个顶点把标签改为所在三角形内的另一点，式~\eqref{pred} 的全变差变化至多 $2\Delta$。一份 $\Delta$ 来自 $\gamma$，另一份来自 $\theta$。按重心权重求和，得 $\tv(p_s,p_s^x)\le2\Delta$。任意 $D_*$ 步内可达的真实轮次 $v$ 与 $s$ 相距至多 $2D_*\Delta$，故
+\[
+ \tv(p_v,p_v^x)\le(2+4D_*)\Delta .
+\]
+定义 $Z_e(v)=\Phi_e(p_v^x,u_v,a,M_v)-r(1+a)$。只改预测，保留 $M_v$。因为 $|M_v-p_v\C e-r|\le1+r$，式~\eqref{robust} 第一行的总损失至多
+\[
+ 3\cdot10^{-17}+(1+L)(2+4D_*)\Delta+2(1+r)D_*\Delta
+ <\ve=10^{-14}.
+\]
+第二行用 $N_v\le1$ 并把 $b_v$ 换成 $b$，损失至多 $3\cdot10^{-17}+2D_*\Delta<\ve$。对可达的真实轮次有
+\[
+ Z_e(v)\ge-\ve,\qquad
+ u_v\A e+b\,u_v\C e-u'_v\A e\le Rb-r+\ve .
+\]
+根处 $p_0^x=u_0=u'_0=p_*$，$M_0=1$，上式可用 $1$ 代替 $\ve$。令 $\rho=\ve+\eta$，对 $e=j,d$ 定义
+\[
+ (X_e,Y_e,X'_e,Y'_e)_i=
+ \big([u\A e]_i,[u\C e]_i,[u'\A e]_i,[u'\C e]_i\big).
+\]
+平均后 $[Z_e]_i\ge-\rho$。每个尺度上的八个数都在 $[0,1]$ 内，且满足以下六个约束（省略 $i$）。第一行来自第二次反馈及收益和上界，第二行来自转置比较。
+\begin{equation}\label{six}
+\begin{aligned}
+ X_e+bY_e-X'_e&\le Rb-r+\rho,& X'_e+Y'_e&\le 2-q &&(e=j,d),\\
+ Y_j+zX_j-Y_d&\le Rz-r,& Y'_j+zX'_j-Y'_d&\le Rz-r .
+\end{aligned}
+\end{equation}
+接下来只用这六个约束控制第一次反馈的加权平均。
+\newpage
+\section{嵌套窗口怎样合并}\label{joint}
+在两列和 $K$ 个尺度上任选非负权重 $\omega_{ei}$，总和为 $1$。把第一次反馈按这些权重相加，得到一个带下界的量
+\begin{equation}\label{lower}
+ I=\sum_{e,k}\omega_{ek}[Z_e]_k\ge-\rho .
+\end{equation}
+为从上方估计 $I$，先用 $p_s^x\C j$ 替换 $[M]_k$，代价至多 $a(2\eta+2\Delta)$。再把式~\eqref{predf} 代入 $p_s^x$ 和 $p_v^x$。后者在窗口内又取一次平均，产生 $P_kP_i$。具体地，负项的预测取平均后为
+\[
+ [p^x]_k=\gamma p_*+\frac{m}{K}\sum_i(P_kP_i w_i^x)(s).
+\]
+
+\para{用较长的窗口近似两重平均}
+若 $k<i$，固定一个长度 $h\le n_k$，$Q^hP_i$ 只把 $P_i$ 的求和区间平移 $h$ 步。在 $[0,1]$ 值函数上的误差至多 $h/n_i\le1/B$。两个算子都是 $Q$ 的多项式，故 $k>i$ 时可交换次序。对角线用粗界 $1$，其总权重为 $1/K$。于是将 $P_kP_i$ 换成 $P_{\max(k,i)}$ 的总代价至多
+\[
+ (1+a)m(1/B+1/K).
+\]
+记 $G_e(t_i)=\sum_{k\le i}\omega_{ek}$，$H(t)=\theta\min(t,7/12)$，$\delta_i F=F(t_i)-F(t_{i-1})$。合并后，最大下标为 $i$ 的项有两类。外层等于 $i$ 且内层不超过 $i$，或内层等于 $i$ 且外层严格较小。故
+\begin{equation}\label{prefix}
+\begin{aligned}
+ S_{ei}&=\delta_i(tG_e)=t_i\omega_{ei}+G_e(t_{i-1})/K,\\
+ V_{ei}&=\delta_i(HG_e)=H(t_i)\omega_{ei}+\vartheta_iG_e(t_{i-1})/K .
+\end{aligned}
+\end{equation}
+例如 $i=2$ 时，$(2,1),(2,2),(1,2)$ 合计为 $(2\omega_{e2}+\omega_{e1})/K$。对角项 $(2,2)$ 只计一次。第二式中的混合比例跟随内层下标。
+
+\para{收集系数}
+置 $\iota_j=1,\ \iota_d=0$。在每个 $(e,i)$ 处省略下标，非锚点部分为
+\begin{equation}\label{target}
+\begin{aligned}
+ F_{ei}={}&(\omega-mS)X+am(\iota_e/K-S)Y\\
+ &-mV(X'-X)+am(\iota_e\,\delta_iH-V)(Y'-Y).
+\end{aligned}
+\end{equation}
+其中 $\iota_e$ 项来自当前评分。安全界贡献至多 $-\gamma r$。由于 $j$ 列与自身比较时列差为零，锚点只剩 $d$ 列的比较项。令
+\begin{equation}\label{target2}
+ \mathcal F=\sum_{e,i}F_{ei}+a\gamma\cp(z)G_d(1)-r(1+\gamma+a),
+\end{equation}
+便有 $\displaystyle I\le\mathcal F+a(2\eta+2\Delta)+(1+a)m(1/B+1/K)$.
+\newpage
+\section{一个静态不等式排除全部失败}\label{end}
+\lemma{3}{全参数证书}
+取附录~\ref{mix} 指定的 $\gamma,\theta$。对每个 $(a,b,z)\in[q,L]^3$，存在两组非负权重 $\omega_{ji},\omega_{di}$，总质量为 $1$，使得对任意 $\rho\ge0$ 和每个尺度上满足式~\eqref{six} 的任意八元单位盒向量序列，都有
+\begin{equation}\label{static}
+ \mathcal F\le-10^{-6}+1000\rho .
+\end{equation}
+权重可依赖三个斜率，但必须在看到收益序列之前选定。相邻尺度的八元向量可以任意跳变。固定斜率以后，允许每个尺度各自选取对上界最不利的收益。附录~\ref{mix}--\ref{cert} 给出计算机辅助证明，下面先说明这个引理为什么恰好足够。
+
+\subh{证明定理 1}
+在引理 2 给出的同一轮选择 $a,b,z$。用引理 3 的权重形成式~\eqref{lower}。第~\ref{freeze} 节已验证式~\eqref{six}，第~\ref{joint} 节给出上界。若所有检验均失败，则
+\[
+ -\rho\le I\le -10^{-6}+1000\rho
+       +a(2\eta+2\Delta)+(1+a)m(1/B+1/K).
+\]
+移项，利用 $a<5$、$m\le1$ 和 $\rho=10^{-11}+10^{-14}$，得到
+\begin{equation}\label{gap}
+ 10^{-6}\le
+ \underbrace{1001\rho}_{\text{局部误差}}
+ +\underbrace{2a(\eta+\Delta)}_{\text{评分替换}}
+ +\underbrace{(1+a)m(1/B+1/K)}_{\text{窗口合并}}
+ <2\cdot10^{-8}.
+\end{equation}
+矛盾。因此至少一次检验成功。若在安全值步骤已经结束，则直接输出。否则按第~\ref{test} 节修复并恢复玩家顺序，得到式~\eqref{goal}。附录~\ref{bit} 给出统一的多项式步数界。\hfill$\square$
+
+\subh{证书在算法中的位置}
+每轮先用式~\eqref{pred} 生成预测，再依次检验预测行与插值的反馈行。若所有顶点都失败，则求联合不动点，按式~\eqref{update} 更新记录，继续下一轮。引理 2 的起点、引理 3 的密度和随机回溯都只出现在证明中。实际求解时无须知道哪一轮能使式~\eqref{gap} 成立，也无须运行参数域验证器。形式化程序把两个方向的候选全部生成，再按原博弈的两项遗憾筛选。首次成功即可退出的叙述给出同样的保证。
+
+式~\eqref{static} 中的 $10^{-6}$ 是加权不等式的余量。改变目标 $r$ 会同时改变检验、斜率范围和六个约束，因而不能把这份余量直接从 $0.1794$ 中扣除。
+\newpage
+\appendix
+\renewcommand{\themeright}{附录\quad 数值证书与位复杂度}
+\section{混合系数与尺度权重}\label{mix}
+本节开始证明引理 3。令 $\clip_{[l,h]}(u)=\max\{l,\min\{h,u\}\}$。算法读记录时使用下列两个函数，前者分配安全策略的权重，后者分配短窗口中第二次反馈的权重。
+\begin{equation}\label{mixrule}
+\begin{aligned}
+ \gamma&=\clip_{[.16,.405]}\big(.25+.162(a-1)+.021(\min\{b,1.8\}-1)\big),\\
+ \theta&=\clip_{[.2,1.3]}(a+.05)\,\Theta(b).
+\end{aligned}
+\end{equation}
+按下表线性插值 $\Theta$，超出端点时延用端点值。
+\begin{center}
+\small\setlength{\tabcolsep}{3.65pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l*{13}{c}@{}}
+\toprule
+$b$&.22&.45&.65&.8&.9&1&1.15&1.4&1.7&2&2.5&3.5&4.6\\
+$\Theta$&.26&.205&.14&.115&.095&.086&.078&.068&.061&.055&.05&.041&.031\\
+\bottomrule
+\end{tabular}
+\end{center}
+由斜率逐段估计，$\gamma,\theta$ 的最大范数 Lipschitz 常数分别至多为 $.162+.021$ 与 $.26+1.3\cdot .325$，都小于 $1$。
+
+\para{用 11 段表示全部权重}
+每个参数盒共用一对非负分段仿射密度 $g_j,g_d$，总积分为 $1$。分段点的分子为下列整数，分母统一为 $3060$，
+\[
+ 0,\ 960,\ 1520,\ 1664,\ 1785,\ 1900,\ 2060,\ 2284,\ 2528,\ 2720,\ 2900,\ 3060 .
+\]
+第四段结束于 $f=7/12$。令 $G_e(t)=\int_0^t g_e(u)\,du$，$\omega_{ei}=\delta_iG_e$。由于 $3060\mid K$，每个细格都完整落在某一段中。允许密度在分段点跳变，但 $G_e$ 必须延续。
+
+\para{细格权重的精确积分}
+在左端 $x$、长度 $h$ 的一段上，令 $l,u$ 为某列左右端密度乘以 $h/2$，$p=G_e(x)$。取 $t=x+h\tau$。由 $G_e(t)=p+2l\tau+(u-l)\tau^2$，在基 $((1-\tau)^2,2\tau(1-\tau),\tau^2)$ 下，$hg_e$、$h(tG_e)'$、$h(\min(t,f)G_e)'$ 的三元系数分别为
+\[
+ w=(2l,l+u,2u),\qquad s=xw+h(p,p+2l,p+l+3u),\qquad
+ v=\begin{cases}s&x<f,\\fw&x\ge f.\end{cases}
+\]
+记 $c=m\theta$，$J_e=h\iota_e$，$J'_e=J_e\ind_{\{x<f\}}$。在每个基位置，从 $w,s,v$ 各取对应的分量。由式~\eqref{target} 得四个收益变量的系数
+\begin{equation}\label{coeff}
+ \big(w-ms+cv,\quad am(J_e-s)-ac(J'_e-v),\quad -cv,\quad ac(J'_e-v)\big).
+\end{equation}
+在细格上积分三个基函数就精确恢复式~\eqref{prefix} 的差分。每个权重非负，跨整段求和均为 $1/3$。因此可先逐个基位置求上界，再取三者的平均。整个过程允许每个细格使用不同的收益向量。
+\newpage
+\section{怎样验证一整盒斜率}\label{box}
+固定闭盒 $[a_0,a_1]\times[b_0,b_1]\times[z_0,z_1]$。令 $\beta=Rb_1+rb_0$，$\zeta=Rz_1+rz_0$。对 $0\le y\le1$，在两个端点验证即得 $b(R-y)\le Rb_1-\beta y$，$z$ 同理。因此式~\eqref{six} 可统一放宽为
+\begin{equation}\label{wide}
+\begin{aligned}
+ X_e+\beta Y_e-X'_e&\le Rb_1-r+\rho &&(e=j,d),\\
+ Y_j+\zeta X_j-Y_d&\le Rz_1-r,\quad
+ Y'_j+\zeta X'_j-Y'_d\le Rz_1-r,\\
+ X'_e+Y'_e&\le2-.218 &&(e=j,d).
+\end{aligned}
+\end{equation}
+记作 $M\xi\le J_0+\rho(1,1,0,0,0,0)^\top$，其中 $\xi$ 先列出 $j$ 的四个变量，再列出 $d$ 的四个变量。锚点中的 $\cp(z)$ 以 $\cp(z_1)$ 上界。
+
+\para{六个乘子就能给出上界}
+拼接式~\eqref{coeff} 的两列得到八维系数 $d_0$。任取非负六维向量 $\lambda$，把 $d_0$ 分解为 $M^\top\lambda$ 和余项。由式~\eqref{wide} 与 $0\le\xi\le1$，
+\begin{equation}\label{support}
+ d_0^\top\xi\le\lambda^\top J_0+
+ \sum_{k=1}^8(d_0-M^\top\lambda)_{k,+}+(\lambda_1+\lambda_2)\rho ,
+\end{equation}
+其中 $u_+=\max(u,0)$。证书检查 $\lambda_1+\lambda_2\le1000\cdot115/3060\le1000h$。对三组取平均，再按区间求和，松弛费用至多 $1000\rho$。搜索得到的乘子无须最优。
+
+\para{把连续参数化为 12 个控制值}
+网格在 $a=1.25$、$b=1.8$ 及 $\Theta$ 的结点处切开。由 $\gamma$ 截断前的单调性，用盒的两个对角端点判断哪些分支可能出现。每一条可能分支都把相应仿射公式延拓到整个盒上验证。固定收益后，目标关于 $(a,m,c,am,ac)$ 仿射，关于 $(a,b)$ 的次数至多为 $(3,2)$。
+
+为看清凸组合，独立抽取三份端点变量 $A_1,A_2,A_3$，均值为 $a$，再独立抽取两份 $B_1,B_2$，均值为 $b$。令 $m_*=m(A_2,B_1)$、$\theta_*=\theta(A_3,B_2)$，则
+\[
+ \mathbb E(A_1,m_*,m_*\theta_*,A_1m_*,A_1m_*\theta_*)=(a,m,c,am,ac).
+\]
+按两组中取上端点的个数分类，得到 $4\times3$ 个控制值，每个由 $3!\,2!$ 次排列平均给出。分别应用式~\eqref{support} 即覆盖整个盒。这里插值的是固定收益下的目标系数，线性规划的最优值无需具备多项式结构。
+\newpage
+\section{整数验收与全域覆盖}\label{cert}
+\para{舍入费用}
+令 $P=10^{12}$。盒端点、密度端点半质量 $l,u$ 分别按 $10^7$、$10^8$ 缩放。式~\eqref{wide} 在 $\rho=0$ 时的矩阵和右端在单位 $1/P$ 下精确。控制值按 $12P$ 缩放，乘子按 $\Lambda=12\cdot3060\cdot10^8$ 缩放。锚项按 $P\Lambda$ 向上取整，常数项精确，完整上界按 $3P\Lambda$ 作整数比较。
+
+控制值中的 $a,m$ 精确。计算 $\Theta$ 和每次定点乘法的误差均小于 $1/P$。由截断因子至多 $1.3$ 和 $a\le4.6$，$c,am,ac$ 的误差分别至多为 $(3.3,1,17)/P$。由 $\sum_{e,i}S_{ei}=1$、$0\le v\le s$ 及收益差的绝对值至多为 $1$，式~\eqref{coeff} 对这三项的总敏感度至多为 $1,2,2$。锚点再计 $1/P$。故总修正量小于 $60/P$。每个控制值在 $\rho=0$ 时都通过严格的整数检验，因而
+\[
+ \mathcal F<-5\cdot10^{-6}+60/P+1000\rho<-10^{-6}+1000\rho .
+\]
+
+\para{覆盖核查}
+三个轴各有 $28,34,35$ 个子区间，覆盖 $[.218,4.6]^3\supset[q,L]^3$。若原盒未通过，沿一轴在整数中点二分，两个闭子盒完整覆盖父盒。每个叶盒重新检查非负性、总质量和所有上界。固定版本~\cite{artifact} 的记录为
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr lr@{}}
+\toprule
+根盒&33,320&有效截断分支&80,690\\
+递归节点&123,056&参数控制值&968,280\\
+通过的叶盒&78,188&式~\eqref{support} 的验算次数&31,953,240\\
+最大深度&8&未覆盖的盒&0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+由树归纳得到引理 3。浮点搜索用于提出候选，验收只用整数。\hfill$\square$
+
+\para{当一列的新增权重消失时}
+上界最大的叶盒为 $[1.05,1.08]\times[1.50,1.55]\times[1.20,1.22]$。该盒的权重如下。
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.84\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+列&$[0,7/12]$&$(7/12,1]$&总质量\\
+\midrule
+$j$&0.43061994&0.46693206&0.89755200\\
+$d$&0.10014838&0.00229962&0.10244800\\
+\bottomrule
+\end{tabular*}
+\end{center}
+自 $2060/3060$ 起，最后五段有 $g_d=0$，但 $G_d=0.102448$。式~\eqref{prefix} 仍给出 $S_{di}=0.102448/K$。逐段清空前缀会漏掉这一项。用分数独立复算该盒，未截断的上界约为 $-5.022856906754\cdot10^{-6}$。
+\newpage
+\section{从零和检验到一台图灵机}\label{bit}
+\para{定精度的零和子程序}
+所有待求解矩阵 $H$ 的条目均在 $[-1,1]$ 内。设行数为 $d$，令 $N_0=10^{25}$、$K_0=6N_0$、$T_0=dK_0^2$，取整数矩阵 $g=\lfloor K_0(H+1)/2\rfloor$。从 $s_i=0$ 开始迭代 $T_0$ 轮。每轮以 $(s_i)_+$ 为权重产生行分布 $\pi_t$，若全为零则均匀分布。取使支付最小的最小下标列 $j_t$，令
+\[
+ v_t=\min_j\pi_t^\top g j,\qquad
+ s_i\ \gets\ s_i+g_{i j_t}-\lceil v_t\rceil .
+\]
+势函数 $\sum_i(s_i)_+^2$ 每轮增加至多 $dK_0^2$。展开平方时交叉项非正，因为正分数归一化后的支付就是 $v_t$。因此
+\[
+ \max_i\sum_t g_{ij_t}\le\sum_t v_t+T_0+K_0\sqrt{dT_0}
+ \le\min_j\sum_t\pi_t^\top g j+2T_0 .
+\]
+取两方时间平均策略，整数矩阵的上下界差至多为 $2$。向下取整再损失至多一个单位，换回原矩阵，差至多 $2(2+1)/K_0=10^{-25}$。这正是引理 1 使用的精度。
+
+\para{中间量的位长}
+始终有 $|s_i|\le T_0K_0$，每轮分布的分母至多为 $d(1+T_0K_0)$。即使用所有分母之积表示时间平均，所需位数也只是各分母位长之和再加计数位。求和、比较、约分与取整均能在多项式位时间内完成。不动点只求解至多三元的有理方程。网格、窗口、轮数及外层嵌套深度均为固定常数，有限次复合仍给出多项式。
+
+\para{统一生成与执行}
+输入带的一元头部给出行数、列数与公共位宽，两张矩阵按行排列，每项由符号、分子绝对值和分母组成。若 $D_{\rm bin}$ 是逐项按实际二进制位长求和并计入维数的规模，则规范输入串 $s$ 满足
+\[
+ |s|\le 3D_{\rm bin}+3+D_{\rm bin}(1+2D_{\rm bin}).
+\]
+机器从头部读取维数，按固定模板生成对应的有理运算电路。固定深度的解释器按顺序解析，并对所有循环的中间状态给出共同的多项式位长界。编译为有限控制的栈程序后，每步至多用两次纸带转移。生成、计算、写出策略与清理工作带都计时。上述换算只改变时间界的计量尺度，机器实际读取的仍是规范串。
+\newpage
+\section{形式化证明与复核材料}\label{sources}
+本文的计算机辅助部分固定于提交 \texttt{9e7ddea9fe02}~\cite{artifact}。以下链接均指向该版本。复核时可以先读终局声明，再沿表中的各环节反查数学条件。
+\begin{center}
+\small\renewcommand{\arraystretch}{1.34}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+数学环节&Lean 文件与复核入口\\
+\midrule
+两层检验与误差转移
+&\gitref{Fixed/Trace.lean}{\texttt{Fixed/Trace}} \enspace \gitref{Fixed/Robust.lean}{\texttt{Fixed/Robust}}\\
+共同轮次与差分拼接
+&\gitref{Stitch/Counting.lean}{\texttt{Stitch/Counting}} \enspace \gitref{Stitch/Endgame.lean}{\texttt{Stitch/Endgame}}\\
+整数上界与细尺度
+&\gitref{Numeric/Formula.lean}{\texttt{Numeric/Formula}} \enspace \gitref{Stitch/Fine.lean}{\texttt{Stitch/Fine}}\\
+覆盖及静态引理
+&\gitref{Kernel/README.md}{\texttt{Kernel/README}} \enspace \gitref{Kernel/Final.lean.in}{\texttt{Kernel/Final}}\\
+统一生成与机器执行
+&\gitref{Uniform/Direct.lean}{\texttt{Uniform/Direct}} \enspace \gitref{Tape/Main.lean}{\texttt{Tape/Main}}\\
+最终声明与重放记录
+&\gitref{Kernel/Conclusion.lean.in}{\texttt{Kernel/Conclusion}} \enspace \gitref{logs/conclusion.txt}{\texttt{logs/conclusion.txt}}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+工程采用 Lean 4.33.1 与固定版本的 Mathlib。数值部分分为 952 组、2,243 个分片。最终声明 \texttt{Stitch.Kernel.Replay.tape\_dense\_1794} 给出定理 1 的稠密规模版本。存档中 17 条终局声明的依赖检查只列出 \texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}。完整的构建方法与资源要求见\gitref{README.md}{工程说明}。
+
+在仓库根目录执行以下两条命令，可复算附录~\ref{cert} 的单盒示例。该脚本仅检查一盒。全域结论使用上面的分片证明。
+\begin{quote}\small\ttfamily
+cd formalization-1794/certificate\\
+\gitref{certificate/audit_tight.py}{python audit\_tight.py}
+\end{quote}
+
+\para{研究与写作说明}
+项目发起人提出研究问题和方向。数学推导、验证程序及中英文稿件的撰写使用了 OpenAI Codex。
+
+\begingroup
+\small
+\renewcommand{\refname}{参考文献与数据}
+\titleformat{\section}{\color{ink}\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{dfm} A. Deligkas, M. Fasoulakis and E. Markakis.
+\emph{A Polynomial-Time Algorithm for $1/3$-Approximate Nash Equilibria in Bimatrix Games}.
+\href{https://arxiv.org/abs/2204.11525}{ESA 2022, LIPIcs 244, Article 41}.
+\bibitem{cog} Cogentic.
+\emph{An Exact Polynomial-Time Algorithm for $1/5$-Approximate Nash Equilibria in Bimatrix Games}.
+\href{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf}{Google Research, revision 4a7bc8a}, 2026. \textcopyright\ 2026 Google LLC, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+本文改写并扩展安全值与多尺度平均论证。
+\bibitem{ata} T. Atashbar.
+\emph{Beyond 0.19, Toward 0.18: Polynomial-Time Approximation of Bimatrix Nash Equilibria}.
+\href{https://hexagonmath.org/2612.04821v3}{Version 1.1}, 2026.
+\href{https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation/blob/2873d7827cdd7d2d29a293ade9033b2730420497/paper/beyond_019_toward_018.tex\#L287-L346}{固定行与转置检验原文}.
+\bibitem{artifact} \repo.\newline
+证明、数值证书及内核重放记录。
+\gitref{README.md}{\texttt{formalization-1794}}, 2026.
+\href{https://github.com/hhaa0716/dual-feedback-bimatrix-games-0.1794/blob/9e7ddea9fe0297731c2c6b753c59cb0c74b18a46/paper-en/paper.tex}{早期的 $0.19835$ 版本}.
+\end{thebibliography}
+\endgroup
+\end{document}

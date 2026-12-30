@@ -6,7 +6,8 @@
 
 **English edition** · [Paper (PDF)](paper-en.pdf) · [LaTeX source](paper-en/paper.tex) · [Build instructions](REPRODUCING.md#english-edition)
 
-> 这里保留 0.19835 论文和实验的原始说明。当前主结果见 [0.1794 版首页](README.md)。
+> **历史版本 0.19835 · Archived paper**
+> 本页保留早期论文和实验说明。当前主论文见 [0.1794 中文版](paper-0.1794/Bimatrix-0.1794-ZH.pdf) · [0.1794 English edition](paper-0.1794/Bimatrix-0.1794-EN.pdf) · [仓库首页](README.md)。
 
 对于任意两张显式给出的非空有理收益矩阵，若所有收益均在 $[0,1]$ 内，本文的确定性多项式时间算法返回一对有理混合策略，使任何一方单独改用其他混合策略时，预期收益至多增加 $3967/20000=0.19835$。相对于 Cogentic 的 $1/5$ 保证，最坏情形的加性遗憾上界降低了 $0.00165$。时间界按有理输入的二进制编码长度计算，使用固定的长时域和经典有理线性规划算法。
 
@@ -37,8 +38,8 @@ At the target $0.19835$, a three-action game makes the original tests wait expon
 ```sh
 python scripts/check_manifest.py
 python verify.py
-python scripts/build.py
-python scripts/build.py --lang en
+python scripts/build.py --version 0.19835 --lang zh
+python scripts/build.py --version 0.19835 --lang en
 ```
 
 **$0.19835$**。解析证明使用显式有理输入、精确线性规划和长时域。慢支路界接到三变量判据后，分别用向外舍入的 binary64 区间和定点整数区间覆盖连续区域。冻结运行分别有 367,062 和 629,560 个叶盒。快速命令核对有理数账本和存档，全覆盖可重新编译运行。[复现指南](REPRODUCING.md#interval-certificates)

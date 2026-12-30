@@ -1,8 +1,17 @@
-# 一般双矩阵博弈的 0.1794 近似纳什均衡
+# 双矩阵博弈的 0.1794 近似纳什均衡
 
-*Computing a 0.1794-Approximate Nash Equilibrium in General Bimatrix Games in Polynomial Time*
+*Computing a 0.1794-Approximate Nash Equilibrium in Bimatrix Games*
 
-[证明与复现](formalization-1794/README.md) · [终局定理](formalization-1794/Kernel/Conclusion.lean.in) · [图灵机证明](formalization-1794/Tape/README.md) · [公理与重放记录](formalization-1794/logs/conclusion.txt) · [English summary](#english-summary)
+## 主论文 0.1794 · Main paper
+
+| 版本 · Edition | 阅读 · Read | 源码 · Source |
+|---|---|---|
+| 中文 · 两次对偶反馈与共享历史 | **[中文 PDF](paper-0.1794/Bimatrix-0.1794-ZH.pdf)** | [中文 LaTeX](paper-0.1794/Bimatrix-0.1794-ZH.tex) |
+| English · Two rounds of dual feedback on a shared history | **[English PDF](paper-0.1794/Bimatrix-0.1794-EN.pdf)** | [English LaTeX](paper-0.1794/Bimatrix-0.1794-EN.tex) |
+
+两版各 13 页。第 1–8 页给出算法与主定理证明，第 9–13 页说明数值证书、位复杂度和 Lean 验证。两版的公式编号和页码一致。
+
+[编译论文 · Build the papers](REPRODUCING.md#main-paper) · [证明与复现](formalization-1794/README.md) · [终局定理](formalization-1794/Kernel/Conclusion.lean.in) · [图灵机证明](formalization-1794/Tape/README.md) · [公理与重放记录](formalization-1794/logs/conclusion.txt) · [English summary](#english-summary)
 
 ## 主结果
 
@@ -29,12 +38,23 @@ $$
 
 ## English summary
 
+The [main paper](paper-0.1794/Bimatrix-0.1794-EN.pdf) develops the shared-history argument on pages 1–8. Appendices A–E cover the numerical certificate, bit complexity and Lean proof. The [English source](paper-0.1794/Bimatrix-0.1794-EN.tex) is a standalone XeLaTeX file.
+
 One fixed deterministic multitape Turing machine computes a pair of rational mixed strategies for every finite, nonempty bimatrix game with rational payoffs in $[0,1]$. Each player's additive regret against arbitrary real mixed deviations is at most $897/5000=0.1794$. The transition count is polynomial in the binary input size. The machine uses the [specified row-major encoding](formalization-1794/Uniform/Input.lean).
 
 The [Lean proof](formalization-1794/Kernel/Conclusion.lean.in) links a kernel-checked cover of 78,188 leaves to the feedback algorithm, a uniform circuit generator and a bit-level evaluator. The [final audit](formalization-1794/logs/conclusion.txt) reports only `propext`, `Classical.choice` and `Quot.sound`. The theorem establishes existence at a fixed approximation threshold. The construction has extremely large constants, and the full machine has not been extracted or benchmarked.
 
-## 早期论文与归属 · Earlier papers and attribution
+## 历史版本 0.19835 · Previous paper
 
-[0.19835 版介绍与实验](RESULT-0.19835.md) · [中文论文 PDF](paper.pdf) · [English paper PDF](paper-en.pdf) · [早期版本复现](REPRODUCING.md) · [来源与归属](SOURCES.md)
+[0.19835 论文介绍与实验](RESULT-0.19835.md) · [历史版本复现 · Reproduction](REPRODUCING.md#paper-19835)
 
-两份 PDF 记录早期的 0.19835 结果。0.1794 的主结果以 [`formalization-1794/`](formalization-1794/) 中的证明和记录为准。项目使用 AI 辅助研究、编程和形式化验证，早期论文的贡献声明保留在[原版介绍](RESULT-0.19835.md)中。
+| 版本 · Edition | 阅读 · Read | 源码 · Source |
+|---|---|---|
+| 中文 0.19835 | [历史版 PDF](paper.pdf) | [中文 LaTeX 源码目录](paper/) |
+| English 0.19835 | [Archived PDF](paper-en.pdf) | [English LaTeX sources](paper-en/) |
+
+为保留既有引用，根目录的 `paper.pdf` 和 `paper-en.pdf` 仍对应 0.19835。The original paths are preserved for citations to the 0.19835 paper.
+
+## 来源与归属 · Attribution
+
+项目使用 AI 辅助研究、编程和形式化验证。详见[来源与归属](SOURCES.md)、主论文附录 E 和[历史版贡献说明](RESULT-0.19835.md)。

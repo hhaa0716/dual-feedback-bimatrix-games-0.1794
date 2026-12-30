@@ -1,5 +1,9 @@
 # 来源与归属
 
+## 0.1794 主论文
+
+[中文论文](paper-0.1794/Bimatrix-0.1794-ZH.pdf)和[英文论文](paper-0.1794/Bimatrix-0.1794-EN.pdf)使用下述 Cogentic 的安全值初始化与多尺度平均，并沿用 Tohid Atashbar 的 [固定行检验、修复与转置比较](https://github.com/tatashbar/beyond-019-toward-018-bimatrix-nash-approximation/blob/2873d7827cdd7d2d29a293ade9033b2730420497/paper/beyond_019_toward_018.tex#L287-L346)。附录 E 指向[论文引用的证明版本](https://github.com/hhaa0716/dual-feedback-bimatrix-games-0.1794/tree/9e7ddea9fe0297731c2c6b753c59cb0c74b18a46/formalization-1794)，并说明研究与写作分工。
+
 ## 多尺度滤波与近似均衡
 
 Cogentic 的 *An Exact Polynomial-Time Algorithm for 1/5-Approximate Nash Equilibria in Bimatrix Games* 给出安全值初始化、多尺度滤波、原始与对偶规划以及连续积分归约。本文沿用这些定义和部分引理，在反馈处增加混合列检验，并分析历史约束与完整失败轨迹。论文参考文献指向所用修订本，仓库中的数值程序复核本文所需的扩展和对照。[原论文，固定提交 4a7bc8a](https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf)

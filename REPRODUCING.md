@@ -1,23 +1,40 @@
-# 复现指南
+# 复现指南 · Reproduction
 
-**0.1794 主结果**　请从 [Lean 工程和完整重建命令](formalization-1794/README.md) 开始。机器语义及求值器可按[单独检查步骤](formalization-1794/Tape/README.md)复核。下文保留早期论文的复现流程。
+在仓库根目录执行命令。重建前可运行 `python scripts/check_manifest.py` 核对发布文件的 SHA-256。重新编译后，TeX 版本或 PDF 元数据可能使文件摘要改变。
 
-For the 0.1794 result, use the [Lean build instructions](formalization-1794/README.md) and [machine proof](formalization-1794/Tape/README.md). The instructions below cover the earlier papers.
+Run commands at the repository root. Use `python scripts/check_manifest.py` before rebuilding to check the distributed files. PDF metadata and TeX versions can change the checksums of rebuilt files.
 
-在仓库根目录执行命令。文件之间使用相对路径，下载 GitHub 的源码 ZIP 时请先解压整个目录。[中文 PDF](paper.pdf) · [中文 LaTeX 源码](paper/paper.tex) · [English PDF](paper-en.pdf) · [English LaTeX source](paper-en/paper.tex)
+<a id="main-paper"></a>
 
-重新排版或重建前，在新解压的目录中核对原始发布文件的 SHA-256。脚本逐文件对照随包清单，可在 Windows、macOS 和 Linux 上运行。
+## 0.1794 主论文 · Main paper
+
+[中文 PDF](paper-0.1794/Bimatrix-0.1794-ZH.pdf) · [中文源码](paper-0.1794/Bimatrix-0.1794-ZH.tex) · [English PDF](paper-0.1794/Bimatrix-0.1794-EN.pdf) · [English source](paper-0.1794/Bimatrix-0.1794-EN.tex)
+
+构建脚本默认生成 0.1794 主论文，输出位于 [`paper-0.1794/`](paper-0.1794/)。两份源码均可独立编译，图和参考文献已内嵌。使用 Python 3.10+ 与 XeLaTeX，需安装 TikZ、`newtx` 及导言区列出的宏包，中文版还需 `ctex` 和 Fandol 字体。
+
+By default the build script writes the 0.1794 papers to `paper-0.1794/`. Each source is self-contained, including the figure and references. Use Python 3.10+ and XeLaTeX with TikZ, `newtx` and the packages in the preamble. The Chinese edition also uses `ctex` and Fandol fonts.
 
 ```sh
-python scripts/check_manifest.py
+python scripts/build.py --lang zh
+python scripts/build.py --lang en
 ```
+
+论文附录 E 对应的证明和复核命令见 [Lean 工程说明](formalization-1794/README.md) 与 [图灵机证明](formalization-1794/Tape/README.md)。For the proofs in Appendix E, see the [Lean build instructions](formalization-1794/README.md) and [machine proof](formalization-1794/Tape/README.md).
+
+<a id="paper-19835"></a>
+
+## 历史版本 0.19835 · Archived paper
+
+以下步骤保留 0.19835 的复现流程。旧版需保留源码目录结构，构建时指定 `--version 0.19835`。The following instructions cover the archived paper. Use a full checkout or an extracted source archive.
+
+[中文 PDF](paper.pdf) · [中文 LaTeX 源码](paper/paper.tex) · [English PDF](paper-en.pdf) · [English LaTeX source](paper-en/paper.tex)
 
 ## English edition
 
 To rebuild the English paper, run the following command from the root of a full checkout or an extracted source archive. It requires Python 3.10 or later and a TeX installation with XeLaTeX, PGF/TikZ, and the packages listed in the preamble. The script runs XeLaTeX until cross-references stabilize and writes `paper-en.pdf` in the repository root. [English preamble and source](paper-en/paper.tex)
 
 ```sh
-python scripts/build.py --lang en
+python scripts/build.py --version 0.19835 --lang en
 ```
 
 Both editions use the same proofs and computational certificates. Run `python verify.py` for the quick checks, or inspect the completed $0.19835$ exact-LP theorem directly. [Lean theorem at 0.19835](formalization-19835/src/New35/AllGames.lean)
@@ -29,7 +46,7 @@ Appendix N studies short schedules at $s=3967/20000$, including a line test and 
 ## 中文版排版
 
 ```sh
-python scripts/build.py
+python scripts/build.py --version 0.19835 --lang zh
 ```
 
 需要 Python 3.10+ 和可在终端调用的 XeLaTeX。TeX 发行版须提供 `ctexart`、Fandol 中文字体、TikZ 和正文引用的常规 LaTeX 宏包。构建脚本重复排版直至引用稳定，并在仓库根目录生成 `paper.pdf`。不同 TeX 版本和 PDF 元数据可导致文件字节不同。
